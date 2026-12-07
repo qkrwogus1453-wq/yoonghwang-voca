@@ -1232,6 +1232,7 @@ kbd.kk{font-family:inherit;font-size:.72em;font-weight:600;color:#9fb3cf;border:
 .ntitem:first-child{border-top:0}
 .ntmeta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:#8fa8cc;font-size:.82em;margin-bottom:3px}
 .ntmeta b{color:#ffd479;font-size:1.12em}
+.ntmeta .ntold{border:1px solid #3d5a80;color:#9fc2ea;border-radius:8px;padding:0 6px;font-size:.92em}
 .ntmeta .ntbtns{margin-left:auto;display:flex;gap:6px}
 .ntmeta .ntbtns .ntdel{margin-left:0}
 .ntmeta .ntdel.ntok{background:#4ecca3;border-color:#4ecca3;color:#06251a;font-weight:700}
@@ -3407,6 +3408,71 @@ function wbxSyn(w, wrong, seen, misSet, right, pairs){
   wbxSave();
   return out;
 }
+// 2027.02.39: 「비슷하지만 다름」 보기 누적 — 예전엔 문제를 만들 때마다 후보 중 2개를 새로 뽑아 바뀌었다(교체).
+//   이제: 이 단어에서 전에 나온 것(이번 뜻 줄 것)은 그대로 + 아직 안 나온 후보 1개를 더한다. 한 문제에 많아야 4개. 처음 나올 때는 예전처럼 2개.
+//   나온 기록: STATS[단어].nsn (최종 복습에서 보기로 낸 「비슷하지만 다름」 단어, 나온 순서)
+// 2027.02.51 (초록 누적): 교재에 없는 같은 뜻(초록) — 처음 나올 때 2개(교재 동의어가 없는 뜻 줄은 3개), 그 뜻 줄이 다시 나올 때마다 전에 나온 것 전부 + 아직 안 나온 것 1개.
+//   한 문제에 많아야 FR_DMAX 개. 다 차면 가장 오래 나와 있던 것 하나가 빠지고 새 것(다 나왔으면 가장 오래 안 나온 것) 하나가 들어온다. 놓쳐서 기억해 둔 것은 빼지 않는다.
+//   같은 회차에서 다시 낼 때(noNew)는 새 것을 더하지 않는다. 나온 기록: STATS[단어].dsn (나온 순서, 최근 것이 뒤)
+var FR_DMAX=5, _DSAME=false;
+function frDAccum(w, cand, first, noNew){
+  var none={pick:[], commit:function(){}};
+  if(!cand || !cand.length) return none;
+  var r=statsEnsure(w), log=(r.dsn||[]).slice(), by={}; cand.forEach(function(c){ by[c.k]=c; });
+  var Lc=log.filter(function(k){ return by[k]; });
+  var fresh=shuf(cand.filter(function(c){ return log.indexOf(c.k)<0; })).map(function(c){ return c.k; });
+  var pick;
+  if(!Lc.length) pick=fresh.slice(0, first);
+  else {
+    var cur=Lc.slice(-FR_DMAX);
+    if(noNew) pick=cur;
+    else {
+      var nw=fresh.length ? fresh[0] : (Lc.length>FR_DMAX ? Lc[0] : null);
+      if(nw===null) pick=cur;
+      else {
+        if(cur.length>=FR_DMAX){ var mo=r.mo||{}, di=0; for(var i=0;i<cur.length;i++){ if(!mo['s|'+cur[i]]){ di=i; break; } } cur.splice(di,1); }
+        pick=cur.concat([nw]);
+      }
+    }
+  }
+  return {pick:pick.map(function(k){ return by[k]; }), commit:function(){
+    if(noNew && Lc.length) return;
+    var L2=(r.dsn||[]).slice(); pick.forEach(function(k){ var j=L2.indexOf(k); if(j>=0) L2.splice(j,1); }); r.dsn=L2.concat(pick).slice(-80); frAccSaveSoon(); }};
+}
+// 2027.02.51: 나온 기록(초록 dsn · 갈색 nsn)을 곧 저장한다 — 전에는 그 회차에서 하나도 안 틀리면 저장이 안 돼서, 앱을 다시 열면 누적이 처음으로 돌아갔다
+var _accT=null;
+function frAccSaveSoon(){ try{ clearTimeout(_accT); }catch(e){} _accT=setTimeout(function(){ try{ recWith('fr', statsSave); }catch(e){} }, 1200); }
+var FR_NMAX=4;
+function frNAccum(q, w, key, S, sense){
+  var F=FINDATA && FINDATA[key]; if(!F) return S;
+  var have={}; S.forEach(function(o){ if(o.fin!=='N') have[String(o.t).toLowerCase().trim()]=1; });
+  try{ ownSyns(w).forEach(function(t){ have[String(t).toLowerCase().trim()]=1; }); }catch(e){}
+  have[key]=1;
+  var _tbr={}; try{ frTbRev(String(w.w).split('=')[0]).forEach(function(x){ _tbr[String(x[0]).toLowerCase().trim()]=1; }); }catch(e){}
+  var cand=[], seenC={};
+  for(var d in F){
+    if(sense && !frSameSense(d, sense)) continue;
+    (F[d].n||[]).forEach(function(x){ var k=String(x[0]).toLowerCase().trim();
+      if(!k || seenC[k] || have[k] || _tbr[k] || frIsSame(w.w, x[0])) return; seenC[k]=1; cand.push({t:x[0], k:k, n:x[1], d:d}); });
+  }
+  if(!cand.length) return S;
+  var r=statsEnsure(w), log=(r.nsn||[]).slice();
+  var old=cand.filter(function(c){ return log.indexOf(c.k)>=0; });
+  old.sort(function(a,b){ return log.indexOf(b.k)-log.indexOf(a.k); });   // 최근에 나온 것부터
+  var fresh=shuf(cand.filter(function(c){ return log.indexOf(c.k)<0; }));
+  var pick;
+  if(!old.length) pick=fresh.slice(0, 2);                                  // 처음: 2개
+  else { var addN=fresh.length ? 1 : 0; pick=old.slice(0, FR_NMAX-addN).concat(fresh.slice(0, addN)); }
+  var keep=S.filter(function(o){ return o.fin!=='N'; });
+  // 보통 오답을 줄여 선지 수가 너무 늘지 않게 (보통 오답은 2개는 남김)
+  var plainI=[]; keep.forEach(function(o,i){ if(!o.ok && !o.fin && !o.mis && !o.wb && !o.amb) plainI.push(i); });
+  var over=Math.max(0, Math.min(keep.filter(function(o){ return !o.ok; }).length+pick.length-6, plainI.length-2));
+  if(over){ var dr={}; shuf(plainI).slice(0, over).forEach(function(i){ dr[i]=1; }); keep=keep.filter(function(o,i){ return !dr[i]; }); }
+  pick.forEach(function(c){ keep.push({t:c.t, ok:false, sense:'', sec:'s', def:defOf(c.t)||frDef(c.t)||'', fin:'N', fn:c.n, nbox:c.d});
+    var j=log.indexOf(c.k); if(j>=0) log.splice(j,1); log.push(c.k); });
+  r.nsn=log.slice(-30); try{ frAccSaveSoon(); }catch(e){}
+  return keep;
+}
 function buildFr(w, opt){
   var q=null; _WBX_HOLD++; try{ q=buildEn(w, opt||{}); }finally{ _WBX_HOLD--; } if(!q) return null;
   q.fr=1;
@@ -3449,10 +3515,31 @@ function buildFr(w, opt){
       }
     }
   }
+  // 2027.02.51 (초록 누적): 교재에 없는 같은 뜻(초록)은 나올 때마다 새로 뽑지 않고 쌓는다 — 전에 나온 것 그대로 + 아직 안 나온 것 1개 (frDAccum). 자리 바꾼 문제는 예전대로.
+  var _dacc=null;
+  if(!q.swap) S=S.filter(function(o){ return !(o.ok && o.fin==='S'); });   // 영어 → 뜻 쪽에서 무작위로 뽑아 온 「같은 뜻」(fin) 은 빼고 아래에서 한데 모아 다시 고른다
   var haveS=frNoSame(key); S.forEach(function(o){ haveS[String(o.t).toLowerCase().trim()]=1; });   // 비슷하지만 다름(fin N) 단어는 같은 뜻 정답으로 안 씀
-  var dl=shuf(_DS.filter(function(x){ return !haveS[x[0]] && x[0]!==key && (!q.ssense || frSameSense(x[1], q.ssense)); }));
   var hadS=S.some(function(o){ return o.ok; });
-  dl.slice(0, hadS?2:3).forEach(function(x){ S.push({t:x[0], ok:true, sec:'s', fr:'D', box:x[1], def:frDef(x[0])}); });
+  if(q.swap){
+    var dl=shuf(_DS.filter(function(x){ return !haveS[x[0]] && x[0]!==key && (!q.ssense || frSameSense(x[1], q.ssense)); }));
+    dl.slice(0, hadS?2:3).forEach(function(x){ S.push({t:x[0], ok:true, sec:'s', fr:'D', box:x[1], def:frDef(x[0])}); });
+  } else {
+    var _own={}; try{ ownSyns(w).forEach(function(t){ _own[String(t).toLowerCase().trim()]=1; }); }catch(e){}
+    var _rx0={}; frRxOf(w).forEach(function(x){ _rx0[String(x[0]).toLowerCase().trim()]=1; });
+    var _rv={}; try{ frTbRev(key).forEach(function(x){ var t0=String(x[0]).toLowerCase().trim(); if(!_rx0[t0]) _rv[t0]=1; }); }catch(e){}   // 다른 표제어 쪽 교재 동의어는 아래에서 「교재」로 꼭 들어가니 초록 자리를 쓰지 않는다
+    var _dc=[], _dseen={};
+    var _Ff=FINDATA && FINDATA[key];
+    if(_Ff) for(var _fd in _Ff){ if(q.ssense && !frSameSense(_fd, q.ssense)) continue;
+      ((_Ff[_fd]||{}).s||[]).forEach(function(x){ var k0=String(x[0]).toLowerCase().trim();
+        if(!k0 || _dseen[k0] || haveS[k0] || _own[k0] || _rv[k0] || k0===key) return; _dseen[k0]=1;
+        _dc.push({k:k0, o:{t:x[0], ok:true, sec:'s', sense:_fd, def:'', fin:'S', fn:x[1]}}); }); }
+    _DS.forEach(function(x){ var k0=String(x[0]).toLowerCase().trim();
+      if(!k0 || _dseen[k0] || haveS[k0] || _own[k0] || _rv[k0] || k0===key) return;
+      if(q.ssense && !frSameSense(x[1], q.ssense)) return; _dseen[k0]=1;
+      _dc.push({k:k0, o:{t:x[0], ok:true, sec:'s', fr:'D', box:x[1], def:frDef(x[0])}}); });
+    _dacc=frDAccum(w, _dc, hadS?2:3, !!_KEEPQ || _DSAME);
+    _dacc.pick.forEach(function(c){ S.push(c.o); });
+  }
   if(!hadS && S.some(function(o){ return o.ok; })){
     frRandWords(3, near).forEach(function(r){ S.push({t:r.t, ok:false, sec:'s', def:r.def}); });
   }
@@ -3465,6 +3552,7 @@ function buildFr(w, opt){
       S.push({t:x[0], ok:true, sec:'s', fr:'R', def:frDef(x[0]), lec:x[1]}); near[t]=1; }); }catch(e){} }
   // 2027.01.47: 「비슷하지만 다름」 보기는 그 기록이 있는 뜻 줄로 낼 때만 (temper 「기질」 문제에 ease가 나오던 것)
   if(q.ssense){ S=S.filter(function(o){ return !(o.fin==='N' && o.nbox && !frSameSense(o.nbox, q.ssense)); });
+    try{ S=frNAccum(q, w, key, S, q.ssense); }catch(e){}   // 2027.02.39: 「비슷하지만 다름」 누적 (지난번 것 + 새 것 하나)
     var _wn=S.filter(function(o){ return !o.ok; }).length;
     if(_wn<3 && S.some(function(o){ return o.ok; })){ S.forEach(function(o){ near[String(o.t).toLowerCase().trim()]=1; }); frRandWords(3-_wn, near).forEach(function(r){ S.push({t:r.t, ok:false, sec:'s', def:r.def}); }); } }
   // 2027.01.71: 같은 뜻 칸에 정답이 있는데 오답 보기가 3개보다 적으면 채운다
@@ -3533,6 +3621,7 @@ function buildFr(w, opt){
   try{ frFillWrong(q, w); }catch(e){}   // 2027.01.71: 놓친 정답만 끼워 넣어 생긴 칸에도 오답 보기를 채운다
   frAShowStrip(q);   // 2027.01.68: 반대말 보기만
   frApplyNeed(q);   // 2027.01.29: 칸별 맞힐 개수 설정
+  try{ if(_dacc && q.opts.some(function(o){ return o.ok && o.sec==='s'; })) _dacc.commit(); }catch(e){}   // 2027.02.51 (초록 누적): 같은 뜻 칸이 실제로 나올 때만 「나온 것」으로 적는다
   return q;
 }
 // 2027.01.61: 지난번에 맞혀서 이번엔 안 나온 칸도 정답을 보여 준다 (전체 채점 뒤에만 · 풀 때 힌트가 안 되게)
@@ -3583,7 +3672,7 @@ function exmForms(p){
 function exmAlts(w){
   var hw=String(w||'').replace(/[’‘]/g,"'").replace(/[.?!]$/,'').replace(/\([^)]*\)/g,''), out=[];
   hw.split('=').forEach(function(a){
-    var ps=a.split(/\s+/).filter(function(x){ return x && x!=='~' && !/^(a|b|one's|oneself|sb|sth|someone|something|somebody|one)$/i.test(x); })
+    var ps=a.split(/\s+/).filter(function(x){ return x && !/^~/.test(x) && !/^(a|b|one's|oneself|sb|sth|someone|something|somebody|one)$/i.test(x); })
       .map(function(x){ return x.toLowerCase().replace(/[^a-zà-ÿ'\-]/g,'').replace(/^-+|-+$/g,''); }).filter(Boolean);
     if(ps.length>2 && (ps[ps.length-1]==='do' || ps[ps.length-1]==='doing')) ps.pop();
     if(ps.length) out.push(ps); });
@@ -6484,7 +6573,7 @@ setInterval(function(){
   }catch(e){}
 },1500);
 
-var APP_VER = '2027.02.37';  // 이 파일의 버전. ver.json과 비교해 새 버전 감지
+var APP_VER = '2027.02.51';  // 이 파일의 버전. ver.json과 비교해 새 버전 감지
 var VER = APP_VER;  // 데이터 URL 캐시 키. 배포 때만 바뀌므로 브라우저 캐시가 제대로 재사용됨
 function loadJ(p){
   // 데이터 파일은 URL에 버전(v=)이 붙어 캐시가 자동 갱신되므로 브라우저 캐시를 허용한다.
@@ -7254,10 +7343,19 @@ function fetchAllItems(quiet){
     try{ ghRefill(); }catch(e){}       // 압축본 되채우기
     try{ refreshStored(); }catch(e){}  // 저장된 기록의 단어 내용을 최신 데이터로 갱신
     _allPool=it;
+    try{ frFillDefs(); }catch(e){}   // 2027.02.38: 지금 회차 문제 중 뜻이 빈 선지를 채운다
     _allLoading=null;
     if(!_allQuiet) hide();
     return it;
   }, function(e){ _allLoading=null; throw e; });
+}
+// 2027.02.38: 전체 단어를 다 불러온 뒤, 지금 회차(최종 복습) 문제에서 뜻이 빈 선지를 채운다 (다음 저장 때 같이 저장되어 이어 풀어도 나온다)
+function frFillDefs(){
+  if(!Q || !Q.length) return 0;
+  var n=0;
+  function fill(L){ (L||[]).forEach(function(o){ if(!o || typeof o!=='object' || o.def || o.fr==='C') return; var d=frDef(o.t); if(d){ o.def=d; n++; } }); }
+  Q.forEach(function(q){ if(!q || !q.fr) return; fill(q.opts); if(q.short && q.short.full) fill(q.short.full); });
+  return n;
 }
 // 오답 선지 풀 채우기 (단어는 단어끼리, 표현은 표현끼리)
 function _setPool(items){
@@ -9867,6 +9965,8 @@ function enChunks(m){ return String(m||'').split('/').map(function(x){ return x.
 // 뜻 글자 맞추기: 띄어쓰기·문장부호·괄호 표시([to], (연극))는 빼고 비교한다
 function _koN1(s){ return String(s||'').replace(/\[[^\]]*\]/g,'').replace(/\([^)]*\)/g,'').replace(/[\s~∼·,.;:'"!?\-…]/g,'').toLowerCase(); }
 function _koN2(s){ return String(s||'').replace(/[\s~∼·,.;:'"!?\-…\[\]()]/g,'').toLowerCase(); }
+// 2027.02.38: 을/를을 빼고 비교 (실수를 하다 = 실수하다 · 화를 내다 = 화내다)
+function _koN3(s){ return _koN1(s).replace(/[을를](?=[가-힣])/g,''); }
 function enKoEq(a, b){ var a1=_koN1(a), a2=_koN2(a); return !!a2 && (a1===_koN1(b) || a2===_koN2(b) || (a1 && a1===_koN2(b))); }
 function _hasEn(s){ return /[A-Za-z]/.test(String(s||'')); }
 // 뜻 칸 오답: 다른 단어의 교재 뜻 한 조각. 이 단어의 동의어·같은 뜻 단어의 뜻, 정답과 겹치는 글자는 쓰지 않는다
@@ -9881,6 +9981,7 @@ function enKoWrong(w, right, n, sq){
   (sq && sq.opts || []).forEach(function(o){ if(o.ok) near[String(o.t).toLowerCase().trim()]=1; });
   try{ var _ri=relIndex(); ((_ri && _ri[String(w.w).toLowerCase().trim()])||[]).forEach(function(t){ near[String(t).toLowerCase().trim()]=1; }); }catch(e){}
   var rn=right.map(_koN1).filter(Boolean);
+  var rn3=right.map(_koN3).filter(Boolean);
   var _hp=(WPOS && w.id!==undefined && WPOS[String(w.id)]) || '';
   function posOK(c){ if(!_hp) return true; var cp=(WPOS && WPOS[String(c.id)])||''; if(!cp) return false;
     for(var z=0; z<cp.length; z++) if(_hp.indexOf(cp.charAt(z))>=0) return true; return false; }
@@ -9896,6 +9997,7 @@ function enKoWrong(w, right, n, sq){
       var t=ch[Math.floor(Math.random()*ch.length)], tn=_koN1(t);
       if(!tn || used[tn]) continue;
       if(rn.some(function(r){ return r===tn || r.indexOf(tn)>=0 || tn.indexOf(r)>=0; })) continue;
+      var tn3=_koN3(t); if(rn3.some(function(r){ return r===tn3 || r.indexOf(tn3)>=0 || tn3.indexOf(r)>=0; })) continue;   // 2027.02.38: 「실수를 하다」와 「실수하다」처럼 을/를만 다른 뜻은 오답으로 안 냄
       used[tn]=1; used['w:'+ck]=1;
       out.push({t:t, ok:false, sec:'k', srcw:c.w});
     }
@@ -10924,7 +11026,7 @@ function requeueSyn(q){
     }
   }
   if(!wrong && !more) return;                     // 맞혔고 동의어도 다 봤으면 끝 (이유가 둘이어도 한 번만 넣는다)
-  var nq=wrong ? rebuildKeep(q, keepOpts(q), true) : ((q.kind==='en') ? (q.fr ? buildFr(q.w, q.swo||{}) : buildEn(q.w, q.swo||{})) : q.isFin ? buildFinQ(q.w) : buildSyn(q.w, q.swo||{}));   // 같은 방식(자리 섞기 켬/끔 · 최종 정리)으로 다시 만든다 · 틀렸으면 놓친 정답을 꼭 넣어서 (2027.01.27)
+  _DSAME=true; var nq=null; try{ nq=wrong ? rebuildKeep(q, keepOpts(q), true) : ((q.kind==='en') ? (q.fr ? buildFr(q.w, q.swo||{}) : buildEn(q.w, q.swo||{})) : q.isFin ? buildFinQ(q.w) : buildSyn(q.w, q.swo||{})); }finally{ _DSAME=false; }   // 같은 방식(자리 섞기 켬/끔 · 최종 정리)으로 다시 만든다 · 틀렸으면 놓친 정답을 꼭 넣어서 (2027.01.27)
   if(!nq) return;
   // 2027.01.58: 최종 복습에서 틀려서 다시 낼 때는 틀린 칸만 (반대말만 틀렸으면 반대말 칸만 · 놓친 정답은 그 칸에 그대로)
   if(wrong && nq.kind==='en' && nq.fr && a && a.en){
@@ -11003,7 +11105,7 @@ function againUser(){
   if(!a){ q._uaPend=!q._uaPend; againBtnUI(q, false); try{ sessionSave(); }catch(e){} return; }   // 2027.01.39: 푸는 중 — 눌러 두면 다 풀고 나서 적용 (틀리면 어차피 다시 나오므로 한 번만)
   if(!a.ok) return;
   var nq=null;
-  try{ nq=(q.kind==='en') ? (q.fr ? buildFr(q.w, q.swo||{}) : buildEn(q.w, q.swo||{})) : q.isFin ? buildFinQ(q.w) : buildSyn(q.w, q.swo||{}); }catch(e){}
+  _DSAME=true; try{ nq=(q.kind==='en') ? (q.fr ? buildFr(q.w, q.swo||{}) : buildEn(q.w, q.swo||{})) : q.isFin ? buildFinQ(q.w) : buildSyn(q.w, q.swo||{}); }catch(e){} finally{ _DSAME=false; }
   if(!nq) return;
   nq.again=true; nq.why='u';                       // u = 내가 눌러서 다시
   var at=requeueAt();
@@ -11209,6 +11311,8 @@ function _replay0(){
       var body = (_tbo ? (_mvo ? '<span class="tbbadge mvp">MVP</span>' : '<span class="tbbadge">교재</span>') : '')+'<span class="otxt">'+esc(o.t)+'</span>'
         + ((o.ok && o.sense) ? '<em class="sns">'+(senseFullHTML(o.t, fitSense(o.sense, o.t)) || esc(fitSense(o.sense, o.t)))+'</em>' : '')
         + (_own ? '<em class="sown">교재에 실린 '+esc(o.t)+' 뜻은 '+esc(_own)+'</em>' : '');
+      // 2027.02.38: 이어 풀기 직후처럼 다른 강 단어를 다 불러오기 전에 만든 문제는 선지 뜻이 비어 있다 → 그릴 때 다시 찾아 채운다
+      if(q.fr && o && !o.def && o.fr!=='C'){ try{ var _fd=frDef(o.t); if(_fd) o.def=_fd; }catch(e){} }
       var meta = (!o.ok && o.def) ? '<em class="od">'+mm(o.t, o.def)+'</em>' : '';
       // 어원은 선지 99.9%에 있어 표시할 값어치가 없다 → 표시 안 함 (누르면 나오는 건 그대로)
       if(rootOfWord(o.t)) bs[i].classList.add('hasroot');
@@ -11812,7 +11916,10 @@ function ntIsOpen(){ var b=$('ntBox'); return !!(b && b.classList.contains('on')
 function ntCurW(){ try{ if($('qscr').classList.contains('on') && !fin && Q && Q[qi] && Q[qi].w && Q[qi].w.w) return Q[qi].w; }catch(e){} return null; }
 function ntHw(w){ return String((w && w.w) || w || '').split('=')[0].trim(); }
 function ntList(){ var o=[]; for(var k in NOTES){ var n=NOTES[k]; if(n && n.t){ var c={id:k}; for(var f in n) c[f]=n[f]; o.push(c); } } o.sort(function(a,b){ return (b.at||0)-(a.at||0); }); return o; }
-function ntOf(w){ var k=ntHw(w).toLowerCase(); return k ? ntList().filter(function(n){ return String(n.w||'').toLowerCase()===k; }) : []; }
+// 2027.02.50 (예전 메모 같이 보기): 「메모」 단추가 생기기 전의 단어별 메모(MEMO)도 메모 창에 같이 보여 준다 — 저장된 것은 그대로 두고 보여 주기만
+function ntOldList(){ var o=[]; try{ for(var k in MEMO){ var m=MEMO[k]; if(!m || !m.t) continue; var lec=''; try{ var a=hwAt(ntHw(k)); if(a && a.tag) lec=a.tag; }catch(e){} o.push({id:'old:'+k, old:1, t:m.t, w:ntHw(k), lec:lec, at:m.u||0, u:m.u||0}); } }catch(e){} return o; }
+function ntAllList(){ var o=ntList().concat(ntOldList()); o.sort(function(a,b){ return (b.at||0)-(a.at||0); }); return o; }
+function ntOf(w){ var k=ntHw(w).toLowerCase(); return k ? ntAllList().filter(function(n){ return String(n.w||'').toLowerCase()===k; }) : []; }
 function ntAdd(txt, w){
   txt=String(txt||'').trim(); if(!txt) return false;
   var id=Date.now().toString(36)+Math.random().toString(36).slice(2,6), now=Date.now(), lec='';
@@ -11839,7 +11946,7 @@ function ntBtnSync(){
   b.classList.toggle('has', n>0);
 }
 function ntTime(t){ var d=new Date(t||0); return (d.getMonth()+1)+'/'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); }
-function ntText(){ return ntList().map(function(n){ return (n.w ? n.w+(n.lec?' ('+n.lec+')':'') : '(단어 없음)')+' · '+ntTime(n.at)+'\n'+n.t; }).join('\n\n'); }
+function ntText(){ return ntAllList().map(function(n){ return (n.w ? n.w+(n.lec?' ('+n.lec+')':'') : '(단어 없음)')+' · '+(n.old?'예전 메모 · ':'')+ntTime(n.at)+'\n'+n.t; }).join('\n\n'); }
 function ntOpen(){
   try{ if(document.activeElement && document.activeElement.blur) document.activeElement.blur(); }catch(e){}
   var box=$('ntBox');
@@ -11891,8 +11998,8 @@ function ntSubmit(){
 function ntItemHTML(n, q){
   var hl=function(x){ x=String(x||''); if(!q) return esc(x); var i=x.toLowerCase().indexOf(q.toLowerCase()); return i<0 ? esc(x) : esc(x.slice(0,i))+'<span class="nthl">'+esc(x.slice(i, i+q.length))+'</span>'+esc(x.slice(i+q.length)); };
   var ed=(n.id===_ntEdit), fixed=(n.u && n.at && n.u-n.at>1500);
-  return '<div class="ntitem'+(ed?' nteding':'')+'"><div class="ntmeta">'+(n.w ? '<b>'+hl(n.w)+'</b>'+(n.lec?'<span>'+esc(n.lec)+'</span>':'') : '<span>(단어 없음)</span>')+'<span>'+ntTime(n.at)+(fixed?' · 고침 '+ntTime(n.u):'')+'</span>'
-    +'<span class="ntbtns">'+(ed ? '<button class="ntdel ntok" data-ntedsave="1">저장</button><button class="ntdel" data-ntedcancel="1">취소</button>'
+  return '<div class="ntitem'+(ed?' nteding':'')+'"><div class="ntmeta">'+(n.w ? '<b>'+hl(n.w)+'</b>'+(n.lec?'<span>'+esc(n.lec)+'</span>':'') : '<span>(단어 없음)</span>')+'<span>'+(n.at?ntTime(n.at):'')+(fixed?' · 고침 '+ntTime(n.u):'')+'</span>'+(n.old?'<span class="ntold">예전</span>':'')
+    +'<span class="ntbtns">'+(n.old ? '' : ed ? '<button class="ntdel ntok" data-ntedsave="1">저장</button><button class="ntdel" data-ntedcancel="1">취소</button>'
                                  : '<button class="ntdel" data-nted="'+esc(n.id)+'">수정</button><button class="ntdel" data-ntdel="'+esc(n.id)+'">삭제</button>')+'</span></div>'
     +(ed ? '<textarea class="ntin ntedit" placeholder="Enter = 저장 · Shift+Enter = 줄 바꿈 · Esc = 취소">'+esc(_ntEditVal!==null ? _ntEditVal : n.t)+'</textarea>' : '<div class="ntt">'+hl(n.t)+'</div>')+'</div>';
 }
@@ -11901,7 +12008,7 @@ function ntDrawList(){
   var host=$('ntItems'); if(!host) return;
   try{ var _cur=host.querySelector('.ntedit'); if(_cur && _ntEdit) _ntEditVal=_cur.value; }catch(e){}   // 검색어를 바꿔 다시 그려도 고치던 글은 그대로
   if(_ntEdit && !NOTES[_ntEdit]){ _ntEdit=null; _ntEditVal=null; }
-  var all=ntList(), q=String(_ntQ||'').trim(), ql=q.toLowerCase();
+  var all=ntAllList(), q=String(_ntQ||'').trim(), ql=q.toLowerCase(), _oldN=all.filter(function(n){ return n.old; }).length;
   var L=q ? all.filter(function(n){ return String(n.w||'').toLowerCase().indexOf(ql)>=0 || String(n.t).toLowerCase().indexOf(ql)>=0; }) : all;
   var w=ntCurW(), k=w ? ntHw(w).toLowerCase() : '';
   var mine=k ? L.filter(function(n){ return String(n.w||'').toLowerCase()===k; }) : [];
@@ -11911,7 +12018,7 @@ function ntDrawList(){
   h+='<div class="cmplab">'+(q ? '찾은 메모' : '전체 메모')+' · 최근 순 · '+rest.length+'개</div>';
   h+= rest.length ? rest.map(function(n){ return ntItemHTML(n, q); }).join('') : '<div class="cmpempty">'+(q ? '찾는 메모가 없어요' : (mine.length ? '다른 메모는 아직 없어요' : '아직 쓴 메모가 없어요'))+'</div>';
   host.innerHTML=h;
-  var c=$('ntCnt'); if(c) c.textContent='전체 '+all.length+'개';
+  var c=$('ntCnt'); if(c) c.textContent='전체 '+all.length+'개'+(_oldN?' (예전 '+_oldN+'개 포함)':'');
 }
 function ntClose(){
   var box=$('ntBox'); if(box) box.classList.remove('on');
