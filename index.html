@@ -88,6 +88,7 @@ button:disabled{background:#3a3a4a;color:#778;cursor:not-allowed}
 .sep{color:#456;margin:0 5px}
 .od{font-style:normal;font-size:.95em;color:#c9d4e0;margin-left:7px;font-weight:500;display:inline-block;word-break:break-word}
 .od::before{content:'('}
+.od .cbm,.sns .cbm{color:#c3b1f5!important;font-weight:600}.od .cbs,.sns .cbs{opacity:.6}
 .od::after{content:')'}
 .sns{display:block;font-style:normal;font-size:.8em;color:#f0a500;font-weight:bold;word-break:break-word;line-height:1.35}
 .c .sns{flex:1 1 100%;margin:3px 0 0 0}
@@ -1411,9 +1412,16 @@ kbd.kk{font-family:inherit;font-size:.72em;font-weight:600;color:#9fb3cf;border:
 #pinAskBox .pkbox{background:#12203f;border:1px solid #2a3a60;border-radius:16px;
   padding:20px;width:100%;max-width:400px;display:flex;flex-direction:column;gap:10px}
 #pinAskBox .pkt{font-size:1.2em;font-weight:700;color:#e8f0fc;margin-bottom:6px;text-align:center}
+.lks{display:inline}.lk{display:inline-block;margin:2px 0 2px 8px;padding:0 7px;border:1px dashed #7fb3e6;border-radius:8px;color:#9fd0ff;font-weight:500;font-size:.92em;max-width:100%;font-style:normal}.lk small{margin-left:4px;color:#7d97b8;font-size:.8em}
+.lk.cur{border-style:solid;border-color:#ffd479;color:#ffe4a3}.lk.cur small{color:#d9b96a}
+.lk.lkh{display:none}.lks.open .lk.lkh{display:inline-block}
+.lkmore{display:inline-block;margin:2px 0 2px 8px;padding:0 8px;border:1px solid #3d5687;border-radius:8px;color:#8fb2e0;font-size:.82em;font-weight:600;cursor:pointer;white-space:nowrap;font-style:normal}
+.c .ometa{flex-wrap:wrap}.c .ometa .lks{display:block;flex:1 0 100%;order:9;margin-top:5px}.c .ometa .lks .lk,.c .ometa .lks .lkmore{margin-left:0;margin-right:6px}
+.qdict.tb{background:#f5c542;color:#2a2000}
 #pinAskBox .pkbtn{background:#1b2b50;border:1.5px solid #2f4270;color:#dce8f8;
   border-radius:11px;padding:15px 16px;font-size:1.05em;font-weight:600;cursor:pointer}
 #pinAskBox .pkbtn.now{border-color:#f0a500;color:#ffd479}
+#pinAskBox .pkbtn .pkin{display:block;opacity:.8;margin-top:2px}
 #pinAskBox .pkbtn.later{border-color:#5eead4;color:#7fe7d4}
 #pinAskBox .pkbtn.cancel{background:none;border-color:#2a3a60;color:#8fa4c2;font-size:.95em;padding:11px}
 #pinAskBox .pkbtn:active{transform:scale(.98)}
@@ -2607,6 +2615,28 @@ var st={mode:'syn', key:null, cum:false, set:0, n:50, target:'word'};
 var MOPUP=false;      // 미풀이 정리 모드
 var SYN_TYPING=false;   // 동의어 매칭 입력 모드
 var Q=[], qi=0, ans=[], wrongs=[], fin=false, sel={};
+// 2027.02.53 (담기 회차마다 새로): 이번 회차에서 내가 「지금 복습」에 담은 단어. 회차가 바뀌면 비운다.
+//   값: 4 + (담기 전에 오답 목록 syn 에 있었으면 1) + (quiz 쪽에 있었으면 2) — 도로 빼면 담기 전 상태로 돌린다
+var PINRUN={};
+function pinRound(){ try{ return !!($('qscr').classList.contains('on') && !fin && Q && Q.length); }catch(e){ return false; } }
+function nowOn(w){ return pinRound() ? !!(w && PINRUN[w.w]) : inNow(w); }   // 문제를 푸는 중에는 「이번 회차에 내가 담았나」, 그 밖의 화면에서는 전처럼 오답 목록에 있나
+function nowSet(w, on){
+  if(!pinRound()){ setNow(w, on); return; }
+  if(on){ var v=4+((BANK.syn && BANK.syn[w.w])?1:0)+((BANK.quiz && BANK.quiz[w.w])?2:0); PINRUN[w.w]=v; bankAdd('syn', w); bankAdd('quiz', w); }
+  else { var v0=PINRUN[w.w]||0; delete PINRUN[w.w]; if(v0){ if(!(v0&1)) bankDel('syn', w); if(!(v0&2)) bankDel('quiz', w); } }
+  bankSave(); if(typeof bankUI==='function') bankUI();
+  try{ sessionSave(true); }catch(e){}
+}
+function pinRunList(){   // 이번 회차에 담았고, 틀린 목록에는 없는 것 (다음 「다시」 회차에 같이 낸다)
+  if(st.mode==='ko') return [];
+  var has={}; wrongs.forEach(function(x){ if(x && x.w) has[x.w.w]=1; });
+  var out=[];
+  for(var k in PINRUN){ if(has[k]) continue; var w0=null;
+    for(var i=0;i<Q.length;i++){ if(Q[i] && Q[i].w && Q[i].w.w===k){ w0=Q[i].w; break; } }
+    if(!w0) w0=(BANK.syn && BANK.syn[k]) || (BANK.quiz && BANK.quiz[k]) || null;
+    if(w0) out.push(w0); }
+  return out;
+}
 var SRC='normal';   // normal | retry | bank | fin | due
 // 최종 정리: FINMODE = 시작 화면에서 고른 상태 · FINRUN = 지금 푸는 시행이 최종 정리인지
 var FINMODE=false, FINRUN=false, FINDATA=null;
@@ -3114,7 +3144,8 @@ function frBoxPick(list, n){
   return out;
 }
 function frDef(t){ try{ var d=defOf(t); if(d) return d;
-    var ix=synAtIndex(); var a=ix && ix[String(t).toLowerCase().trim()]; if(a && a.length){ var b=a.filter(function(x){ return x.d || x.dm; })[0]; if(b) return b.dw ? (b.dm||b.d) : b.d; }   // 2027.01.26: 표제어가 아닌 교재 동의어는 그 동의어가 실린 뜻 줄
+    var ix=synAtIndex(); var a=ix && ix[String(t).toLowerCase().trim()]; if(a && a.length){ var _sn={}, _ot=[]; a.forEach(function(x){ var d0=x.dw ? (x.dm||x.d) : x.d; if(!d0) return; var ps=String(d0).split(/\s*[\/,;]\s*/).map(function(y){ return y.replace(/\s+/g,''); }).filter(function(y){ return !!y; }); if(!ps.length || ps.every(function(y){ return _sn[y]; })) return; ps.forEach(function(y){ _sn[y]=1; }); _ot.push(String(d0)); });   // 2027.02.54 (동의어 기본 뜻): 여러 뜻 줄에 실린 동의어는 실린 뜻을 다 (전에는 첫 줄만)
+      if(_ot.length) return _ot.slice(0,4).join(' / '); }   // 2027.01.26: 표제어가 아닌 교재 동의어는 그 동의어가 실린 뜻 줄
     return ''; }catch(e){ return ''; } }   // 교재 표제어면 교재 뜻, 아니면 앱에 있던 짧은 뜻
 // 같은 뜻 쌍의 어감 차이 한 줄 (2027.01.26 · fr.json s 셋째 칸 — 사전·교재로 판정할 때 클로드가 쓴 것)
 function frNu(head, t){ try{ var L=(FRDATA&&FRDATA.s||{})[String(head).toLowerCase().trim()]||[], k=String(t).toLowerCase().trim(); for(var i=0;i<L.length;i++) if(L[i][0]===k && L[i][2]) return L[i][2]; }catch(e){} return ''; }
@@ -3176,11 +3207,11 @@ function frRxOf(w){ try{ return FR_RX[String(w && w.id)]||[]; }catch(e){ return 
 //   이번 강 단어는 어떤 문제에서는 정답 · 다른 문제에서는 오답이라 뜻을 떠올려야 지울 수 있다. 정답과 뜻 · 사전 · 교재로 이어진 단어는 쓰지 않는다.
 var _lecCandC={k:'', list:[]};
 function lecCands(w){
-  var key=unitKeyOf(w)||'', all=(POOL && POOL.all)||[], sig=key+'|'+all.length;
+  var key=unitKeyOf(w)||'', all=(POOL && POOL.all)||[], sig=key+'|'+all.length+'|'+(SYNETY?1:0);
   if(!key) return [];
   if(_lecCandC.k===sig) return _lecCandC.list;
   var out=[], seen={};
-  function add(t, def, own, isHead){ var k=String(t||'').toLowerCase().trim(); if(!k || seen[k] || !def || !_isOneWord(t)) return; seen[k]=1; out.push({t:t, k:k, def:String(def), own:own, head:isHead?1:0}); }
+  function add(t, def, own, isHead){ var k=String(t||'').toLowerCase().trim(); if(!k || seen[k] || !def || !_isOneWord(t)) return; seen[k]=1; var _b=''; if(!isHead){ try{ _b=synBase(t); }catch(e){} } out.push({t:t, k:k, def:String(def), base:_b, own:own, head:isHead?1:0}); }
   all.forEach(function(x){ if(!x || unitKeyOf(x)!==key) return;
     if(x.type==='word') add(x.w, x.m, x, true); });
   all.forEach(function(x){ if(!x || unitKeyOf(x)!==key) return;
@@ -3194,7 +3225,7 @@ function lecOK(c, w, key, near, noS, okT, means){
   var k=c.k; if(!k || k===key || near[k] || noS[k] || okT[k]) return false;
   try{ if(typeof FORMIDX!=='undefined' && FORMIDX && FORMIDX[k]!==undefined && FORMIDX[k]===FORMIDX[key]) return false; }catch(e){}
   var px=_lecPrefix(k, key); if(px>=5 && px>=Math.min(k.length, key.length)*0.7) return false;                 // 같은 뿌리로 보이는 단어 (haughty · haughtiness)
-  for(var i=0;i<means.length;i++){ if(means[i] && shareMeaning(c.def, means[i])) return false; }               // 뜻이 겹치는 단어
+  for(var i=0;i<means.length;i++){ if(means[i] && (shareMeaning(c.def, means[i]) || (c.base && shareMeaning(c.base, means[i])))) return false; }               // 뜻이 겹치는 단어 (2027.02.54: 기본 뜻도 같이 본다)
   var D=FRDATA||{}, S=(D.s||{}), ok=true;
   (S[k]||[]).forEach(function(x){ if(x[0]===key || okT[x[0]]) ok=false; });                                    // 사전 같은 뜻으로 정답 · 표제어와 이어진 단어
   if(!ok) return false;
@@ -3755,7 +3786,8 @@ function dicBoxUI(){
     var sp=document.querySelector('#ch .ensh .enss'), open=!!(sp && sp.style.display!=='none');
     if(!T || !open){ if(el) el.style.display='none'; return; }
     if(!el){ el=document.createElement('div'); el.id='qdic'; var qr=document.getElementById('qrel'); if(!qr || !qr.parentNode) return; qr.parentNode.insertBefore(el, qr); }
-    var h='<span class="qdict">사전</span>'+esc(T)+'<small>책에는 없는 뜻 · 이번 같은 뜻 칸의 뜻</small>';
+    var _lk=null; try{ (LKS[String(q.w.w).toLowerCase().trim()]||[]).forEach(function(x){ if(!_lk && String(x[0]).replace(/\s+/g,'')===String(T).replace(/\s+/g,'')) _lk=x; }); }catch(e){}
+    var h=_lk ? '<span class="qdict tb">교재</span>'+esc(T)+'<small>'+esc(_lk[1])+' 표제어에 동의어로 실린 뜻 · 이번 같은 뜻 칸의 뜻</small>' : '<span class="qdict">사전</span>'+esc(T)+'<small>책에는 없는 뜻 · 이번 같은 뜻 칸의 뜻</small>';
     if(el.innerHTML!==h) el.innerHTML=h; el.style.display='';
   }catch(e){}
 }
@@ -3962,6 +3994,7 @@ function show(id){
     if(!target) return;
   }
   if(id!=='qscr' && id!=='copyscr'){ try{ curClear(); }catch(e){} }
+  if(id!=='qscr'){ try{ if(_syncTimer && _syncLong){ clearTimeout(_syncTimer); _syncLong=false; _syncTimer=setTimeout(function(){ _syncTimer=null; ghSync(true); }, 3000); } }catch(e){} }   // 2027.02.52: 문제 화면을 떠나면 2분짜리 기다림을 3초로 당긴다
   if(id!=='qscr' && id!=='resscr'){ try{ recUse('main'); }catch(e){} }   // 영어 → 뜻 기록은 그 퀴즈·결과 화면에서만   // 퀴즈·따라쓰기 화면을 떠나면 '풀던 화면' 기억을 지운다
   SCREENS.forEach(function(s){ var el=$(s); if(el) el.classList.remove('on'); });
   target.classList.add('on');
@@ -4017,8 +4050,48 @@ function shareMeaning(a,b){
 // (미사용) 뜻 관계 판정 - 함정 로직 제거로 더는 안 씀
 
 
+// 다른 표제어에 교재 동의어로 실려서 이어진 뜻 — 표제어에 등록된 뜻과 구별해서 같이 보여 준다 (data/lksense.json: {낱말: [[교재 뜻 줄, 실린 표제어], …]})
+var LKS={}; try{ fetch('data/lksense.json?v='+(typeof APP_VER==='string'?APP_VER:Date.now())).then(function(r){ return r.json(); }).then(function(d){ LKS=d||{}; }).catch(function(){}); }catch(e){}
+// cur = 지금 문제 단어(거기서 온 뜻은 노란 칸 · 항상 보임) · mini = 좁은 줄(목록)에서는 「이어진 뜻 N」만 보이고 누르면 펼침
+function lkHTML(word, cur, mini){ try{ var L=LKS[String(word||'').toLowerCase().trim()]; if(!L||!L.length) return '';
+  cur=String(cur||'').toLowerCase().trim();
+  var isCur=function(x){ return !!cur && String(x[1]).toLowerCase().split(' · ').indexOf(cur)>=0; };
+  var A=L.filter(isCur), B=L.filter(function(x){ return !isCur(x); }), SHOW=mini?0:2;
+  var chip=function(x, hid){ return '<span class="lk'+(isCur(x)?' cur':'')+(hid?' lkh':'')+'" title="'+esc(x[1])+' 표제어에 교재 동의어로 실린 뜻">'+esc(x[0])+'<small>← '+esc(x[1])+'</small></span>'; };
+  var h=A.map(function(x){ return chip(x,false); }).join('')+B.map(function(x,i){ return chip(x, i>=SHOW); }).join('');
+  var rest=Math.max(0, B.length-SHOW);
+  if(rest){ var lab=(mini && !A.length ? '이어진 뜻 '+rest : '외 '+rest+'개'); h+='<span class="lkmore" data-lkmore="1" data-lab="'+lab+'">'+lab+'</span>'; }
+  return '<span class="lks">'+h+'</span>'; }catch(e){ return ''; } }
+document.addEventListener('click', function(e){ var t=e.target && e.target.closest && e.target.closest('[data-lkmore]'); if(!t) return; e.stopPropagation(); e.preventDefault();
+  var b=t.closest('.lks'); if(!b) return; var on=b.classList.toggle('open'); t.textContent = on ? '접기' : t.getAttribute('data-lab'); }, true);
 function isBookWord(name){ var it=ghPoolFind(name); return !!(it && it.m); }
-function mm(name, text){ text=String(text||''); return (text && !isBookWord(name)) ? '<span class="byc">'+esc(text)+'</span>' : esc(text); }
+function mm0(name, text){ text=String(text||''); return (text && !isBookWord(name)) ? '<span class="byc">'+esc(text)+'</span>' : esc(text); }
+function mm(name, text){ var h=mm0(name, text); return h ? h+lkHTML(name, '', true) : h; }
+// 2027.02.54 (동의어 기본 뜻): 표제어가 아닌 교재 동의어(continuation 등)는 교재에 실린 자리의 뜻(「속편」)만 알고 있었다.
+//   그 낱말의 기본 뜻(어원 글 끝의 「→ 계속, 연장」 — 클로드가 쓴 것)을 앞에 같이 보여 주고, 오답 보기를 거를 때도 같이 본다.
+function synBase(t){
+  try{
+    var k=String(t).toLowerCase().trim(); if(!k || !SYNETY) return '';
+    var it=ghPoolFind(k); if(it && it.m) return '';                       // 표제어는 제 뜻이 있다
+    var e=SYNETY[k], r=e && e.r; if(!r) return '';
+    var i=r.lastIndexOf('→'); if(i<0) return '';
+    var x=r.slice(i+1).trim().replace(/\s*\([^)]*[A-Za-z][^)]*\)\s*$/,'');   // 끝의 「(○○ 자체의 기원은 불분명)」 같은 덧말은 뗀다
+    if(/[A-Za-z]{3,}/.test(x)) x=x.split(';')[0].trim();
+    if(!x || x.length>30 || /[A-Za-z]{3,}/.test(x)) return '';
+    return x;
+  }catch(e){ return ''; }
+}
+function _mPieces(x){ return String(x||'').split(/\s*[\/,;·|]\s*/).map(function(y){ return y.replace(/\([^)]*\)/g,'').replace(/\s+/g,''); }).filter(function(y){ return !!y; }); }
+function synBaseLeft(t, def){   // 교재에 실린 뜻에 이미 들어 있는 말은 빼고 남는 기본 뜻
+  var b=synBase(t); if(!b) return '';
+  var have=_mPieces(def);
+  return b.split(/\s*[,\/;]\s*/).filter(function(x){ var k=x.replace(/\([^)]*\)/g,'').replace(/\s+/g,''); if(!k) return false;
+    return !have.some(function(h){ return h===k || (k.length>=2 && h.indexOf(k)>=0) || (h.length>=2 && k.indexOf(h)>=0); }); }).join(', ');
+}
+function defHTML(t, def, noLk){   // noLk: 이어진 뜻은 부르는 쪽에서 따로 붙일 때
+  var d=String(def||''), b='', f=noLk?mm0:mm; try{ b=synBaseLeft(t, d); }catch(e){}
+  return b ? '<span class="cbm">'+esc(b)+'</span>'+(d ? '<span class="cbs"> · </span>'+f(t, d) : '') : f(t, d);
+}
 function defOf(t){
   // lex.json 은 옛 축약 사전이라 뜻이 잘려 있다 (5,044개 중 4,003개).
   // 교재 표제어면 교재 뜻을 그대로 쓰고, 표제어가 아닐 때만 lex 로 내려간다.
@@ -4116,7 +4189,7 @@ function synWhereHTML(nm){
   hwAll(nm).forEach(function(a){
     var it=(_allPool||[]).filter(function(x){ return x.vol===a.vol && x.day===a.day && String(x.w).toLowerCase().trim()===k; })[0];
     rows.push({here: here && here.vol===a.vol && here.day===a.day,
-      html:'<b>'+esc(a.tag)+'</b> 표제어'+(it && it.m ? ' <span class="swm">'+esc(it.m)+'</span>' : '')});
+      html:'<b>'+esc(a.tag)+'</b> 표제어'+(it && it.m ? ' <span class="swm">'+esc(it.m)+lkHTML(a.owner||it.w, '', true)+'</span>' : '')});
   });
   var ix=synAtIndex()||{};
   (ix[k]||[]).forEach(function(a){
@@ -4430,7 +4503,7 @@ function nzBoxPanel(sense, w, BB, DK){
     var om=synOwnMean(t) || (LEX && LEX[String(t).toLowerCase().trim()]) || '';   // 교재 표제어 뜻 → 없으면 사전 한 줄
     if(!om){ var ow=ownerOf(t); if(ow) om=ow.d; }
     return '<div class="nzrow'+(on?' nzme':'')+'"><span class="nzw">'+esc(t)+'</span>'+nzTagJoin(mark(t), dictOn?nzDictMark(dictKey, t):'')
-      +(om?'<span class="nzmean">'+(synOwnMean(t)?esc(om):mm(t, om))+'</span>':'')
+      +(om?'<span class="nzmean">'+(synOwnMean(t)?esc(om)+lkHTML(t,'',true):mm(t, om))+'</span>':'')
       +(x._fo ? '<span class="nzsub"><span class="fitonly">'+x._fo.map(function(z){ return '「'+esc(z)+'」'; }).join('')+'만</span>'+esc(x._fy||x.n||'')+'</span>'
           : ((x.n||x.why)?'<span class="nzsub">'+esc(x.n||x.why)+'</span>':''))+'</div>';
   }
@@ -4589,7 +4662,7 @@ function phraseWordHTML(w){
   var rows=ws.map(function(x){
     return '<div class="pwrow"><b>'+esc(x.w)+'</b>'
          + (x.at?'<span class="hwat">'+esc(x.at)+'</span>':'')
-         + '<span class="pwm">'+esc(x.m)+'</span>'
+         + '<span class="pwm">'+esc(x.m)+lkHTML(x.w,'',true)+'</span>'
          + (x.note?'<div class="pwn">'+esc(x.note)+'</div>':'')+'</div>';
   }).join('');
   return '<div class="pwwrap pbox sky"><div class="pbt">이 표현 속 단어</div>'+rows+'</div>';
@@ -4692,7 +4765,7 @@ function nuancePanel(sense, w, extra){
     return '<div class="nzrow'+(on?' nzme':'')+'">'
          + '<span class="nzw">'+esc(t)+'</span>'
          + nzTagJoin(mark(t, from), nzDictMark(sense, t))
-         + (om?'<span class="nzmean">'+(synOwnMean(t)?esc(om):mm(t, om))+'</span>':'')
+         + (om?'<span class="nzmean">'+(synOwnMean(t)?esc(om)+lkHTML(t,'',true):mm(t, om))+'</span>':'')
          + (sub?'<span class="nzsub">'+esc(sub)+'</span>':'')
          + '</div>';
   }
@@ -4778,7 +4851,7 @@ function wordPanel(name){
   if(!m && !r && !R) return phrsynHTML(name, true);
   var h='<div class="wpanel pbox sky"><div class="wptop"><b>'+esc(name)+'</b>'
       + hwAll(name).map(function(x){ return '<span class="hwat">'+esc(x.tag)+' #'+x.id+'</span>'; }).join('')+'</div>';
-  if(m) h+='<div class="wpm">'+((it && it.m)?esc(m):mm(name, m))+'</div>';
+  if(m) h+='<div class="wpm">'+((it && it.m)?esc(m)+lkHTML(name):mm0(name, m)+lkHTML(name))+'</div>';
   var extra='';
   if(r) extra+='<div class="wpr"><em>어원</em> '+rootLinkHTML(r, name)+'</div>';
   extra+=formsLineHTML(name);
@@ -4824,7 +4897,7 @@ function prepHTML(w){
 
 // 사지선다 해설: 뜻 전체 + 동의어 전체 (구분 없이)
 function renderFlat(w){
-  var h = '<div class="m">'+esc(w.m)+'</div>';
+  var h = '<div class="m">'+esc(w.m)+lkHTML(w.w)+'</div>';
   h += usageHTML(w);
   h += prepHTML(w);
   if(w.s && w.s.length) h += '<div class="s">'+synHTML(w.s, w.w)+'</div>';
@@ -4834,7 +4907,7 @@ function renderFlat(w){
 // 뜻-동의어 쌍을 줄줄이 렌더 (하이라이트할 뜻 지정 가능)
 function renderPairs(w, hl){
   if(!w.p || !w.p.length){
-    var h='<div class="m">'+esc(w.m)+'</div>';
+    var h='<div class="m">'+esc(w.m)+lkHTML(w.w)+'</div>';
     if(w.s&&w.s.length) h+='<div class="s">'+synHTML(w.s, w.w)+'</div>';
     return h;
   }
@@ -5632,9 +5705,19 @@ var _syncTimer=null;
 function syncSoon(){
   if(!ghReady() || !GH.auto) return;
   if(_ghApplying) return;          // 받아 온 기록을 반영하는 중에 생긴 저장은 '새 기록'이 아니다
-  clearTimeout(_syncTimer);
+  // 2027.02.52: 문제를 푸는 중에는 2분에 한 번만 올린다 (전에는 답할 때마다 3초 뒤 — 기록 전체를 모으고 견주느라 다음 문제로 넘길 때 화면이 멈췄다).
+  //   회차를 끝내면 바로(next), 앱을 나가거나 가리면 바로(syncFlush) 올리는 것은 그대로. 홈 같은 다른 화면에서는 전처럼 3초 뒤.
+  var _inQ=false; try{ _inQ=$('qscr').classList.contains('on') && !fin; }catch(e){}
+  if(_inQ){
+    if(_syncTimer && _syncLong) return;                      // 이미 2분짜리가 기다리는 중 — 답할 때마다 뒤로 미루지 않는다
+    clearTimeout(_syncTimer); _syncLong=true;
+    _syncTimer=setTimeout(function(){ _syncTimer=null; _syncLong=false; ghSync(true); }, 120000);
+    return;
+  }
+  clearTimeout(_syncTimer); _syncLong=false;
   _syncTimer=setTimeout(function(){ _syncTimer=null; ghSync(true); }, 3000);
 }
+var _syncLong=false;
 
 // ── 단어 메모 (내가 만든 설명) ──
 var MKEY='voca_memo_v1', MEMO={};
@@ -5804,10 +5887,31 @@ function dailyRoundLog(w){
 }
 var DAILY_GOAL=400;
 
+// 2027.02.52: 저장을 화면 그린 뒤로 미루고 한 번으로 모은다 — 전에는 답 하나를 채점할 때 기록 전체를 그 자리에서 두 번 글자로 바꿔 써서, 기록이 많을수록 화면이 멈췄다.
+//   앱을 나가거나 가릴 때(pagehide · visibilitychange)는 기다리던 저장을 바로 쓴다. 늦어도 0.25초 안에 쓴다.
+var _lateQ=[], _lateOn=false;
+function lateRun(){ _lateOn=false; var q=_lateQ; _lateQ=[]; q.forEach(function(f){ try{ f(); }catch(e){} }); }
+function lateDo(fn){
+  if(_lateQ.indexOf(fn)<0) _lateQ.push(fn);
+  if(_lateOn) return; _lateOn=true;
+  var done=false, go=function(){ if(done) return; done=true; lateRun(); };
+  try{ requestAnimationFrame(function(){ setTimeout(go, 0); }); }catch(e){}
+  setTimeout(go, 250);
+}
+function lateFlush(){ if(_lateQ.length){ lateRun(); try{ if(LS && typeof LS.flush==='function') LS.flush(); }catch(e){} } }   // 큰 저장칸에도 바로 (앱을 나갈 때는 0.3초 뒤 쓰기를 기다릴 수 없다)
+var _stDirty={};
+function statsFlush(){
+  var names=Object.keys(_stDirty); _stDirty={};
+  names.forEach(function(nm){
+    try{ if(nm===REC) lsSet(SKEY, JSON.stringify(slimLocalMap(STATS)));
+         else if(RS[nm] && RS[nm].SKEY) lsSet(RS[nm].SKEY, JSON.stringify(slimLocalMap(RS[nm].STATS))); }catch(e){}
+  });
+}
 function statsSave(){
   _rvDirty=true;
   if(typeof syncSoon==='function') syncSoon();
-  lsSet(SKEY, JSON.stringify(slimLocalMap(STATS)));
+  _stDirty[(typeof REC==='string' && REC) || 'main']=1;
+  lateDo(statsFlush);
 }
 // 간격반복(SRS): 연속 정답 단계별로 복습 간격을 늘림 (분 단위)
 var SRS_STEPS=[0, 1440, 4320, 10080, 21600, 43200]; // 0분,1일,3일,7일,15일,30일
@@ -6055,7 +6159,7 @@ function _penDraw(){
       +'<div class="pnum">'+(i)+'</div>'
       +'<div class="pbody">'
       +'<div class="pw">'+esc(w.w)+ (!mine && w.wrong ? '<span class="pcnt">'+w.wrong+'회 틀림</span>' : '') +'</div>'
-      +'<div class="pm">'+esc(w.m||'')+'</div>'
+      +'<div class="pm">'+esc(w.m||'')+lkHTML(w.w)+'</div>'
       + (w.r ? '<div class="pr">'+esc(w.r)+'</div>' : '')
       + (w.s&&w.s.length ? '<div class="ps">동의어: '+w.s.map(esc).join(', ')+'</div>' : '')
       +'</div></div>';
@@ -6573,7 +6677,7 @@ setInterval(function(){
   }catch(e){}
 },1500);
 
-var APP_VER = '2027.02.51';  // 이 파일의 버전. ver.json과 비교해 새 버전 감지
+var APP_VER = '2027.02.57';  // 이 파일의 버전. ver.json과 비교해 새 버전 감지
 var VER = APP_VER;  // 데이터 URL 캐시 키. 배포 때만 바뀌므로 브라우저 캐시가 제대로 재사용됨
 function loadJ(p){
   // 데이터 파일은 URL에 버전(v=)이 붙어 캐시가 자동 갱신되므로 브라우저 캐시를 허용한다.
@@ -6686,6 +6790,7 @@ function checkVersion(defer){
       var cur = new URLSearchParams(location.search).get('app');
       if(cur !== d.v){
         var u = location.pathname + '?app=' + encodeURIComponent(d.v);
+        try{ lateFlush(); }catch(e){}   // 2027.02.52: 기다리던 저장을 먼저 쓴다
         location.replace(u);  // 새 주소 → 사파리가 최신 HTML을 가져옴
         return false;
       }
@@ -6740,10 +6845,12 @@ document.addEventListener('visibilitychange', function(){
     recheckVersion();
     try{ if(ghReady() && GH.auto && Date.now()-(GH.last||0) > 10000) ghSync(true); }catch(e){}
   } else {
+    try{ lateFlush(); }catch(e){}   // 2027.02.52: 기다리던 저장을 먼저 쓴다
     syncFlush();
   }
 });
-window.addEventListener('pagehide', function(){ syncFlush(); });
+window.addEventListener('pagehide', function(){ try{ lateFlush(); }catch(e){} syncFlush(); });
+window.addEventListener('beforeunload', function(){ try{ lateFlush(); }catch(e){} });
 // 올릴 기록이 기다리는 중이면 지금 바로 올린다 (앱을 나갈 때)
 function syncFlush(){
   try{ if(_syncTimer && ghReady() && GH.auto){ clearTimeout(_syncTimer); _syncTimer=null; ghSync(true); } }catch(e){}
@@ -7507,7 +7614,7 @@ function start(){
           if(qk) Q.push(qk);
         }
         if(!Q.length){ msg('❌ 낼 수 있는 문제가 없습니다','err'); show('setup'); return; }
-        qi=0; ans=new Array(Q.length).fill(null); wrongs=[]; fin=false; MOPUP=false;
+        qi=0; ans=new Array(Q.length).fill(null); wrongs=[]; PINRUN={}; fin=false; MOPUP=false;
         hide(); show('qscr'); draw(); sessionSave();
       }).catch(function(e){ msg('❌ '+(e&&e.message||e),'err'); show('setup'); });
       return;
@@ -7585,7 +7692,7 @@ function rwLinkFill(card, hw){
   _cmpEntry(hw, unit).then(function(e){
     var b=card.querySelector('.rwbody'); if(!b) return;
     if(!e){ b.innerHTML='<span class="rtempty">교재에서 이 단어 정보를 찾지 못했어요</span>'; return; }
-    b.innerHTML='<div class="rtm">'+esc(e.m||'')+'</div>'
+    b.innerHTML='<div class="rtm">'+esc(e.m||'')+lkHTML(e.w,'',true)+'</div>'
       + (e.r ? '<div class="r rwr">'+rootLinkHTML(e.r, e.w)+'</div>' : '<div class="rtempty">이 단어는 어원 줄이 없어요</div>');
   });
 }
@@ -7626,7 +7733,7 @@ function drawRoots(q){
       var at = (w.v&&w.d) ? '<span class="hwat">'+w.v+'권 '+w.d+'강</span>' : '';
       var hit = hitWord && w.w.toLowerCase()===hitWord ? ' hit' : '';
       return '<div class="rw"><span class="rwe wtap'+hit+'" data-w="'+esc(w.w)+'">'+esc(w.w)+'</span>'
-           + '<span class="rwm">'+esc(w.m||'')+at+'</span></div>';
+           + '<span class="rwm">'+esc(w.m||'')+lkHTML(w.w,'',true)+at+'</span></div>';
     }
     var head=g.w.slice(0,CUT).map(row).join('');
     var rest=hid?('<div class="rrest" style="display:none">'+g.w.slice(CUT).map(row).join('')+'</div>'
@@ -7989,7 +8096,7 @@ function simPanelHTML(word){
   var h2='<span class="crootlabel">비슷하게 생긴 단어</span><div class="simlist">';
   sims.forEach(function(it){
     h2+='<div class="simrow'+(it.same?' same':'')+'">'
-      +'<span class="sw wtap" data-w="'+esc(it.w)+'">'+esc(it.w)+'</span><span class="sm">'+esc(it.m)+'</span>'
+      +'<span class="sw wtap" data-w="'+esc(it.w)+'">'+esc(it.w)+'</span><span class="sm">'+esc(it.m)+lkHTML(it.w,'',true)+'</span>'
       +'<span class="su">'+(it.vol?it.vol+'권 '+it.day+'강':'')+(it.same?' · 이 강':'')+'</span></div>';
   });
   return h2+'</div>'+_pp;
@@ -8288,7 +8395,7 @@ function relateHTML(w){
           var it=(typeof _allPool!=='undefined'&&_allPool) ? _allPool.filter(function(x){return x.id===a.id;})[0] : null;
           return '<div class="relrow"><b>'+esc(w.w)+'</b><span class="relat">'+esc(a.tag)+'</span>'
                + '<span class="relrole">#'+a.id+'</span>'
-               + '<span class="relm">'+esc((it&&it.m)||'')+'</span></div>';
+               + '<span class="relm">'+esc((it&&it.m)||'')+((it&&it.m)?lkHTML(it.w,'',true):'')+'</span></div>';
         }).join('') + '</div>';
   }
   if(R.f && R.f.length){
@@ -8504,7 +8611,7 @@ function renderFocus(w){
     +'<div class="focuslabel">'+(/<span class="dwhy">/.test(label)?label:esc(label))+'</div></div>'
     // 시선 이동 없이 참고할 수 있게, 바로 아래에 메인 단어+뜻을 작게
     + (isMain ? ''    // 첫 항목은 라벨에 이미 뜻이 나오므로 생략
-              : '<div class="focusmain"><b>'+esc(mw)+'</b> · '+esc(w.m)+'</div>');
+              : '<div class="focusmain"><b>'+esc(mw)+'</b> · '+esc(w.m)+lkHTML(w.w)+'</div>');
   // ── 입력창에 정답을 흐리게 깔아 덧쓰는 느낌으로 ──
   var inp=$('cinput');
   if(inp) inp.placeholder = items[cur];
@@ -8726,7 +8833,7 @@ function drawCopy(){
         var sd=synSense(w, items[i]);
         if(sd) sub='<span class="canssub">'+esc(sd)+'</span>';
       } else if(i===0 && mode!=='sentence'){    // 첫 항목(메인 단어)엔 전체 뜻
-        sub='<span class="canssub main">'+esc(w.m)+'</span>';
+        sub='<span class="canssub main">'+esc(w.m)+lkHTML(w.w)+'</span>';
       }
       var hasRoot = (i>0) && !!rootOfWord(items[i]);
       ah+='<span class="cans'+(i===0?' cur':'')+(isSent?' sent':'')+(hasRoot?' hasroot':'')+'" data-i="'+i+'" data-w="'+esc(items[i])+'">'
@@ -9043,7 +9150,7 @@ function launch(list, opts){
       if(q) Q.push(q);
     }
     if(!Q.length){ msg('역방향으로 낼 수 있는 문제가 없습니다','err'); show('setup'); return; }
-    qi=0; ans=new Array(Q.length).fill(null); wrongs=[]; fin=false; MOPUP=false;
+    qi=0; ans=new Array(Q.length).fill(null); wrongs=[]; PINRUN={}; fin=false; MOPUP=false;
     hide(); show('qscr'); draw(); sessionSave();
     return;
   }
@@ -9070,7 +9177,7 @@ function launch(list, opts){
   } else {
     Q = list.map(buildQuiz);
   }
-  qi=0; ans=new Array(Q.length).fill(null); wrongs=[]; fin=false; MOPUP=false;
+  qi=0; ans=new Array(Q.length).fill(null); wrongs=[]; PINRUN={}; fin=false; MOPUP=false;
   hide();
   show('qscr');
   draw();
@@ -9131,7 +9238,8 @@ function sessionsLoad(){ try{ var r=LS.getItem(SESMAP); if(r) SESSIONS=JSON.pars
   // 예전에 따로 두던 '마지막 세션' 사본은 강별 보관으로 옮기고 지운다 (같은 걸 두 번 저장하던 것 — 저장 공간 절약)
   try{ var raw=LS.getItem(SESKEY); if(raw){ var d0=JSON.parse(raw); if(d0&&d0.Q){ var k0=sesKeyOf(d0); if(!SESSIONS[k0] || (SESSIONS[k0].ts||0)<(d0.ts||0)) SESSIONS[k0]=d0; } LS.removeItem(SESKEY); } }catch(e){}
   try{ var gone=0; for(var k in SESSIONS){ var d=SESSIONS[k]; if(d) sesRepair(d); if(!sesOk(d) || (SESDEL[k] && (d.ts||0)<=SESDEL[k])){ delete SESSIONS[k]; gone++; } } if(gone) sessionsSave(); }catch(e){} }
-function sessionsSave(){ lsSet(SESMAP, JSON.stringify(SESSIONS)); }
+function sessionsFlush(){ lsSet(SESMAP, JSON.stringify(SESSIONS)); }
+function sessionsSave(){ lateDo(sessionsFlush); }   // 2027.02.52: 풀다 만 회차 목록도 화면 그린 뒤 한 번에 (칸을 채점 · 넘길 때마다 목록 전체를 그 자리에서 다시 쓰던 것)
 // 저장 공간이 꽉 차 저장에 실패하면 알린다 (조용히 실패하면 기록이 어긋나거나 사라짐)
 var _lsFailT=0, LS_FAIL='';
 function lsSet(k, v){
@@ -9190,7 +9298,7 @@ function sessionSave(quiet){
     });
     // ★ 답 목록은 복사해서 넣는다 — 화면에서 푸는 답 목록과 저장된 기록이 한 몸이 되면
     //   저장이 한 번 실패했을 때 '옛 문제 목록 + 늘어난 답 목록'이 섞여 남는다 (49강 오류의 원인)
-    var data={ mode:st.mode, key:st.key, cum:st.cum, src:SRC, qi:qi, ans:ans.slice(), wrongs:wrongs.slice(), Q:qd, ts:Date.now(), fin:FINRUN?1:0 };
+    var data={ mode:st.mode, key:st.key, cum:st.cum, src:SRC, qi:qi, ans:ans.slice(), wrongs:wrongs.slice(), pins:JSON.parse(JSON.stringify(PINRUN)), Q:qd, ts:Date.now(), fin:FINRUN?1:0 };
     if(SRC==='normal' && CUR_CHUNK) data.chunk=CUR_CHUNK;
     var k=sesKeyOf(data);
     SESSIONS[k]=data;                    // 강별로 보관 (기기 간 동기화)
@@ -9280,7 +9388,7 @@ function sessionResume(sesKey){
         Q[qi2]=nq2;
       }
     }catch(e){}
-    qi=d.qi; ans=d.ans; wrongs=d.wrongs||[]; fin=false;
+    qi=d.qi; ans=d.ans; wrongs=d.wrongs||[]; PINRUN=(d.pins && typeof d.pins==='object' && !Array.isArray(d.pins)) ? JSON.parse(JSON.stringify(d.pins)) : {}; fin=false;
     hide();
     show('qscr');
     draw();
@@ -9291,7 +9399,7 @@ function sessionResume(sesKey){
     if(tok!==_resTok) return;
     // 로드 실패해도 저장된 opts로 최소 진행
     Q=build(false);
-    qi=d.qi; ans=d.ans; wrongs=d.wrongs||[]; fin=false;
+    qi=d.qi; ans=d.ans; wrongs=d.wrongs||[]; PINRUN=(d.pins && typeof d.pins==='object' && !Array.isArray(d.pins)) ? JSON.parse(JSON.stringify(d.pins)) : {}; fin=false;
     hide(); show('qscr'); draw();
   });
   return true;
@@ -9370,7 +9478,9 @@ function findWordById(id, wkey){
 
 // 방금 틀린 것만 다시
 function retryWrong(){
-  if(!wrongs.length) return;
+  var _pl=[]; try{ _pl=pinRunList(); }catch(e){}
+  if(!wrongs.length && !_pl.length) return;
+  var _wr=wrongs.concat(_pl.map(function(w){ return {w:w, kind:'syn', pin:1}; }));   // 틀린 것 + 이번 회차에 담은 것
   if(st.mode==='ko'){
     var ks=wrongs.filter(function(x){ return x.kind==='ko' && x.sense; });
     if(!ks.length) return;
@@ -9379,21 +9489,21 @@ function retryWrong(){
     for(var i=0;i<ks.length;i++){ var qk=buildKo(ks[i].sense, ks[i].w); if(qk) Q.push(qk); }
     if(!Q.length){ msg('❌ 다시 낼 문제를 만들지 못했습니다','err'); return; }
     Q=shuf(Q);
-    qi=0; ans=new Array(Q.length).fill(null); wrongs=[]; fin=false; MOPUP=false;
+    qi=0; ans=new Array(Q.length).fill(null); wrongs=[]; PINRUN={}; fin=false; MOPUP=false;
     hide(); show('qscr'); draw(); sessionSave();
     return;
   }
-  var list = wrongs.map(function(x){ return x.w; });
+  var list = _wr.map(function(x){ return x.w; });
   if(st.mode==='fr' && FRDATA){
     var _prev={}; Q.forEach(function(q,i){ if(q && q.w && q.kind==='en' && q.fr && !q.again && !q.short && ans[i] && !_prev[q.w.w]) _prev[q.w.w]={q:q, a:ans[i]}; });
     var _fo2=(FRUNIT==='unit') ? {swap:!!SWAP.fr, half:SWAP.fr===1} : {}, _nQ=[];
-    wrongs.forEach(function(x){ if(!x || !x.w) return; var P=_prev[x.w.w], nq=null;
+    _wr.forEach(function(x){ if(!x || !x.w) return; var P=_prev[x.w.w], nq=null;
       if(P){ try{ nq=frAgainQ(P.q, P.a, true); }catch(e){ nq=null; } }
       if(!nq){ _RETRYALL=true; try{ nq=buildFr(x.w, _fo2); }catch(e){ nq=null; } finally{ _RETRYALL=false; } }
       if(nq){ delete nq.again; delete nq.why; _nQ.push(nq); } });
     if(_nQ.length){
       SRC='retry'; try{ qtStart(); }catch(e){}
-      Q=_nQ; qi=0; ans=new Array(Q.length).fill(null); wrongs=[]; fin=false; MOPUP=false;
+      Q=_nQ; qi=0; ans=new Array(Q.length).fill(null); wrongs=[]; PINRUN={}; fin=false; MOPUP=false;
       hide(); show('qscr'); draw(); sessionSave();
       return;
     }
@@ -10165,7 +10275,7 @@ function enFinish(q, chosen, wr){
     bankAdd('syn', q.w);
     statsRight(q.w, 'syn');
   } else {
-    if(!q.again) bankDel('syn', q.w);
+    if(!q.again && !PINRUN[q.w.w]) bankDel('syn', q.w);
     statsRight(q.w, 'syn');
   }
   bankSave();
@@ -10624,7 +10734,7 @@ function submitSyn(ov){
   } else {
     // 목록에서 빼는 건 '처음 만났을 때 맞힌 경우'뿐. 같은 시행 안에서 다시 나와 맞힌 건 빼지 않는다.
     // (오답풀기 시행은 다시 나오는 문제가 없으니 맞히면 늘 빠진다)
-    if(!q.again) bankDel('syn', q.w);
+    if(!q.again && !PINRUN[q.w.w]) bankDel('syn', q.w);
     statsRight(q.w, 'syn');
   }
   bankSave();
@@ -11124,7 +11234,7 @@ function autoPinBoth(w){
   var r=STATS[w.w];
   if(!(r && r.pinned)){ pinForReview(w, true); }          // 안 담겨 있으면 목록 + 지금 오답에
   else if(!r.pinNow){                                      // 목록에만 담겨 있으면 지금 오답에도
-    r.pinNow=1; bankAdd('syn', w); bankAdd('quiz', w); bankSave(); statsSave();
+    r.pinNow=1; if(pinRound() && !PINRUN[w.w]) PINRUN[w.w]=4+((BANK.syn && BANK.syn[w.w])?1:0)+((BANK.quiz && BANK.quiz[w.w])?2:0); bankAdd('syn', w); bankAdd('quiz', w); bankSave(); statsSave();
     if(typeof bankUI==='function') bankUI();
   }
   try{ pinBtnUI('pinBtn', w); pinBtnUI('dockPin', w); }catch(e){}
@@ -11156,7 +11266,7 @@ function pick(i){
     bankAdd('quiz', q.w);
     statsWrong(q.w, 'quiz');
   } else {
-    if(!q.again) bankDel('quiz', q.w);   // 틀렸다가 다시 나와 맞힌 건 복습 목록에서 빼지 않는다 (동의어 매칭과 같게)
+    if(!q.again && !PINRUN[q.w.w]) bankDel('quiz', q.w);   // 틀렸다가 다시 나와 맞힌 건 복습 목록에서 빼지 않는다 (동의어 매칭과 같게)
     statsRight(q.w, 'quiz');
   }
   bankSave();
@@ -11243,7 +11353,7 @@ function _replay0(){
     if(q0 && q0.kind==='ko'){ var ak0=$('ask'); if(ak0) ak0.textContent=''; if(el) el.textContent=''; }
     else if(el && q0 && q0.w){
       if(q0.swap) el.innerHTML=' · '+esc(q0.swap.d)+'<span class="swapof">('+esc(q0.w.w)+'의 동의어)</span>';   // 자리 바꾼 문제: 그 줄 뜻 + 누구 동의어인지
-      else el.innerHTML=((q0.kind==='syn'||q0.kind==='quiz'||q0.kind==='en') ? wposHTML(q0.w) : '')+' · '+esc(q0.w.m);   // 단어 옆에 품사 · 뜻
+      else el.innerHTML=((q0.kind==='syn'||q0.kind==='quiz'||q0.kind==='en') ? wposHTML(q0.w) : '')+' · '+esc(q0.w.m)+lkHTML(q0.w.w);   // 단어 옆에 품사 · 뜻 (+ 초안: 다른 표제어에서 온 뜻)
       try{ var _bn=BOOKONLY[String(q0.w.id)]; if(_bn && !q0.swap) el.innerHTML+='<span class="bkonly" title="'+esc(_bn)+'">교재 뜻 · 사전엔 없음</span>'; }catch(e){}
       var ak=$('ask'); if(ak) ak.textContent='';  // 안내 문구는 비움
       // 동의어 매칭: 정답 공개 후 표제어 바로 밑에 어원 한 줄(→ 앞부분만, 조각은 누를 수 있음)
@@ -11282,7 +11392,7 @@ function _replay0(){
       var kbody='<span class="otxt">'+esc(ko.t)+'</span>';
       var kmeta='';
       if(ko.ok && ko.item) kmeta+=koWhereHTML(ko.item);            // 어디에 나온 건지 다 표시
-      else { if(ko.def) kmeta+='<em class="od">'+mm(ko.t, ko.def)+'</em>'; kmeta+=hwTagHTML(ko.t, null); }
+      else { if(ko.def) kmeta+='<em class="od">'+mm0(ko.t, ko.def)+'</em>'+lkHTML(ko.t, '', true); kmeta+=hwTagHTML(ko.t, null); }
       if(rootOfWord(ko.t)) bs[i].classList.add('hasroot');
       bs[i].classList.add('koopt');
       bs[i].innerHTML=(knum?knum.outerHTML:'')+kbody+(kmeta?'<span class="ometa">'+kmeta+'</span>':'');
@@ -11309,11 +11419,11 @@ function _replay0(){
       var _mvo = _tbo && frSrcOf(q, o).mvp;   // 2027.01.57: MVP에서 온 것은 칸 색 없이 은색 「MVP」 표시만
       if(_tbo && !_mvo) bs[i].classList.add('tbopt');
       var body = (_tbo ? (_mvo ? '<span class="tbbadge mvp">MVP</span>' : '<span class="tbbadge">교재</span>') : '')+'<span class="otxt">'+esc(o.t)+'</span>'
-        + ((o.ok && o.sense) ? '<em class="sns">'+(senseFullHTML(o.t, fitSense(o.sense, o.t)) || esc(fitSense(o.sense, o.t)))+'</em>' : '')
+        + ((o.ok && o.sense) ? '<em class="sns">'+(function(){ var _bl=''; try{ _bl=synBaseLeft(o.t, fitSense(o.sense, o.t)); }catch(e){} return _bl ? '<span class="cbm">'+esc(_bl)+'</span><span class="cbs"> · </span>' : ''; })()+(senseFullHTML(o.t, fitSense(o.sense, o.t)) || esc(fitSense(o.sense, o.t)))+'</em>' : '')
         + (_own ? '<em class="sown">교재에 실린 '+esc(o.t)+' 뜻은 '+esc(_own)+'</em>' : '');
       // 2027.02.38: 이어 풀기 직후처럼 다른 강 단어를 다 불러오기 전에 만든 문제는 선지 뜻이 비어 있다 → 그릴 때 다시 찾아 채운다
       if(q.fr && o && !o.def && o.fr!=='C'){ try{ var _fd=frDef(o.t); if(_fd) o.def=_fd; }catch(e){} }
-      var meta = (!o.ok && o.def) ? '<em class="od">'+mm(o.t, o.def)+'</em>' : '';
+      var meta = (!o.ok && o.def) ? '<em class="od">'+defHTML(o.t, o.def, true)+'</em>'+lkHTML(o.t, q.prompt||(q.w&&q.w.w), true) : '';   // 오답 보기는 「이어진 뜻 N」만 (누르면 펼침)
       // 어원은 선지 99.9%에 있어 표시할 값어치가 없다 → 표시 안 함 (누르면 나오는 건 그대로)
       if(rootOfWord(o.t)) bs[i].classList.add('hasroot');
       // 철자가 비슷한 단어가 있으면 작은 점 하나만
@@ -11343,7 +11453,7 @@ function _replay0(){
       else if(o.fr==='U') _fn='<span class="finnote u">'+esc(o.fn||'')+'</span>';
       else if(o.fr==='L') _fn='<span class="finnote lk">헷갈리는 철자</span>';   // 2027.01.28: 비슷하지만 다름과 다른 색
       else if(o.fr==='C') _fn='<span class="finnote s">이 문제 단어 · 문장 속 형태 「'+esc(q.cform||'')+'」</span>';
-      if(o.fr && o.def && !(o.ok && o.sense) && meta.indexOf('class="od"')<0) meta='<em class="od">'+mm(o.t, o.def)+'</em>'+meta;   // 최종 복습: 정답 선지도 뜻을 보여 준다
+      if(o.fr && o.def && !(o.ok && o.sense) && meta.indexOf('class="od"')<0) meta='<em class="od">'+defHTML(o.t, o.def, true)+'</em>'+lkHTML(o.t, q.prompt||(q.w&&q.w.w), !o.ok)+meta;   // 최종 복습: 정답 선지도 뜻을 보여 준다
       if(o.fin==='N') body=body.replace('<span class="otxt">'+esc(o.t)+'</span>', '<span class="otxt">'+esc(o.t)+'</span><span class="simtag">비슷하지만 다름</span>');
       else if(o.wb && !o.ok) body=body.replace('<span class="otxt">'+esc(o.t)+'</span>', '<span class="otxt">'+esc(o.t)+'</span><span class="simtag wbtag'+(o.wb===2?' ew':'')+'">'+(o.wb===2?'틀린 단어':'내 단어장')+'</span>');
       var _ambOK = q.kind==='en' && q.fr && (o.sec==='s'||o.sec==='a') && !_tbo && !(o.sec==='s' && o.ok && frSrcOf(q,o).tb);   // 2027.01.36: 애매 버튼 (교재 동의어 빼고)
@@ -11480,7 +11590,7 @@ function pinForReview(w, nowToo){
     STATS[k].pinned=0;
     STATS[k].pinNow=0;
     STATS[k].pinT=Date.now();
-    bankDel('syn', w); bankDel('quiz', w);
+    bankDel('syn', w); bankDel('quiz', w); delete PINRUN[k];
     bankSave();
   } else {
     STATS[k].pinned=1;
@@ -11490,6 +11600,7 @@ function pinForReview(w, nowToo){
     STATS[k].due=Date.now();
     STATS[k].streak=0;
     if(nowToo){                      // 지금 오답 풀기에도 넣기
+      if(pinRound() && !PINRUN[k]) PINRUN[k]=4+((BANK.syn && BANK.syn[k])?1:0)+((BANK.quiz && BANK.quiz[k])?2:0);
       bankAdd('syn', w); bankAdd('quiz', w);
       bankSave();
     }
@@ -11513,7 +11624,7 @@ function setKeep(w, on){
 // 버튼 모양 갱신 (id를 넘겨받아 해당 화면 버튼만 건드림)
 function pinBtnUI(id, w){
   var b=$(id); if(!b||!w) return;
-  var keep=isPinned(w), now=inNow(w), on=keep||now;
+  var keep=isPinned(w), now=nowOn(w), on=keep||now;
   var parts=[]; if(now) parts.push('지금 복습'); if(keep) parts.push('계속 볼 목록');
   b.className='pinbtn'+(on?' pinned':'');
   b.textContent = on ? ('담김 · '+parts.join(' · ')+' (누르면 고치기)') : '복습에 담기';
@@ -11531,10 +11642,11 @@ function pinAsk(w, btnId){
     document.body.appendChild(host);
   }
   var draw=function(){
-    var now=inNow(w), keep=isPinned(w);
+    var now=nowOn(w), keep=isPinned(w), _rd=pinRound(), _inB=inNow(w);
+    var _nd=_rd ? ('다음 「다시」 회차에 또 나와요 · 맞혀도 오답 목록에 남아요'+((!now && _inB)?'<span class="pkin">지금은 틀려서 오답 목록에만 있어요 — 안 담으면 맞힐 때 빠져요</span>':'')) : '「이 강 오답」·「전체 오답」에 들어가요 · 맞히면 빠져요';
     host.innerHTML='<div class="pkwrap"><div class="pkbox">'
       +'<div class="pkt">'+esc(w.w)+' 담기 <span class="pksub">두 곳에 같이 담을 수 있어요</span></div>'
-      +'<button class="pkbtn now'+(now?' pkon':'')+'" data-pk="now"><span class="pkk">1</span>지금 복습<span class="pkst">'+(now?'담김 ✓':'안 담김')+'</span><span class="pkd">「이 강 오답」·「전체 오답」에 들어가요 · 맞히면 빠져요</span></button>'
+      +'<button class="pkbtn now'+(now?' pkon':'')+'" data-pk="now"><span class="pkk">1</span>지금 복습<span class="pkst">'+(now?'담김 ✓':'안 담김')+'</span><span class="pkd">'+_nd+'</span></button>'
       +'<button class="pkbtn later'+(keep?' pkon':'')+'" data-pk="later"><span class="pkk">2</span>계속 볼 목록<span class="pkst">'+(keep?'담김 ✓':'안 담김')+'</span><span class="pkd">맞혀도 안 빠지고, 직접 뺄 때까지 남아요</span></button>'
       +'<button class="pkbtn cancel" data-pk="cancel"><span class="pkk">Esc</span>닫기</button>'
       +'</div></div>';
@@ -11542,7 +11654,7 @@ function pinAsk(w, btnId){
   draw();
   host.style.display='';
   _pinAskPick=function(v){
-    if(v==='now'){ setNow(w, !inNow(w)); draw(); pinBtnUI(btnId, w); return; }
+    if(v==='now'){ nowSet(w, !nowOn(w)); draw(); pinBtnUI(btnId, w); return; }
     if(v==='later'){ setKeep(w, !isPinned(w)); draw(); pinBtnUI(btnId, w); return; }
     _pinAskPick=null;
     host.style.display='none';
@@ -11865,7 +11977,7 @@ function _wbCardHTML(it, e){
     + hwAll(name).map(function(x){ return '<span class="hwat">'+esc(x.tag)+'</span>'; }).join('')
     + '<button class="cmpdel" data-wbdel="'+esc(name)+'">빼기</button></div>';
   if(e){
-    h+='<div class="wbm">'+esc(e.m||'')+'</div>';
+    h+='<div class="wbm">'+esc(e.m||'')+lkHTML(e.w,'',true)+'</div>';
     var b='';
     var keep=_shownSyn; _shownSyn=null;
     try{ b+=renderPairs(e, null); }catch(x){}
@@ -12174,7 +12286,7 @@ function startMis(scope){
     });
     if(!Qs.length) throw new Error('풀 수 있는 단어가 없어요');
     SRC='mis';
-    Q=Qs; qi=0; ans=new Array(Q.length).fill(null); wrongs=[]; fin=false; MOPUP=false;
+    Q=Qs; qi=0; ans=new Array(Q.length).fill(null); wrongs=[]; PINRUN={}; fin=false; MOPUP=false;
     hide(); show('qscr'); draw();
   }).catch(function(e){ msg('❌ '+e.message,'err'); });
 }
@@ -12229,7 +12341,7 @@ function srFamDraw(){
   res.slice(0,_fmLim).forEach(function(f){
     h+='<div class="srfam"><div class="srfh">'+f.map(esc).join(' · ')+'</div>';
     f.forEach(function(w){ var it=ghPoolFind(w), t=formTag(w);
-      h+='<div class="srrow" data-w="'+esc(w)+'"><b>'+esc(w)+'</b> '+(t?'<span class="hwat">'+esc(t)+'</span>':'')+'<div class="srm">'+esc((it&&it.m)||relMean(w,''))+'</div></div>'; });
+      h+='<div class="srrow" data-w="'+esc(w)+'"><b>'+esc(w)+'</b> '+(t?'<span class="hwat">'+esc(t)+'</span>':'')+'<div class="srm">'+esc((it&&it.m)||relMean(w,''))+lkHTML(w,'',true)+'</div></div>'; });
     h+='</div>';
   });
   if(res.length>_fmLim) h+='<button class="rtmore srfmore">나머지 '+(res.length-_fmLim)+'개 더 보기</button>';
@@ -12246,7 +12358,7 @@ function srDraw(){
     res.slice(0,LIM).forEach(function(e){
       h+='<div class="srrow" data-w="'+esc(e.w)+'"'+(e.of?' data-of="'+esc(e.of[0])+'"':'')+'><b>'+esc(e.w)+'</b> '
         + hwAll(e.w).map(function(a){ return '<span class="hwat">'+esc(a.tag)+'</span>'; }).join('')
-        + '<div class="srm">'+(e.hw ? esc(e.m) : '<span class="srof">'+e.of.slice(0,3).map(esc).join(', ')+'의 동의어</span>')+'</div></div>';
+        + '<div class="srm">'+(e.hw ? esc(e.m)+lkHTML(e.w) : '<span class="srof">'+e.of.slice(0,3).map(esc).join(', ')+'의 동의어</span>')+'</div></div>';
     });
     if(!res.length) h+='<div class="cmpempty">찾는 단어가 없어요</div>';
   } else h+='<div class="cmplab">영어 단어나 한글 뜻을 입력하세요</div>';
@@ -12412,7 +12524,7 @@ function _cmpCardHTML(it, e){
   if(e){
     var keep=_shownSyn; _shownSyn=null;
     var b='';
-    try{ b+=renderPairs(e, null); }catch(x){ b+='<div class="m">'+esc(e.m||'')+'</div>'; }
+    try{ b+=renderPairs(e, null); }catch(x){ b+='<div class="m">'+esc(e.m||'')+lkHTML(e.w)+'</div>'; }
     _shownSyn=keep;
     if(e.r) b+='<div class="r" style="margin-top:7px">'+rootFromHTML(e)+rootLinkHTML(e.r, e.w)+'</div>';
     if(e.ex && e.ex.en) b+='<div class="ex pbox sky"><div class="pbt">예문</div><b>'+esc(e.ex.en)+'</b>'
@@ -12736,7 +12848,9 @@ function finish(){
     $('rm').textContent = (p>=90?'완벽해요 🎊' : p>=70?'거의 다 왔어요 💪' : '틀린 것부터 다시 보세요 📌') + tail;
   }
 
-  $('retry').style.display = wrongs.length ? '' : 'none';
+  var _pl=[]; try{ _pl=pinRunList(); }catch(e){}
+  $('retry').style.display = (wrongs.length || _pl.length) ? '' : 'none';
+  $('retry').textContent = _pl.length ? (wrongs.length ? '틀린 것 + 담은 것 다시 (틀린 '+wrongs.length+' · 담은 '+_pl.length+')' : '담은 것 다시 ('+_pl.length+')') : '틀린 것만 다시';
   $('wbtn').style.display = wrongs.length ? '' : 'none';
   $('wrong').style.display='none';
   try{ chunkDayLog(); }catch(e){}   // 2027.01.74: 그날 끝낸 묶음을 달력에
