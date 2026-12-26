@@ -1359,6 +1359,7 @@ kbd.kk{font-family:inherit;font-size:.72em;font-weight:600;color:#9fb3cf;border:
 /* 오늘 복습 */
 #dueGo{background:#f0a500;color:#1a1a2e;font-weight:700}
 /* 품사 표시 (정답 공개 후) */
+.psg{display:inline;margin-right:12px}.psg .wpos{margin-right:5px}.chm{font-style:normal;font-size:.72em;color:#b9c3e6;margin-left:5px;font-weight:400}.ensum .tbc .chm{color:#cfe9dc}.ensum .tbcs{min-width:0;flex:1}.ensum .tbc{max-width:100%;white-space:normal;box-sizing:border-box}
 .wpos{display:inline-flex;gap:4px;margin-right:8px;vertical-align:.12em}
 .wvt{font-size:.62em;font-style:normal;color:#a7c7a0;border:1px solid #3e6a48;border-radius:6px;padding:0 5px;align-self:center;white-space:nowrap}
 .wpos i{font-style:normal;font-size:.72em;font-weight:700;padding:1px 7px;border-radius:7px;border:1px solid;line-height:1.35;letter-spacing:0}
@@ -1384,6 +1385,13 @@ kbd.kk{font-family:inherit;font-size:.72em;font-weight:600;color:#9fb3cf;border:
 .qbtnrow{float:right;display:flex;gap:6px;margin:-4px 0 4px 10px}
 .qbtnrow .cmpnear{float:none;margin:0}
 .ovbox .cmpchip .cnum{display:inline-block;min-width:1.2em;color:#8fa8cc;font-size:.8em;margin-right:5px}
+.ovbox .wbgrp{margin-bottom:10px}
+.ovbox .wbgl{font-size:.8em;font-weight:700;margin:0 0 6px;display:flex;align-items:center;gap:6px}
+.ovbox .wbgl .wbgn{color:#6f86b8;font-weight:400}
+.ovbox .wbg-h .wbgl{color:#e8ecff}.ovbox .wbg-tb .wbgl{color:#ffd166}.ovbox .wbg-d .wbgl{color:#4ecca3}.ovbox .wbg-n .wbgl{color:#e0a96d}.ovbox .wbg-x .wbgl{color:#8fa8cc}
+.ovbox .wbg-tb .cmpchip{border-color:#8a6d1e}.ovbox .wbg-d .cmpchip{border-color:#2d6b57}.ovbox .wbg-n .cmpchip{border-color:#7a5a32}.ovbox .wbg-a .wbgl{color:#8fd3ff}.ovbox .wbg-a .cmpchip{border-color:#2f5f86}
+.ovbox .cmpchip .wbcm{display:block;font-size:.72em;color:#8fa8cc;font-weight:400;margin-top:2px;max-width:13em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.ovbox .cmpchip .wbcs{font-size:.7em;color:#b89a4a;margin-left:5px}
 .ovbox .cmpchip .ctag{color:#8fa8cc;font-size:.78em;margin-left:5px}
 .ovbox .wbitem{border-top:1px solid #22325a;padding:12px 0 6px}
 .ovbox .wbitem:first-of-type{border-top:0}
@@ -1613,6 +1621,7 @@ kbd.kk{font-family:inherit;font-size:.72em;font-weight:600;color:#9fb3cf;border:
 .chkc{flex:1 1 130px;background:#16213e;border:1px solid #2f4270;border-radius:10px;padding:8px 10px;cursor:pointer;display:flex;flex-direction:column;gap:3px}
 .chkc b{color:#e8f0fc;font-size:.98em}.chkc span{color:#9fb4d6;font-size:.84em}
 .chkc.on{border-color:#4ecca3;background:#163a31}.chkc.on b{color:#7fe0c2}
+.bank button.chkl{flex:0 0 auto!important;align-self:flex-start;background:#1a2a20!important;border:1px solid #2d6b57!important;color:#8fe3c0!important;border-radius:8px!important;font-size:.76em!important;padding:2px 7px!important;min-height:0!important;font-weight:600!important;margin:0!important}
 .bank button.chkw{flex:0 0 auto!important;align-self:flex-start;background:#2a1a1a!important;border:1px solid #5a2a2a!important;color:#ff9a9a!important;border-radius:8px!important;font-size:.8em!important;padding:3px 9px!important;min-height:0!important;font-weight:600!important;margin-top:2px}
 .chkrvh{color:#ffd479;font-weight:700;font-size:.9em;margin:10px 0 3px}
 .chkcrit{color:#8fa8cc;font-size:.8em;line-height:1.45;margin-bottom:5px}
@@ -2091,6 +2100,16 @@ kbd.kk{font-family:inherit;font-size:.72em;font-weight:600;color:#9fb3cf;border:
 #exq .exs{font-size:1.1em;line-height:1.55;color:#e8ecff}
 #exq .exs u{color:#ffd166;font-weight:700;text-underline-offset:4px}
 #exq .exk{margin-top:5px;color:#aab4d8;font-size:.96em;display:none}
+#exq .exg + .exg{margin-top:16px;padding-top:12px;border-top:1px solid #2a4a7a}
+#exq .exgh{display:flex;align-items:center;gap:10px;margin:8px 0 8px;flex-wrap:wrap}
+#exq .exgs{background:#2a3f72;color:#ffd166;font-weight:700;border-radius:8px;padding:3px 11px;font-size:.98em}
+#exq .exgn{color:#8fa3d8;font-size:.86em}#exq .exgn b{color:#8fd3ff;font-weight:700}
+#exq .exrt{margin-bottom:5px}#exq .exrt .exgs{font-size:.84em;padding:2px 9px}
+#exq .exs .exsy{color:#8fd3ff;font-weight:700;border-bottom:2px dotted #8fd3ff}
+#exq .exsyt{margin-top:5px;font-size:.9em;color:#8fd3ff}#exq .exsyt .exsyd{color:#8fa3d8}
+#exq .exk .exkm{color:#ffd166;font-weight:600}
+#exq .exgrpw{margin-left:auto;display:inline-flex;border:1px solid #2a4a7a;border-radius:8px;overflow:hidden}#exq .exgrpb{background:none;border:0;color:#8fa3d8;padding:5px 12px;font-size:.9em;cursor:pointer}#exq .exgrpb.on{background:#2a3f72;color:#ffd166;font-weight:700}#exq .exgrpw + .exfoldb{margin-left:8px}#exq.fold .exgrpw{display:none}
+#exq.fold .exg{display:none}#exq.fold .exsyt,#exq:not(.done) .exsyt{display:none}
 #exq.done .exk{display:block}
 #exq .exh .exc{margin-left:6px;font-size:.88em;color:#6f86b8}
 #exqtog.on{border-color:#4ecca3;color:#4ecca3}
@@ -2136,6 +2155,49 @@ body.exst0 #exq .exn{display:block}
 #ch .ensec.ena button.c.ok .onum,#ch button.c.ashowc .onum{background:#5aa9ff!important;color:#06192e!important}
 #ch .ensec.ena button.c.mr.ok::before,#ch .ensec.ena button.c.mr.miss::before{color:#9fd0ff!important}
 #ch .ensec.ena button.c.miss{border-color:#5aa9ff!important}
+
+.ensum .esv{min-width:0}.ensum .tbcs{min-width:0!important;flex:1 1 0!important}.ensum .tbc{white-space:normal!important;max-width:100%!important}
+
+.lsa{font-size:.6em;color:#9fb3dd;margin-left:5px;font-weight:400;letter-spacing:0}
+</style>
+<style>.ety2{display:block;margin-top:3px}.ety2l{display:block;padding:3px 0 3px 26px;position:relative;text-align:left}.ety2l+.ety2l{border-top:1px dashed #33507f}.ety2n{position:absolute;left:0;top:6px;width:18px;height:18px;border-radius:50%;background:#2c3f73;color:#ffd166;font-size:12px;font-weight:700;line-height:18px;text-align:center}.ety2m{display:inline-block;background:#2a3b6b;color:#ffd166;border-radius:6px;padding:0 7px;margin-right:7px;font-size:.88em;font-weight:700}#ch .c.synopt .otxt{flex:0 1 auto;max-width:100%}.ensum .esv .eso{display:inline-block;white-space:normal;max-width:100%;word-break:keep-all}.relblk .fmw,.relblk .fmw b{white-space:normal;word-break:keep-all}#ch .c .ometa{max-width:100%;min-width:0}#ch .c .ometa .hwat{white-space:normal;flex:0 1 auto;min-width:0;max-width:100%}#ch .c .odw{max-width:100%;overflow-wrap:anywhere}</style><style>
+.r.hsmall button.xmbtn{border-color:#e8798c;color:#ffb3c0}.r.hsmall button.xmbtn.has{background:#3a1f2c}
+#pinAskBox .pkbtn.xm{border-color:#e8798c;color:#ffb3c0}
+#xmscr{max-width:820px}
+.xmr1,.xmr2,.xmr3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.xmr2{margin-top:9px}.xmr3{margin-top:9px;justify-content:flex-end}
+#xmhome{flex:none;width:auto;margin:0;padding:9px 13px;font-size:.92em}.xmtt{color:#ffb3c0;font-size:1.05em}#xmcnt{margin-left:auto;color:#8fa3c8;font-size:.9em}
+.wlseg{display:inline-flex;border:1px solid #35507f;border-radius:9px;overflow:hidden}
+.wlseg button{width:auto;margin:0;padding:7px 11px;border:0;border-radius:0;background:transparent;color:#9fb0d2;font-size:.88em;font-weight:600}
+.wlseg button.on{background:#2c4a80;color:#fff}
+#xmscr .xmsm{width:auto;margin:0;padding:7px 12px;font-size:.88em}#xmscr .xmquiz{margin-left:auto;background:#e94560;color:#fff;border-color:#e94560}
+#xmprog{height:4px;background:#0f3460;border-radius:9px;overflow:hidden;margin:12px 0}#xmprog i{display:block;height:100%;background:#e8798c;width:0}
+#xmcard{background:#16213e;border:1px solid #35507f;border-radius:16px;padding:18px 20px;min-height:340px;display:flex;flex-direction:column;cursor:pointer;text-align:left}
+.xmc1{display:flex;justify-content:space-between;color:#8fa3c8;font-size:.84em}
+#xmw{font-size:2.3em;font-weight:800;color:#fff;margin:auto 0;text-align:center;overflow-wrap:anywhere}
+#xmhint{color:#8fa3c8;text-align:center;font-size:.88em}
+#xmback{display:none}#xmcard.back #xmback{display:block}#xmcard.back #xmhint{display:none}#xmcard.back #xmw{margin:12px 0 4px;font-size:1.7em;text-align:left}
+.xmm{font-size:1.1em;color:#ffe9b0;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}.xmm .psg{margin-right:12px}
+.xml{display:grid;grid-template-columns:78px 1fr;gap:10px;padding:8px 0;border-top:1px dashed #2a3b66;margin-top:8px;line-height:1.6}.xml>b{color:#8fa3c8;font-weight:600;font-size:.88em;white-space:nowrap}
+.xml i{font-style:normal;color:#8fa3c8;font-size:.9em;margin-right:7px}.xml .g{display:block}.xmtb{color:#ffd166;font-weight:600}.xmdc{color:#6fe0b8}.xmop{color:#ff9c9c}
+.xmnav{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px;margin-top:12px}.xmnav button{margin:0;padding:13px 6px;font-size:1.02em}#xmflip{background:#2c4a80;color:#fff}
+#xmlist{display:none;margin-top:12px}.xmli{display:grid;grid-template-columns:minmax(130px,26%) 1fr auto;gap:10px;align-items:baseline;padding:8px 4px;border-bottom:1px solid #22304f;text-align:left}
+.xmli .w{font-weight:700;color:#fff;overflow-wrap:anywhere}.xmli .m{color:#c4cfe8;font-size:.93em;word-break:keep-all}.xmli .m small{display:block;color:#ffd166;font-size:.92em;margin-top:2px}
+.xmli button{width:auto;margin:0;padding:4px 9px;font-size:.78em;border-radius:7px;background:transparent;border:1px solid #4a5670;color:#9fb0d2}
+.xmno{padding:46px 10px;text-align:center;color:#8fa3c8;line-height:1.8}
+@media(max-width:600px){#xmw{font-size:1.9em}.xml{grid-template-columns:66px 1fr;gap:8px}.xml>b{font-size:.8em}.xmli{grid-template-columns:minmax(100px,34%) 1fr auto}#xmscr .xmquiz{margin-left:0}}
+.xbs{margin:0 0 10px;padding:9px 12px;border-radius:10px;background:#3a2f12;color:#ffd166;font-size:1.08em}.xbs b{font-size:.8em;color:#e0b84a;margin-right:8px}.xbx{color:#ffd166}.xbo{color:#8fa3c8;margin-left:8px}.xbn{color:#8fa3c8;font-weight:500;font-size:.78em}
+#xatop{display:none;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px}.xaseg{flex-wrap:wrap}.xaseg button small{font-weight:400;opacity:.8;margin-left:4px}
+#xaout.on{background:#2c4a80;color:#fff}
+#xafind{flex:1 1 180px;min-width:0;width:auto;margin:0;padding:8px 12px;font-size:.95em;border-radius:9px;border:1px solid #35507f;background:#0f1a33;color:#fff}
+.xapos{display:block;margin-bottom:3px}.xapos .wpos{margin-right:7px}
+.xmli .m .wpos{margin-right:5px}.xmli .m .xapos{display:inline;margin-right:10px}
+#xaq{display:none;margin-top:12px}.xaqw{background:#16213e;border:1px solid #35507f;border-radius:16px;padding:18px 20px;text-align:left}.xaqw h3{margin:6px 0 14px;font-size:1.9em;color:#fff;overflow-wrap:anywhere}
+.xaqo{display:grid;gap:9px}.xaqo button{display:block;width:100%;margin:0;padding:13px 15px;text-align:left;font-size:1em;font-weight:500;line-height:1.5;background:#0f3460;border:1px solid #1f4a80;border-radius:11px;color:#e8eefc;word-break:keep-all}.xaqo button b{color:#8fa3c8;margin-right:10px}
+.xaqo button.ok{background:#1d5a47;border-color:#3fd0a0}.xaqo button.no{background:#7a2438;border-color:#e94560}.xaqo button.dim{opacity:.5}
+#xaq .xmnav{grid-template-columns:1fr 1.6fr}
+#xmscr .wlseg button{white-space:nowrap}
+#xmsrc button{padding:7px 7px;font-size:.83em}#xmscr .xmr2{gap:7px}
+@media(max-width:600px){.xaqw h3{font-size:1.6em}#xatop .xaseg{display:flex;flex-wrap:nowrap;width:100%}.xaseg button{flex:1 1 auto;padding:6px 4px}.xaseg button small{display:block;margin:1px 0 0}#xmsrc{display:grid;grid-template-columns:repeat(3,1fr);width:100%}#xmsrc button{padding:9px 4px;font-size:.84em}}
 </style>
 </head>
 <body>
@@ -2195,6 +2257,7 @@ body.exst0 #exq .exn{display:block}
       <button id="calGo">달력</button>
       <button class="clr" id="penHomeGo">손으로 쓸 단어</button>
       <button class="clr wbbtn" id="wbHomeGo">내 단어장</button>
+      <button class="clr xmbtn" id="xmHomeGo">시험 직전</button>
       <button class="clr misbtn" id="misHomeGo">잘못 고른 단어</button>
       <button class="clr" id="ntHomeGo">메모</button>
     </div>
@@ -2451,6 +2514,24 @@ body.exst0 #exq .exn{display:block}
     <span id="brcnt"></span>
   </div>
   <div id="brlist"></div>
+</div>
+
+<div class="scr" id="xmscr">
+  <div id="xmtop">
+    <div class="xmr1"><button class="b2" id="xmhome">처음으로</button><b class="xmtt">시험 직전에 볼 단어</b><span id="xmcnt"></span></div>
+    <div class="xmr2"><div class="wlseg" id="xmsrc"><button data-s="p" class="on">담은 단어</button><button data-s="w">3번 이상 틀린 단어</button><button data-s="b">둘 다</button><button data-s="f">자주 나온 단어</button><button data-s="e">표현</button><button data-s="a">MVP2 Appendix</button></div>
+      <div class="wlseg" id="xmview"><button data-v="c" class="on">카드</button><button data-v="l">한눈에</button></div>
+      <button class="b2 xmsm" id="xmshuf">섞기</button><button class="b2 xmsm xmquiz" id="xmquiz">문제로 풀기</button></div>
+  </div>
+  <div id="xatop" style="display:none"><div class="wlseg xaseg" id="xatier"></div><button class="b2 xmsm" id="xaout"></button><input id="xafind" type="search" placeholder="영어나 뜻으로 찾기" autocomplete="off" autocapitalize="off" spellcheck="false" style="display:none"></div>
+  <div id="xmcardw">
+    <div id="xmprog"><i></i></div>
+    <div id="xmcard" tabindex="0"><div class="xmc1"><span id="xmlec"></span><span id="xmwr"></span></div><div id="xmw"></div><div id="xmhint">카드를 누르면 뜻과 동의어가 나와요</div><div id="xmback"></div></div>
+    <div class="xmnav"><button class="b2" id="xmprev">이전</button><button class="b2" id="xmflip">뒤집기</button><button class="b2" id="xmnext">다음</button></div>
+    <div class="xmr3"><button class="b2 xmsm" id="xmdrop">목록에서 빼기</button></div>
+  </div>
+  <div id="xmlist"></div>
+  <div id="xaq"></div>
 </div>
 
 <div class="scr" id="rootscr">
@@ -3023,8 +3104,12 @@ var EXDATA=null;
 var FUNDATA=null;
 function funLoad(){ if(FUNDATA) return Promise.resolve(FUNDATA);
   return loadJ('data/fun.json').then(function(d){ FUNDATA=d||{}; return FUNDATA; }).catch(function(){ FUNDATA={}; return FUNDATA; }); }
-function exLoad(){ if(EXDATA) return Promise.resolve(EXDATA);
-  return loadJ('data/examples.json').then(function(d){ EXDATA=d||{}; return EXDATA; }).catch(function(){ EXDATA={}; return EXDATA; }); }
+// 2027.02.75: 예문 파일이 커져(GitHub 웹 업로드 25MB 제한) 단어 번호 500개씩 30개로 나눔(data2/ex_00~29.json) — 지금 단어가 든 것만 불러온다
+var EXPART={};
+function exLoad(id){ var n=Math.min(29, Math.floor((+id||0)/500)), k=(n<10?'0':'')+n; if(EXPART[k]) return EXPART[k];
+  EXPART[k]=loadJ('data2/ex_'+k+'.json').then(function(d){ EXDATA=EXDATA||{}; for(var x in d) EXDATA[x]=d[x]; return EXDATA; })
+    .catch(function(){ delete EXPART[k]; EXDATA=EXDATA||{}; return EXDATA; });
+  return EXPART[k]; }
 var _frDP=null;
 function frDataLoad(){
   if(FRDATA) return Promise.resolve(FRDATA);
@@ -3650,6 +3735,7 @@ function buildFr(w, opt){
     }
   }catch(e){}
   try{ frFillWrong(q, w); }catch(e){}   // 2027.01.71: 놓친 정답만 끼워 넣어 생긴 칸에도 오답 보기를 채운다
+  try{ nwFix(q, w); }catch(e){}   // 2027.02.79
   frAShowStrip(q);   // 2027.01.68: 반대말 보기만
   frApplyNeed(q);   // 2027.01.29: 칸별 맞힐 개수 설정
   try{ if(_dacc && q.opts.some(function(o){ return o.ok && o.sec==='s'; })) _dacc.commit(); }catch(e){}   // 2027.02.51 (초록 누적): 같은 뜻 칸이 실제로 나올 때만 「나온 것」으로 적는다
@@ -3746,11 +3832,39 @@ function exqMark(en, w){
   var n=-1;
   return esc2(en).replace(/&amp;|&lt;|[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'\-]*/g, function(tok){ if(tok==='&amp;' || tok==='&lt;') return tok; n++; return on[n] ? '<u>'+tok+'</u>' : tok; });
 }
+// 2027.02.58 (예문 뜻 표시, 재현님 12/11 「방안 1·2 둘 다」 · 12/18 「그렇게 해」): 표제어는 전처럼 노란 밑줄, 문장에 든 동의어는 하늘색 점선 밑줄
+function exGrpOn(){ try{ return LS.getItem('voca_exgrp')!=='0'; }catch(e){ return true; } }   // 예문을 뜻별로 묶어 볼지 (기본: 묶음) — 고른 대로 계속
+function exqMark2(en, w, syn){
+  var esc2=function(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'); };
+  var on={}, os={}; exmIdx(en, w).forEach(function(i){ on[i]=1; });
+  if(syn){ try{ exmIdx(en, syn).forEach(function(i){ if(!on[i]) os[i]=1; }); }catch(e){} }
+  var n=-1;
+  return esc2(en).replace(/&amp;|&lt;|[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'\-]*/g, function(tok){ if(tok==='&amp;' || tok==='&lt;') return tok; n++; return on[n] ? '<u>'+tok+'</u>' : (os[n] ? '<span class="exsy">'+tok+'</span>' : tok); });
+}
+// 해석에서 그 뜻에 해당하는 말(뜻의 앞부분이 그대로 들어 있을 때만)을 굵게
+// 2027.02.77: 「계속되다, 살아남다」처럼 쉼표로 나뉜 말도 각각 굵게 · 괄호 안 설명은 빼고 · 「몰아내다 → 몰아냈다」처럼 줄어든 꼴도
+function exkForms(t){
+  var s=t.replace(/(하다|되다|적인|한|인|의|다|적|히|게|은|는)$/,''); s=s.length>=2 ? s : t;
+  var out=[s]; if(!/다$/.test(t) || s===t || t.slice(0,-1)!==s) return out;
+  var c=s.charCodeAt(s.length-1)-0xAC00; if(c<0 || c>11171 || c%28) return out;
+  var v=Math.floor(c/28)%21, h=s.slice(0,-1), to={0:0,1:1,4:4,5:5,6:6,20:6,8:9,13:14}[v];   // ㅏㅐㅓㅔㅕ 그대로 · ㅣ→ㅕ · ㅗ→ㅘ · ㅜ→ㅝ
+  if(to===undefined) return out;
+  var b=0xAC00+(Math.floor(c/588)*21+to)*28;
+  out.push(h+String.fromCharCode(b+20)); if(to!==v) out.push(h+String.fromCharCode(b));   // 냈 · 던졌/던져
+  return out;
+}
+function exkStems(sense){ var out=[]; String(sense||'').replace(/\([^)]*\)|\[[^\]]*\]/g,' ').split(/[\/,;]/).forEach(function(p){ p=p.replace(/[~()\[\]]/g,'').trim(); if(!p) return; out=out.concat(exkForms(p.split(/\s+/).pop())); }); if(!out.length){ var q=String(sense||'').replace(/[~()\[\]]/g,'').trim(); if(q) out=exkForms(q.split(/\s+/).pop()); } return out.filter(function(x){ return x.length>=2; }); }
+function exkMark(ko, sense){
+  var h=String(ko==null?'':ko).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  var st=exkStems(sense).sort(function(a,b){ return b.length-a.length; }); if(!st.length) return h;
+  var re=new RegExp('('+st.map(function(x){ return x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }).join('|')+')[가-힣]*','g');
+  return h.replace(re, function(m){ return '<b class="exkm">'+m+'</b>'; });
+}
 function exqShow(q){
   var old=document.getElementById('exq'); if(old) old.remove();
   try{ exqTogUI(); }catch(e){}
   if(!EXQ || !q || !q.w || q.kind!=='en' || !q.fr) return;
-  exLoad().then(function(){
+  exLoad(q.w.id).then(function(){
     if(Q[qi]!==q || document.getElementById('exq') || !EXQ) return;
     var rows=EXDATA && EXDATA[String(q.w.id)]; if(!rows || !rows.length) return;
     var _un0=(ans[qi]===null || ans[qi]===undefined) && !q._exDone;   // 1차 채점(뜻 · 같은 뜻)에서도 채점 뒤로 본다
@@ -3761,11 +3875,27 @@ function exqShow(q){
     var pick=[rows[q._exi]];
     if(!_un0){ for(var k=1;k<rows.length;k++) pick.push(rows[(q._exi+k)%rows.length]); }
     var box=document.createElement('div'); box.id='exq';
-    box.innerHTML='<div class="exh">예문'+(rows.length>1?' <span class="exc">'+(_un0?'1 / '+rows.length:'전체 '+rows.length+'문장')+'</span>':'')+'</div>'+pick.map(function(row){ return '<div class="exr"><div class="exs">'+exqMark(row[1], q.w.w)+'</div><div class="exk">'+String(row[2]||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div></div>'; }).join('');
+    var _exHead='<div class="exh">예문'+(rows.length>1?' <span class="exc">'+(_un0?'1 / '+rows.length:'전체 '+rows.length+'문장')+'</span>':'')+'</div>';
+    if(_un0){   // 풀기 전: 전과 같다 (뜻을 보이면 답이 보이므로)
+      box.innerHTML=_exHead+pick.map(function(row){ return '<div class="exr"><div class="exs">'+exqMark(row[1], q.w.w)+'</div><div class="exk">'+String(row[2]||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</div></div>'; }).join('');
+    } else {    // 2027.02.58 (예문 뜻 표시): 채점 뒤에는 뜻마다 묶고, 문장에 든 동의어를 표시하고, 해석에서 그 뜻에 해당하는 말을 굵게
+      var _e2=function(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;'); };
+      var _row=function(row, chip){ var sy=(row[3]==='s' && row[4]) ? String(row[4]) : '';
+        return '<div class="exr">'+(chip?'<div class="exrt"><span class="exgs">'+_e2(row[0])+'</span></div>':'')
+          +'<div class="exs">'+exqMark2(row[1], q.w.w, sy)+'</div>'
+          +(sy?'<div class="exsyt"><b>'+_e2(sy)+'</b> = '+_e2(q.w.w)+' <span class="exsyd">「'+_e2(row[0])+'」 뜻으로</span></div>':'')
+          +'<div class="exk">'+exkMark(row[2], row[0])+'</div></div>'; };
+      var _nS={}, _nSn=0; pick.forEach(function(row){ var k=String(row[0]||''); if(!_nS[k]){ _nS[k]=1; _nSn++; } }); box._exMulti=(_nSn>1);
+      if(_nSn>1 && !exGrpOn()){ box.innerHTML=_exHead+pick.map(function(row){ return _row(row, true); }).join(''); }
+      else { var _gs=[], _gi={};
+        pick.forEach(function(row){ var k=String(row[0]||''); if(_gi[k]===undefined){ _gi[k]=_gs.length; _gs.push({s:k, rows:[]}); } _gs[_gi[k]].rows.push(row); });
+        box.innerHTML=_exHead+_gs.map(function(g){ var sy=[]; g.rows.forEach(function(r){ if(r[3]==='s' && r[4] && sy.indexOf(r[4])<0) sy.push(r[4]); });
+          return '<div class="exg"><div class="exgh"><span class="exgs">'+_e2(g.s)+'</span><span class="exgn">'+g.rows.length+'문장'+(sy.length?' · 동의어가 든 문장: <b>'+sy.map(_e2).join(', ')+'</b>':'')+'</span></div>'+g.rows.map(function(r){ return _row(r, false); }).join('')+'</div>'; }).join(''); }
+    }
     var _un=_un0;
     if(!_un) box.classList.add('done');   // 채점 뒤에는 해석도 보인다
     if(!_un){ var _open=(q._exOpen!==undefined) ? !!q._exOpen : exOpenPref();   // 2027.02.37(11/18 밤 확정): 한 번 펼치면 다음 문제부터도 펼친 채로 — 다시 「접기」를 누를 때까지
-      if(!_open) box.classList.add('fold'); var _h=box.querySelector('.exh'); if(_h) _h.insertAdjacentHTML('beforeend','<button type="button" class="exfoldb">'+(_open?'접기 ▴':'펼치기 ▾')+'</button>'); }   // 2027.02.31 초안: 채점 뒤 예문은 접어 두고 정리 상자를 먼저   // 2027.02.31 초안: 채점 뒤 예문은 접어 두고 정리 상자를 먼저
+      if(!_open) box.classList.add('fold'); var _h=box.querySelector('.exh'); if(_h && box._exMulti) _h.insertAdjacentHTML('beforeend','<span class="exgrpw"><button type="button" class="exgrpb'+(exGrpOn()?' on':'')+'" data-g="1">뜻별로</button><button type="button" class="exgrpb'+(exGrpOn()?'':' on')+'" data-g="0">순서대로</button></span>'); if(_h) _h.insertAdjacentHTML('beforeend','<button type="button" class="exfoldb">'+(_open?'접기 ▴':'펼치기 ▾')+'</button>'); }   // 2027.02.31 초안: 채점 뒤 예문은 접어 두고 정리 상자를 먼저   // 2027.02.31 초안: 채점 뒤 예문은 접어 두고 정리 상자를 먼저
     box.insertAdjacentHTML('beforeend','<div class="exn">화면을 누르거나 Enter = 표제어 보기</div>');
     var qw=document.getElementById('qw'); if(qw && qw.parentNode) qw.parentNode.insertBefore(box, qw);
     if(_un && !q._exSeen && !fin) document.body.classList.add('exst0');   // 처음에는 예문만
@@ -3829,6 +3959,10 @@ function mposOne(c, ps, vmap){
   if(cand.length===1) return cand[0];
   return '';
 }
+function laPosOf(w, c, ps, vmap){ try{ var la=w && w.la; if(la){ for(var i=0;i<la.length;i++) if(mposClean(la[i][0])===c) return la[i][2]||'';
+    var p0=[], s0=String(w.lp0||''); for(var j=0;j<s0.length;j++){ if(MPOS_NM[s0[j]] && p0.indexOf(s0[j])<0) p0.push(s0[j]); } if(p0.length) return mposOne(c, p0, vmap); } }catch(e){} return mposOne(c, ps, vmap); }
+function laMark(w, f){ var h=esc(f); try{ var ls=w && w.ls && w.ls[f]; if(ls && ls.length){ var MAXA=3; h+='<small class="lsa" title="'+esc(ls.join(' · '))+'">= '+esc(ls.slice(0,MAXA).join(' · '))+(ls.length>MAXA?' 외 '+(ls.length-MAXA):'')+'</small>'; } }catch(e){} return h; }   // 다른 표제어 칸에 같은 뜻이 다른 말로 적혀 있으면 그 뜻 옆에 작게
+function mLineHTML(w){ return String((w&&w.m)||'').split(' / ').map(function(f){ return laMark(w, f.trim()); }).join(' / '); }
 function mposGroups(w){
   if(!w || w.dv || typeof WPOS==='undefined' || !WPOS) return null;
   var p=String(WPOS[String(w.id)]||''), ps=[]; for(var i=0;i<p.length;i++){ if(MPOS_NM[p[i]] && ps.indexOf(p[i])<0) ps.push(p[i]); }
@@ -3836,7 +3970,7 @@ function mposGroups(w){
   var vmap={}; ((typeof VTVI!=='undefined' && VTVI && VTVI[String(w.id)])||[]).forEach(function(x){ vmap[mposClean(x[0])]=x[1]+(x[2]?' · '+x[2]:''); });
   var hom={}; if(note){ (note.match(/'[^']+'/g)||[]).forEach(function(qt){ qt.replace(/'/g,'').split(/[,·]/).forEach(function(z){ z=mposClean(z); if(z) hom[z]=1; }); }); }
   var G={}, order=[];
-  String(w.m||'').split(' / ').forEach(function(f){ var c=mposClean(f); if(!c) return; var k=mposOne(c, ps, vmap)||'?'; if(!G[k]){ G[k]=[]; order.push(k); } G[k].push({t:c, v:vmap[c]||'', h:!!hom[c]}); });
+  String(w.m||'').split(' / ').forEach(function(f){ var c=mposClean(f); if(!c) return; var k=laPosOf(w, c, ps, vmap)||'?'; if(!G[k]){ G[k]=[]; order.push(k); } G[k].push({t:c, v:vmap[c]||'', h:!!hom[c]}); });
   return {order:order, G:G, note:note};
 }
 function homShow(q){ try{ var es=document.getElementById('ensum'); if(!es || es.style.display==='none' || !q || !q.w) return; var old=es.querySelector('.eshom'); if(old) old.remove();
@@ -3862,7 +3996,7 @@ function enRevealExtra(q, a){
     var _mo=null; try{ _mo=(STATS[q.w.w]||{}).mo||null; }catch(e){}
     var _gput=function(lab, cls, o, p, note){ if(!_G[lab]){ _G[lab]={cls:cls, c:[]}; _GO.push(lab); }
       var m=_mo && _mo[frMissKey(o)], cnt=(m && m.c)||0, nt=note ? '<small>'+esc(note)+'</small>' : '';
-      var chip = p ? '<span class="tbc ok">'+esc(o.t)+nt+(o.show?'':' ✓')+'</span>' : '<span class="tbc miss">'+esc(o.t)+nt+'<i>놓침'+(cnt>=2?' '+cnt+'번째':'')+'</i></span>';
+      var chip = p ? '<span class="tbc ok">'+esc(o.t)+chipMean(o.t)+nt+(o.show?'':' ✓')+'</span>' : '<span class="tbc miss">'+esc(o.t)+chipMean(o.t)+nt+'<i>놓침'+(cnt>=2?' '+cnt+'번째':'')+'</i></span>';
       if(p) _G[lab].c.push(chip); else _G[lab].c.unshift(chip); };   // 2027.01.45: 교재 동의어 정답(tbR)을 맨 앞에 · 01.57: 그다음 MVP(mvR)
     if(sc==='a' && a.en.ao) ok=(a.en.ar===1);   // 반대말 안 침: 실제 결과로 표시
     var ambL=[];
@@ -3881,10 +4015,10 @@ function enRevealExtra(q, a){
         }
         if(sc==='s' && sr && sr.tb && sr.mvp) mvR.push('<span class="eso tbs"><span class="est tb pre mvp">MVP</span>'+esc(o.t)+mk+'</span>');   // 2027.01.57
         else if(sc==='s' && tg.indexOf('est tb')>=0) tbR.push('<span class="eso tbs"><span class="est tb pre">교재</span>'+esc(o.t)+mk+'</span>');   // 2027.01.35: 교재 동의어는 앞에 굵게 · 01.45: 맨 앞에
-        else rights.push('<span class="eso">'+esc(o.t)+tg+mk+'</span>');
+        else rights.push('<span class="eso">'+esc(o.t)+(sc==='k'?'':chipMean(o.t))+tg+mk+'</span>');
       }
       else if(p && o.fin==='N') nuP.push('<s>'+esc(o.t)+'</s>');
-      else if(p) bad.push('<b>'+esc(o.t)+'</b>');   // 2027.01.28: 함정 표시 안 함
+      else if(p) bad.push('<b>'+esc(o.t)+'</b>'+(sc==='k'?'':chipMean(o.t)));   // 2027.01.28: 함정 표시 안 함
     });
     (a.wr||[]).forEach(function(e){ if(e.i<0 && (e.sec||'k')===sc){ if(e.st==='x') bad.push('<b>'+esc(e.t)+'</b>'); else if(e.st==='o') rights.push('<span class="eso">'+esc(e.t)+'<span class="esm">✓ 직접 씀</span></span>'); } });
     rights=tbR.concat(mvR, rights);
@@ -3984,7 +4118,7 @@ var CI=0;
 function $(i){return document.getElementById(i);}
 function msg(t,c){var m=$('msg');m.textContent=t;m.className=c||'load';m.style.display='block';}
 function hide(){$('msg').style.display='none';}
-var SCREENS=['setup','cardscr','qscr','resscr','browsescr','rootscr','confscr','statsscr','writescr','copyscr','calscr','penscr'];
+var SCREENS=['setup','cardscr','qscr','resscr','browsescr','rootscr','confscr','statsscr','writescr','copyscr','calscr','penscr','xmscr'];
 function show(id){
   if(id==='setup'){ try{ qtSave(); qtTodayUI(); }catch(e){} }   // 2027.01.43: 홈에 오늘 공부 시간
   var target=$(id);
@@ -4053,10 +4187,22 @@ function shareMeaning(a,b){
 // 다른 표제어에 교재 동의어로 실려서 이어진 뜻 — 표제어에 등록된 뜻과 구별해서 같이 보여 준다 (data/lksense.json: {낱말: [[교재 뜻 줄, 실린 표제어], …]})
 var LKS={}; try{ fetch('data/lksense.json?v='+(typeof APP_VER==='string'?APP_VER:Date.now())).then(function(r){ return r.json(); }).then(function(d){ LKS=d||{}; }).catch(function(){}); }catch(e){}
 // cur = 지금 문제 단어(거기서 온 뜻은 노란 칸 · 항상 보임) · mini = 좁은 줄(목록)에서는 「이어진 뜻 N」만 보이고 누르면 펼침
+// (빠진 뜻 넣기) 이어진 뜻 줄에서 ① 표제어 뜻에 넣은 조각(la) ② 그 단어의 뜻이 아닌 조각(data/lkx.json)은 빼고 보여 준다. 남는 조각이 없으면 그 줄은 안 보인다
+var LKX={}; try{ fetch('data/lkx.json?v='+(typeof APP_VER==='string'?APP_VER:Date.now())).then(function(r){ return r.json(); }).then(function(d){ LKX=d||{}; }).catch(function(){}); }catch(e){}
+function lkCore(t){ return String(t).replace(/\([^)]*\)|\[[^\]]*\]|~/g,'').replace(/\s+/g,''); }
+function lkLeft(word, line){ try{ var k=String(word||'').toLowerCase().trim(), drop={}, any=false;
+  (LKX[k]||[]).forEach(function(c){ drop[c]=1; any=true; });
+  var it=ghPoolFind(k); if(it && it.la) it.la.forEach(function(a){ drop[lkCore(a[0])]=1; any=true; });
+  if(!any) return line;
+  var ps=String(line).split(/\s*\/\s*|\s*[;,]\s*/).map(function(x){ return x.trim(); }).filter(Boolean);
+  var keep=ps.filter(function(x){ return !drop[lkCore(x)]; });
+  return keep.length===ps.length ? line : keep.join(' / '); }catch(e){ return line; } }
 function lkHTML(word, cur, mini){ try{ var L=LKS[String(word||'').toLowerCase().trim()]; if(!L||!L.length) return '';
+  L=L.map(function(x){ return [lkLeft(word, x[0]), x[1]]; }).filter(function(x){ return !!x[0]; }); if(!L.length) return '';
   cur=String(cur||'').toLowerCase().trim();
   var isCur=function(x){ return !!cur && String(x[1]).toLowerCase().split(' · ').indexOf(cur)>=0; };
-  var A=L.filter(isCur), B=L.filter(function(x){ return !isCur(x); }), SHOW=mini?0:2;
+  var A=L.filter(isCur), B=[], SHOW=mini?0:2;   // (점선 없앰, 재현님 12/22) 지금 문제 단어와 이어진 뜻만 보인다 — 나머지는 표제어 뜻 줄에 들어갔다(빠진 뜻 · 다른 말)
+  if(!A.length) return '';
   var chip=function(x, hid){ return '<span class="lk'+(isCur(x)?' cur':'')+(hid?' lkh':'')+'" title="'+esc(x[1])+' 표제어에 교재 동의어로 실린 뜻">'+esc(x[0])+'<small>← '+esc(x[1])+'</small></span>'; };
   var h=A.map(function(x){ return chip(x,false); }).join('')+B.map(function(x,i){ return chip(x, i>=SHOW); }).join('');
   var rest=Math.max(0, B.length-SHOW);
@@ -4073,6 +4219,7 @@ function synBase(t){
   try{
     var k=String(t).toLowerCase().trim(); if(!k || !SYNETY) return '';
     var it=ghPoolFind(k); if(it && it.m) return '';                       // 표제어는 제 뜻이 있다
+    var _a2=ap2Mean(k); if(_a2) return _a2;                                // MVP2 Appendix 에 실린 단어는 책 뜻
     var e=SYNETY[k], r=e && e.r; if(!r) return '';
     var i=r.lastIndexOf('→'); if(i<0) return '';
     var x=r.slice(i+1).trim().replace(/\s*\([^)]*[A-Za-z][^)]*\)\s*$/,'');   // 끝의 「(○○ 자체의 기원은 불분명)」 같은 덧말은 뗀다
@@ -4098,7 +4245,7 @@ function defOf(t){
   var k=String(t).toLowerCase().trim();
   var it=ghPoolFind(k);
   if(it && it.m) return it.m;
-  return LEX[k] || '';
+  return ap2Mean(k) || LEX[k] || '';
 }
 // 해설용 동의어 목록 (뜻 없이 동의어만 — 뜻은 이미 위에 표시됨)
 var _shownSyn = null;   // 이번 문제 선지에 나온 동의어 (null이면 구분 안 함)
@@ -4139,9 +4286,10 @@ function fixOCR(t){
 var HWIDX=null;
 function hwLoad(){ loadJ('data/hw.json').then(function(d){ HWIDX=d||{}; }).catch(function(){ HWIDX={}; }); }
 // 같은 철자가 여러 강에 실린 단어는 자리를 전부 돌려준다 (swarthy: 1권 54강 · 2권 26강)
+function mvpNm(src){ return String(src)==='MA' ? 'MVP1 Appendix' : 'MVP'+String(src).slice(-1); }
 function _hwLoc(e){
   return {vol:e[0], day:e[1], id:e[2], src:e[3],
-          tag:(e[3]==='Y' ? (e[0]+'권 '+e[1]+'강') : ('MVP'+String(e[3]).slice(-1)))};
+          tag:(e[3]==='Y' ? (e[0]+'권 '+e[1]+'강') : mvpNm(e[3]))};
 }
 function hwAll(name){
   if(!HWIDX) return [];
@@ -4181,7 +4329,7 @@ function synAtIndex(){
   });
   _SYNAT=m; return m;
 }
-function _atTag(a){ return (a.src==='Y' || !a.src) ? (a.vol+'권 '+a.day+'강') : ('MVP'+String(a.src).slice(-1)); }
+function _atTag(a){ return (a.src==='Y' || !a.src) ? (a.vol+'권 '+a.day+'강') : mvpNm(a.src); }
 function synWhereHTML(nm){
   var k=String(nm).toLowerCase().trim(); if(!k) return '';
   var here=_hereW, rows=[];
@@ -4467,7 +4615,7 @@ function nzDictMark(sense, t){
 }
 // 출처 딱지와 사전 딱지를 한 칸에 모아 줄 배치가 안 깨지게
 function nzTagJoin(a, b){ return b ? '<span class="nzats">'+(a||'')+b+'</span>' : a; }
-function nzLeftKey(w){ return String((w&&w.w)||'').toLowerCase().trim()+'|'+String((w&&w.m)||'').trim(); }
+function nzLeftKey(w){ return String((w&&w.w)||'').toLowerCase().trim()+'|'+String((w&&(w.m0||w.m))||'').trim(); }   // 빠진 뜻을 더한 표제어는 원래 뜻(m0)으로 찾는다
 function nzBoxPanel(sense, w, BB, DK){
   var B=BB||NZBOX[sense];
   var dictOn = !!(DK || (NZBOX && NZBOX[sense]===B));   // 사전 대조 결과 열쇠: 뜻 상자 = 뜻, 나머지 뜻 박스 = 'L:'+표제어|뜻
@@ -4837,7 +4985,8 @@ function srcNote(w){
   var mvp = (w.src && w.src!=='Y');
   if(!mvp && !w.fx && !w.fl) return '';
   var t=[];
-  if(mvp) t.push('MVP 단어 — 책 인쇄면과 대조하지 못했습니다');
+  if(w.src==='MA') t.push('MVP1 Appendix '+w.pg+'쪽에 실린 표현');
+  else if(mvp) t.push('MVP 단어 — 책 인쇄면과 대조하지 못했습니다');
   if(w.fx) t.push('한국어가 깨진 곳을 클로드가 고쳤습니다');
   if(w.fl) t.push('뜻이 깨진 것 같은데 원문을 몰라 고치지 못했습니다 — 책 확인 필요');
   return '<div class="srcnote'+(w.fl?' warn':'')+'">'+esc(t.join(' · '))+'</div>';
@@ -4845,12 +4994,13 @@ function srcNote(w){
 
 function wordPanel(name){
   var a=hwAt(name), it=ghPoolFind(name);
-  var m = (it && it.m) || (LEX && LEX[String(name).toLowerCase().trim()]) || '';
+  var _a2=(it && it.m) ? null : ap2Of(name);
+  var m = (it && it.m) || (_a2 && ap2Mean(name)) || (LEX && LEX[String(name).toLowerCase().trim()]) || '';
   var r = rootOfWord(name);
   var R = relateOf(name);
   if(!m && !r && !R) return phrsynHTML(name, true);
   var h='<div class="wpanel pbox sky"><div class="wptop"><b>'+esc(name)+'</b>'
-      + hwAll(name).map(function(x){ return '<span class="hwat">'+esc(x.tag)+' #'+x.id+'</span>'; }).join('')+'</div>';
+      + hwAll(name).map(function(x){ return '<span class="hwat">'+esc(x.tag)+' #'+x.id+'</span>'; }).join('')+(_a2 ? '<span class="hwat">MVP2 Appendix '+_a2.pg+'쪽</span>' : '')+'</div>';
   if(m) h+='<div class="wpm">'+((it && it.m)?esc(m)+lkHTML(name):mm0(name, m)+lkHTML(name))+'</div>';
   var extra='';
   if(r) extra+='<div class="wpr"><em>어원</em> '+rootLinkHTML(r, name)+'</div>';
@@ -5196,7 +5346,7 @@ function ghSnapshotCur(){
     stats:ghSlimMap(STATS),
     bank:{quiz:ghSlimMap(BANK&&BANK.quiz), syn:ghSlimMap(BANK&&BANK.syn)},
     daily:DAILY,
-    pen:ghSlimMap(PENLIST), memo:MEMO, nt:NOTES, req:ROOTREQ, diary:DIARY, ses:ghSlimSes(SESSIONS), sdel:SESDEL, cmp:CMP, ord:ORDPOS, dels:DELS, wb:WB, mis:MIS, rvr:RVR, ewr:EWR,
+    pen:ghSlimMap(PENLIST), memo:MEMO, nt:NOTES, req:ROOTREQ, diary:DIARY, ses:ghSlimSes(SESSIONS), sdel:SESDEL, cmp:CMP, ord:ORDPOS, dels:DELS, wb:WB, xm:XM, xa:XA, mis:MIS, rvr:RVR, ewr:EWR,
     oset:{v:ORDER, t:ORDER_T}};
 }
 // 두 기록을 합치기 (양쪽에서 푼 것이 모두 남게)
@@ -5302,6 +5452,8 @@ function ghMerge(local, remote){
   })();
   // 내 단어장: 단어별로 마지막에 바꾼 쪽 (뺀 것도 기록이 있어 되살아나지 않음)
   out.wb=wbMerge(local.wb, remote.wb);
+  out.xa=wbMerge(local.xa, remote.xa);   // MVP2 Appendix 아는 단어 · 틀린 횟수
+  out.xm=wbMerge(local.xm, remote.xm);   // 시험 직전에 볼 단어 (내 단어장과 같은 방식)
   out.ewr={done:Math.max((local.ewr&&local.ewr.done)||0, (remote.ewr&&remote.ewr.done)||0)};
   out.mis=misMerge(local.mis, remote.mis);
   // 복습 회독 설정: 권마다 나중에 바꾼 쪽
@@ -5413,6 +5565,8 @@ function ghApplyRunMain(d){
   if(d.mis)   { MIS=d.mis; try{ LS.setItem(MISKEY, JSON.stringify(MIS)); }catch(e){} try{ misBtnSync(); if(misIsOpen()) misDraw(); }catch(e){} }
   if(d.ewr && (d.ewr.done||0)>(EWR.done||0)){ EWR={done:d.ewr.done}; ewrSave(); try{ ewrUI(); }catch(e){} }
   if(d.rvr)   { RVR=d.rvr; try{ LS.setItem(RVKEY, JSON.stringify(RVR)); }catch(e){} _rvDirty=true; try{ rvUI(); refreshUnitLabels(); }catch(e){} }
+  if(d.xa)    { XA=d.xa; try{ LS.setItem(XAKEY, JSON.stringify(XA)); }catch(e){} }
+  if(d.xm)    { XM=d.xm; try{ LS.setItem(XMKEY, JSON.stringify(XM)); }catch(e){} try{ xmBtnSync(); }catch(e){} }
   if(d.wb)    { WB=d.wb; try{ LS.setItem(WBKEY, JSON.stringify(WB)); }catch(e){} try{ wbBtnSync(); if(wbIsOpen()) wbDraw(); }catch(e){} }
   // 동기화로 받은 기록에도 옛 단어 내용이 섞여 있을 수 있으니 풀 기준으로 갱신
   if(typeof _allPool!=='undefined' && _allPool){ try{ refreshStored(); }catch(e){} }
@@ -5855,6 +6009,7 @@ function unitKeyOf(w){
   var sc=String(w.src||'');
   if(sc==='M1') return 'mvp1';
   if(sc==='M2') return 'mvp2';
+  if(sc==='MA') return 'mvpap';
   return '';
 }
 // 강별로 새 진도 / 복습을 나눠 센다
@@ -6677,7 +6832,7 @@ setInterval(function(){
   }catch(e){}
 },1500);
 
-var APP_VER = '2027.02.57';  // 이 파일의 버전. ver.json과 비교해 새 버전 감지
+var APP_VER = '2027.02.85';  // 이 파일의 버전. ver.json과 비교해 새 버전 감지
 var VER = APP_VER;  // 데이터 URL 캐시 키. 배포 때만 바뀌므로 브라우저 캐시가 제대로 재사용됨
 function loadJ(p){
   // 데이터 파일은 URL에 버전(v=)이 붙어 캐시가 자동 갱신되므로 브라우저 캐시를 허용한다.
@@ -6759,7 +6914,7 @@ function derivedNoteHTML(w){
   var par=null;
   if(typeof _allPool!=='undefined' && _allPool) par=_allPool.filter(function(x){ return x.id===w.dvid; })[0];
   if(!par && POOL && POOL.all) par=POOL.all.filter(function(x){ return x.id===w.dvid; })[0];
-  var where=(w.src==='Y'||!w.src) ? (w.vol+'권 '+w.day+'강') : 'MVP';
+  var where=(w.src==='Y'||!w.src) ? (w.vol+'권 '+w.day+'강') : (w.src==='MA' ? 'MVP1 Appendix' : 'MVP');
   return '<div class="dvnote"><span class="dtag">'+esc(w.dv)+'의 파생 단어</span>'
     + '<span class="dvtxt">교재가 <b>'+esc(w.dv)+'</b>('+esc(where)+') 밑에 같이 실은 단어'
     + (par&&par.m ? ' · '+esc(w.dv)+'의 뜻: '+esc(par.m) : '')+'</span></div>';
@@ -6895,6 +7050,7 @@ function startBoot(){
     try{ ntLoad(); }catch(e){}   // 2027.01.60: 메모
     try{ delsLoad(); }catch(e){}
     try{ wbLoad(); }catch(e){}
+    try{ xmLoad(); xaLoad(); xmBtnSync(); }catch(e){}
     try{ misLoad(); }catch(e){}
     try{ recInit(); }catch(e){ __showErr('recInit: '+e.message); }
     try{ wposLoad(); }catch(e){}
@@ -6928,6 +7084,7 @@ function startBoot(){
     setTimeout(function(){ try{ fetchAllItems(true).catch(function(){}); }catch(e){} }, 4000);
     // 동의어 뜻 사전 (없어도 앱은 동작)
     loadJ('data/lex.json').then(function(d){ LEX=d||{}; }).catch(function(){ LEX={}; });
+    ap2Load();
     // 무거운 부가 데이터(관련단어 2.5MB · 뜻구별 1.3MB · 어근 0.36MB)는 첫 화면이 뜬 뒤에 받는다.
     // 정답 화면에서만 쓰이므로 시작 버튼을 누르기 전에 다 도착한다.
     setTimeout(function(){
@@ -7087,7 +7244,7 @@ var _RVUOPEN='\u0000', RVU_LAST=null;
 function rvUnitOf(r){
   var k=unitKeyOf(r); if(k) return k;
   try{ var e=HWIDX && HWIDX[String(r.w).toLowerCase().trim()]; if(e){ var a=(e[0] && typeof e[0]==='object') ? e : [e];
-    for(var i=0;i<a.length;i++){ if(a[i][2]===r.id || a.length===1){ var sc=a[i][3]; return sc==='M1' ? 'mvp1' : sc==='M2' ? 'mvp2' : (a[i][0] ? 'v'+a[i][0]+'d'+a[i][1] : ''); } } } }catch(x){}
+    for(var i=0;i<a.length;i++){ if(a[i][2]===r.id || a.length===1){ var sc=a[i][3]; return sc==='M1' ? 'mvp1' : sc==='M2' ? 'mvp2' : sc==='MA' ? 'mvpap' : (a[i][0] ? 'v'+a[i][0]+'d'+a[i][1] : ''); } } } }catch(x){}
   return '';
 }
 // 강마다 마지막으로 푼 날: 그 강을 골라 푼 묶음 기록이 있는 날 · 그 강 단어를 처음 푼 날 · 그 강 단어를 절반 넘게 다시 푼 날 (지금 기록 기준)
@@ -7277,6 +7434,7 @@ function chunkUI(){
       h+='<span class="chkc'+(i===cur?' on':'')+(full?' full':(seen?' part':' none'))+'" data-chk="'+i+'">'
         +'<b class="chkr">'+(i===cur?'▶ ':'')+chunkLabel(i, n, list.length)+'</b>'
         +'<small class="chks">'+(full ? '✓ 다 풂' : (seen ? '푼 '+seen+' · <u>남은 '+left+'</u>' : '<u>남은 '+left+'</u>'))+'</small>'
+        +((!full && seen) ? '<button class="chkl" data-chkl="'+i+'">남은 '+left+'개만</button>' : '')   // 2027.02.60 (재현님 12/18 「남은 단어 1 뜨는데 안 들어가지면」 → 「그렇게 넣고」): 풀다 만 묶음 — 아직 안 나온 단어만 바로 풀기
         +(wr ? '<small class="chko">오답 '+wr+'</small><button class="chkw" data-chkw="'+i+'">틀린 것만</button>' : '')
         +'<i class="chkbar"><i style="width:'+Math.round(seen/Math.max(1,ws.length)*100)+'%"></i></i></span>';
     }
@@ -7313,6 +7471,11 @@ function chunkRetry(ws){
 function chunkListAt(i){ return chunkWords().then(function(list){ return list.slice(i*st.n, (i+1)*st.n).map(function(w){ return w.w; }); }); }
 document.addEventListener('click', function(e){
   var t=e.target; if(!t || !t.closest) return;
+  var bl=t.closest('[data-chkl]');
+  if(bl){ e.stopPropagation(); var _i=+bl.getAttribute('data-chkl'); chunkWords().then(function(list){ var g=list.slice(_i*st.n, (_i+1)*st.n);
+      var left=recWith(recOfMode(st.mode), function(){ return g.filter(function(w){ var r=STATS[w.w]; return !(r && (r.seen_syn || (r.right||0)+(r.wrong||0)>0)); }); });
+      if(!left.length){ msg('이 묶음에는 안 나온 단어가 없어요','ok'); chunkUI(); return; }
+      recUse(recOfMode(st.mode)); FINRUN=false; SRC='normal'; POOL.all=POOL.all&&POOL.all.length?POOL.all:list; launch(left); }); return; }
   var b=t.closest('[data-chkw]');
   if(b){ e.stopPropagation(); chunkListAt(+b.getAttribute('data-chkw')).then(chunkRetry); return; }
   var c=t.closest('[data-chk]');
@@ -8234,7 +8397,14 @@ function isGramRoot(g){
   return /(형용사형|명사형|동사형|부사형|복수형|비교급|최상급|과거형|어형 변화|지소사|~하는 사람|하는 사람|~한 상태|접미사|접두사)/.test(String(g||''));
 }
 // 어원 줄을 그리되, 진짜 어근 부분(spect(look/보다) 같은)은 누를 수 있게 만든다
+// 2027.02.77: 뜻마다 어원이 다른 단어는 뜻별로 나눠 번호 + 뜻 이름표로 보여 준다 (재현님 12/24 「2안」)
+var ETY2D={"bull":[["황소","[고대 영어] bula(bull/황소) → 황소"],["교황의 교서","[라틴어] bulla(bubble, amulet/방울, 부적) → [중세 라틴어] bulla(도장 찍힌 문서) → 교황의 교서"],["허튼 소리","옛말 bull(to mock/놀리다)에서 온 듯 → 우스꽝스러운 말실수 → 허튼 소리"]],"dock":[["부두에 들어가다(배가) / 부두 / 방파제 / 격납고","[중세 네덜란드어] docke(배 대는 곳)에서 온 듯 → 배가 머무는 곳 → 부두, 부두에 들어가다"],["빼다(임금에서) / 삭감하다 / 감액","[중세 영어] dok(꼬리 밑동) → 꼬리를 짧게 자르다 → 깎아 내다 → 삭감하다, 감액"]],"entrance":[["입구 / 입학 / 입장 허가","enter(들어가다) + -ance(명사형) → 안으로 들어감 → 입구, 입장 허가, 입학"],["넋을 잃게 하다 / 황홀하게 하다","en(in/안에) + trance(무아지경) → 무아지경에 빠뜨리다 → 넋을 잃게 하다, 황홀하게 하다"]],"frank":[["솔직한 / 무료로 부치다 / 무료 송달 우편물","[후기 라틴어] Francus(Frank/프랑크족) → [앵글로프랑스어] franc → 자유로운(free) → 솔직한 / 요금이 면제된 → 무료로 부치다"],["소시지","frankfurter(프랑크푸르트 소시지)의 줄임말 → 소시지"]],"ground":[["근거 / 이유 / 입장 / 분야 / 땅 / 외출 금지시키다 / 이륙을 막다","[고대 영어] grund(바닥) → 밑바탕 → 땅, 근거, 이유 / 발이 묶이다 → 외출 금지시키다, 이륙을 막다"],["빻은 / 연마한 / 간","grind(빻다, 갈다)의 과거분사 → 빻은, 간, 연마한"]],"sap":[["수액을 짜내다 / 멍청이","[고대 영어] sæp(sap/수액) → 나무의 수액 → 수액을 짜내다"],["점차 약화시키다","[고대 이탈리아어] zappa(hoe/괭이) → zappare → [중세 프랑스어] sapper → 밑을 파서 무너뜨리다 → 점차 약화시키다"]],"slip":[["미끄러짐 / 실수 / 하락(가격) / 여자 속옷 / 미끄러지다 / 미끄러져 들어가게 하다 / 실수하다 [in]","[중세 영어] slippen(고대 영어 *slippan에서 온 듯) → 미끄러지다 → 미끄러짐, 실수"],["쪽지","[중세 네덜란드어] slippe(loose end of a garment/옷자락 끝)에서 온 듯 → [중세 영어] slyp(옷 가장자리) → 길게 자른 조각 → 쪽지"]],"bound":[["경계 / 한도 / 됨 / 제한하다","[중세 라틴어] bodina → [앵글로프랑스어] bounde, bodne → 경계선(a limiting line) → 경계, 한도, 제한하다"],["튀다","[라틴어] bombus(deep hollow sound/낮게 울리는 소리) → [중세 프랑스어] bondir(to leap/뛰어오르다) → 튀다"],["묶인 / 장정한(책이) / 의무가 있는 / 결심한","[중세 영어] bounden: binden(to bind/묶다)의 과거분사 → 묶인 → 장정한, 의무가 있는, 결심한"],["향하는","[고대 노르드어] būinn: būa(to dwell, prepare/살다, 준비하다)의 과거분사 → [중세 영어] boun → 가려고 하는 → 향하는"]],"grating":[["귀에 거슬리는","grate(scrape/긁다) + -ing(~하는) → 긁어대는 듯한 소리의 → 귀에 거슬리는"],["쇠창살","[라틴어] cratis(격자) → grate(격자) + -ing → 쇠창살"]],"fawn":[["아첨하다","[고대 영어] fagnian(to rejoice/기뻐하다) → 개가 꼬리 치듯 굴다 → 아첨하다"],["새끼 사슴","[라틴어] fetus → [앵글로프랑스어] feun, foon(young of an animal/짐승 새끼) → [중세 영어] foun → 새끼 사슴"]],"hawk":[["강경론자 / 매파","[고대 영어] hafoc(hawk/매) → 매 → 매파, 강경론자"],["소리치며 팔다 / 행상하다","hawker(행상인)에서 거꾸로 만든 말(역성어) → 거리에서 외치며 팔다 → 소리치며 팔다, 행상하다"]],"mite":[["진드기","[고대 영어] mīte → 아주 작은 벌레 → 진드기"],["조금 / 소량 / 잔돈","[중세 프랑스어 또는 중세 네덜란드어]에서 온 말(중세 네덜란드어 mite: small copper coin/작은 구리 동전) → 잔돈 → 소량, 조금"]],"parity":[["동등 / 등가","[라틴어] par(equal/같은) → paritas → 같음 → 동등, 등가"],["출산 경력","-parous(접미사)에서 만든 말 → 자식을 낳은 적이 있음 → 출산 경력"]],"post":[["게시하다 / 공시하다 / 기둥","[라틴어] postis(기둥) → (고대 영어를 거쳐) 기둥 → 기둥·벽에 붙여 알리다 → 게시하다, 공시하다"],["우편","[고대 이탈리아어] posta(relay station/역참) → [중세 프랑스어] poste(relay station, courier/역참, 파발꾼) → 우편"],["배치하다 / 근무처 / 지위","[고대 이탈리아어] posto: porre(to place/두다)의 과거분사 → [중세 프랑스어] poste → 군인이 배치된 자리 → 근무처, 지위, 배치하다"]],"prize":[["높이 평가하다 / 소중히 여기다 / 상","[후기 라틴어] pretiare → [앵글로프랑스어] priser(to esteem/높이 치다) → 높이 평가하다 / [중세 영어] pris(prize/상) → 상"],["비틀어 떼다","prize(lever/지렛대) → 지렛대로 밀어 움직이다 → 비틀어 떼다"]],"shed":[["흘리다 / 버리다 / 해고하다 / 발산하다 / 털갈이하다","[중세 영어] sheden(to divide, pour out/나누다, 쏟다) → 떼어 내 흘려보내다 → 흘리다, 버리다, 발산하다, 털갈이하다"],["오두막","[중세 영어] shedde(lean-to, penthouse/달개집) ← shudde(hut, lean-to/오두막)의 켄트 방언형인 듯 → 오두막"]],"shoal":[["여울 / 함정 / 얕아지다","[고대 영어] sceald(shallow/얕은) → 얕은 곳 → 여울, 얕아지다"],["떼 / 무리 / 떼를 짓다","[고대 영어] scolu(multitude/무리) → [중세 영어] shole → 떼, 무리, 떼를 짓다"]],"shore":[["해안 / 육지","[고대 영어] scor(중세 저지 독일어 schōr(foreland/곶)와 같은 계열) → 물가의 땅 → 해안, 육지"],["버팀목 [up]","[중세 영어]에서 온 말(중세 네덜란드어 scōre(prop/버팀대)와 같은 계열) → 받쳐 주는 것 → 버팀목"]],"soil":[["토양 / 땅","[라틴어] solea → [속라틴어] solium → [앵글로프랑스어] soil(soil, piece of land/흙, 땅 한 뙈기) → 토양, 땅"],["더럽히다","[고대 프랑스어] soil(wallow of a wild boar/멧돼지가 뒹구는 진창) → [앵글로프랑스어] soiller, suiller → 더럽히다"]],"spell":[["마법 / 매혹하다","[고대 영어] spell(talk, tale/말, 이야기) → 주문 같은 말 → 마법, 매혹하다"],["의미하다 / 철자하다 / 초래하다","[앵글로프랑스어] espeleir(게르만어 계통) → 뜻하다, 글자를 짚어 읽다(중세 영어 때 뜻) → 철자하다, 의미하다"],["기간 / 교대 / 교대하다","[고대 영어] spala(substitute/대신하는 것), spelian → 잠시 남을 대신하다 → 교대하다, 교대, 기간"]],"stalk":[["몰래 접근하다 / 만연하다 / 끈질기게 쫓아다니다","[고대 영어] bestealcian(살금살금 걷다) → 몰래 다가가다 → 몰래 접근하다, 끈질기게 쫓아다니다"],["줄기","[중세 영어] stalke(고대 영어 stela(stalk, support/줄기, 받침)와 같은 계열) → 줄기"]],"stern":[["엄격한 / 가차 없는 / 심각한","[고대 영어] styrne(severe/엄한) → 엄한 → 엄격한, 가차 없는"],["선미(船尾)","스칸디나비아어 계통인 듯(고대 노르드어 stjōrn(steering, rudder/조타, 키)과 같은 계열) → 키(rudder) → 선미"]],"stunt":[["~의 성장을 방해하다","[영어 방언] stunt(stubborn, stunted, abrupt/고집 센, 자라다 만, 퉁명한) → 자라지 못하게 하다 → 성장을 방해하다"],["곡예를 하다 / 묘기","어원 미상(origin unknown) stunt(어려운 재주) → 묘기 → 곡예를 하다"]],"tick":[["똑딱거리다(시계가) / 작동하다 / 움직이다 / 체크 표시(✓)","[중세 영어] tek(pat, light stroke/가볍게 톡 침) → 톡 치는 소리·가벼운 획 → 똑딱거리다, 작동하다, 체크 표시"],["진드기","[중세 영어] tyke, teke(중세 고지 독일어 zeche(tick/진드기)와 같은 계열) → 진드기"]],"tip":[["기울이다 / 기울여 버리다","[중세 영어] typen(tip over/넘어뜨리다) → 한쪽으로 기울게 하다 → 기울이다, 기울여 버리다"],["끝 / 첨단 / 정점","[중세 영어]에서 온 말(중세 고지 독일어 zipf(tip/끝)와 같은 계열) → 뾰족한 끝 → 끝, 첨단, 정점"],["비밀 정보 / 비법 / 예상하다(성공을)","어원 미상(origin unknown) tip(조언·정보) → 귀띔 → 비밀 정보, 비법, 예상하다"],["팁을 주다 / 팁","tip(to strike lightly/가볍게 치다)에서 온 듯 → 봉사에 건네는 돈 → 팁을 주다, 팁"]],"toll":[["사상자수 / 사용료 / 통행료 / 전화 요금","[후기 라틴어] telonium(customhouse/세관) → [고대 영어] toll(tax/세금) → 통행세 → 통행료, 사용료, 희생(사상자수)"],["종을 울리다","[중세 영어] '당기다, 끌다, 종을 치다'(to pull, drag, toll a bell)를 뜻하던 말 → 종을 울리다"]],"weave":[["짜다(피륙을) / 엮다 / 만들어내다","[고대 영어] wefan(weave/짜다) → 실을 엮다 → 짜다, 엮다, 만들어내다"],["요리조리 헤치며 나아가다","[중세 영어] weven(to move to and fro, wave/이리저리 움직이다) → 요리조리 헤치며 나아가다"]],"broil":[["고기를 굽다","[라틴어] ustulare(to singe/그슬리다) → [앵글로프랑스어] bruiller(to burn, broil/태우다, 굽다) → 고기를 굽다"],["싸움하다","[속라틴어] brodiculare → [앵글로프랑스어] broiller(to jumble, mix/뒤섞다) → 뒤섞여 다투다 → 싸움하다"]],"butt":[["표적","[중세 프랑스어] but(target/과녁), bute(goal, target, mound/목표, 과녁, 둔덕) → 과녁 → 표적"],["담배 꽁초 / 엉덩이","[중세 영어]에서 온 말(buttok(buttock/엉덩이), 저지 독일어 butt(blunt/뭉툭한)와 같은 계열인 듯) → 엉덩이, 담배 꽁초"],["뿔로 들이받다","[앵글로프랑스어] buter, boter(고대 고지 독일어 bōzan(to beat/치다)과 같은 계열) → 머리·뿔로 치다 → 뿔로 들이받다"]],"champ":[["챔피언","[champion의 축약] champ → 챔피언"],["우적우적 씹다","[중세 영어] chammen, champen → 우적우적 씹다"]],"cow":[["암소","[고대 영어] cū(cow/암소) → 암소"],["위협하다","스칸디나비아어 계통인 듯(덴마크어 kue(to subdue/억누르다)와 같은 계열) → 기를 꺾다 → 위협하다"]],"curry":[["카레 요리","[타밀어] kari(양념) → 향신료 요리 → 카레"],["빗으로 손질하다(말을)","[앵글로프랑스어]에서 빌린 [중세 영어] curreyen(to clean and comb (a horse)/말을 씻기고 빗질하다) → 빗으로 손질하다"]],"dole":[["실업 수당 / 시주 / 보시","[고대 영어] dāl(portion/몫) → 나눠주는 몫 → 구호품, 실업 수당, 시주"],["슬픔","[라틴어] dolor → [후기 라틴어] dolus → [앵글로프랑스어] duel, dol → [중세 영어] dol → 슬픔"]],"hale":[["건강한(노인이)","[고대 영어] hāl, [고대 노르드어] heill(온전한) → 몸이 성한 → 건강한"],["세게 잡아당기다","[앵글로프랑스어] haler, aler → [중세 영어] halen(haul, pull/끌다, 당기다) → 세게 잡아당기다"]],"lash":[["세차게 때리다 / 비난하다 / 채찍","[중세 영어] lasshe(blow/일격) → 채찍으로 치다 → 세차게 때리다, 채찍, 비난하다"],["묶다","[앵글로프랑스어] lacer, lasser → [중세 영어] lasschyn(to lace/끈으로 매다) → 묶다"]],"mole":[["두더지 / 첩자 / 비밀 제보자","[중세 영어] mol(두더지) → 땅속에 숨은 짐승 → 두더지, 첩자, 비밀 제보자"],["검은 점","[고대 영어] māl(고대 고지 독일어 meil(spot/점)과 같은 계열) → 살갗의 점 → 검은 점"],["그램 분자","[독일어] Mol: Molekulargewicht(molecular weight/분자량)의 줄임말 → 그램 분자"]],"moor":[["황무지 / 습지","[고대 영어] mōr(barren land/황무지) → 황량한 땅 → 황무지, 습지"],["정박시키다","[중세 영어] moren(중세 네덜란드어 meren, maren(to tie, moor/묶다, 배를 매다)과 같은 계열) → 배를 매어 두다 → 정박시키다"]],"noodle":[["국수","[독일어] Nudel(국수) → 가늘게 뽑은 반죽 → 국수"],["즉흥적으로 연주하다","의성어(imitative) → 악기를 되는대로 다루다 → 즉흥적으로 연주하다"]],"pelt":[["돌을 던지다 / 퍼붓다 / 공격하다","[중세 영어] pelten(치다) → 세게 던지다 → 돌을 던지다, 퍼붓다, 공격하다"],["가죽을 벗기다","[앵글로프랑스어] pelette → [중세 영어] pelett(animal skin/짐승 가죽)에서 온 듯 → 짐승 가죽 → 가죽을 벗기다"]],"quarry":[["채석장 / 출처 / 채석하다 / 찾아내다","[라틴어] quadrum(square/네모) → [후기 라틴어] quadrus(hewn stone/다듬은 돌) → 돌 캐는 곳 → 채석장, 채석하다, 찾아내다, 출처"],["사냥감","[라틴어] corium → [앵글로프랑스어] cuir(skin, hide/가죽) → cureie(가죽 위에 놓아 사냥개에게 준 내장) → 사냥감"]],"rail":[["욕설을 퍼붓다 / 꾸짖다","[중세 프랑스어] railler(to mock/놀리다; 고대 프랑스어 reillier(으르렁대다)에서 온 듯) → 욕설을 퍼붓다, 꾸짖다"],["철도 / 난간 / 가로대","[라틴어] regula(straightedge/곧은 자) → [앵글로프랑스어] raille, reille(bar/막대) → 가로대, 난간, 철도"]],"raven":[["큰 까마귀 [about, for, after]","[고대 영어] hræfn(raven/까마귀) → 검은 큰 새 → 큰 까마귀"],["약탈하다 / 게걸스럽게 먹다","ravin에서 만든 동사인 듯 → 게걸스럽게 먹다, 약탈하다"]],"salve":[["덜어주다 / 달래다 / 연고(바르는) / 위안","[고대 영어] sealf(ointment/연고) → 상처에 바르는 것 → 연고 → 덜어주다, 달래다, 위안"],["구조하다","salvage(구조, 인양)에서 거꾸로 만든 말(역성어) → 구조하다"]],"scuttle":[["황급히 달리다","scud(질주하다) + shuttle이 섞인 말인 듯 → 종종걸음 치다 → 황급히 달리다"],["무산시키다 / 가라앉게 하다(배를)","[스페인어] escotilla에서 온 말 → 배를 가라앉히다 → 가라앉게 하다, 무산시키다"],["석탄 통","[라틴어] scutella(drinking bowl, tray/잔, 쟁반) → [중세 영어] scutel → 얕은 바구니·통 → 석탄 통"]],"tacky":[["끈적끈적한","tack(끈끈한 것) + -y → 끈적이는 → 끈적끈적한"],["싸구려 같은 / 저속한","tacky(a low-class person/천한 사람) → 품위 없는 → 싸구려 같은, 저속한"]],"tract":[["넓은 면적 / 구역 / 관(管)","[라틴어] trahere(to pull, draw/끌다) → tractus(extension/길게 뻗음) → 길게 뻗은 것 → 넓은 면적, 구역, 관(管)"],["소책자","[중세 라틴어] tractus ← 라틴어 tractatus(tractate/논문)가 바뀐 듯 → 논문(treatise) → 소책자"]],"troll":[["괴물(북유럽 신화)","[고대 노르드어] troll(giant, demon/거인, 마귀) → 북유럽 민담의 거인·난쟁이 → 괴물"],["트롤(어그로 끄는) / 낚시질하다","[중세 영어] trollen(to roll, rock/굴리다, 흔들다) → troll(낚시질하다, 남을 일부러 자극하다) → 그런 짓을 하는 사람 → 트롤"]],"wake":[["깨우다 / 깨닫다","[고대 영어] wacan(to awake/깨어나다), wacian(to be awake/깨어 있다) → 깨어나다 → 깨우다, 깨닫다"],["지나간 자국 / 항적","고대 노르드어 vǫk(hole in ice/얼음 구멍)와 같은 계열의 말 → 움직이는 것이 남긴 자국 → 지나간 자국, 항적"]],"refrain":[["그만두다, 삼가다[from]","[라틴어] re- + frenum(bridle/재갈) → refrenare → 재갈을 물려 억누르다 → 그만두다, 삼가다"],["자주 반복되는 말; 후렴","[고대 프랑스어] refraindre(to break up/끊다) → refrait(melody, response/가락, 응답) → [중세 프랑스어] refrain → 후렴"]],"gauntlet":[["(갑옷의) 손가리개; (승마·펜싱 등에 쓰는) 긴 장갑","[고대 프랑스어] gant(glove/장갑) → [중세 프랑스어] gantelet(작은 장갑) → 갑옷용 장갑 → 손가리개, 긴 장갑"],["태형 / 시련(試鍊)","gantelope가 gauntlet(장갑)에 이끌려 바뀐 말 → 몽둥이 들고 마주 선 두 줄 → 태형, 시련"]],"affect":[["영향을 미치다 / 감동시키다","[라틴어] afficere = af(to/~쪽으로) + fect(make/만들다) → 과거분사 affectus → ~에 영향을 미치다 → 영향을 미치다, 감동시키다"],["가장하다","[라틴어] affectare → 앵글로프랑스어 affecter(to seek after/좇다) → 중세 영어 affecten(to desire/바라다) → 가장하다"]],"arch":[["아치 / 아치 모양","[라틴어] arcus(bow/활) → 통속 라틴어 *arca → 앵글로프랑스어 → 중세 영어 arche → 활처럼 굽은 것 → 아치, 아치 모양"],["주요한","[그리스어] arkhos(우두머리) → 접두사 arch-(principal, chief/주된, 으뜸인) → 으뜸가는 → 주요한"]],"ball":[["공 모양의 것","[고대 영어] beall에서 온 듯 → 중세 영어 bal → 둥근 것 → 공 모양의 것"],["무도회 / 즐거운 한때","[라틴어] ballare(춤추다) → 고대 프랑스어 baler, baller → 프랑스어 bal(dance/춤, 춤 모임) → 춤추는 자리 → 무도회, 즐거운 한때"]],"band":[["끈 / 띠 / 구간 / 주파수대","[고대 노르드어] band → 중세 영어 band, bond(something that constricts/죄어 매는 것) → 묶는 것 → 끈, 띠, 구간, 주파수대"],["무리 / 악단","[고대 오크어] banda → 중세 프랑스어 bande(troop, company of people/부대, 일행) → 깃발 아래 모인 무리 → 무리, 악단"]],"base":[["천한 / 비열한 / 저질의","[후기 라틴어] bassus(fat, short, low/뚱뚱한, 작달막한, 낮은) → 앵글로프랑스어 → 중세 영어 bas → 낮은 → 천한, 비열한, 저질의"],["토대 / 기초","[그리스어] bainein(to go/가다) → basis(step, base/디딤, 받침) → 라틴어 basis → 앵글로프랑스어 → 받침 → 토대, 기초"]],"blow":[["불다","[고대 영어] blāwan(blow/불다) → 중세 영어 → 훅 불다 → 불다"],["타격 / 충격 / 불행","[중세 영어 북부 방언] blaw(강타); 고대 고지 독일어 bliuwan(to beat/치다)과 동족인 듯 → 훅 치다 → 타격, 충격, 불행"]],"boom":[["벼락 경기 / 급증 / 호황 / 인기 / 갑자기 경기가 좋아지다","[의성어] boom(쿵 울리는 소리) → 쿵 하고 터지듯 커짐 → 벼락 경기, 급증, 호황"],["방재(防材) / 방재를 설치하다","[네덜란드어] boom(tree, beam/나무, 들보) → 긴 막대 → 방재(防材), 방재를 설치하다"]],"boon":[["유용한 것 / 혜택","[고대 노르드어] bōn(request/청) → 중세 영어 bone(prayer, the favor requested/기도, 청해 얻은 호의) → 유용한 것, 혜택"],["유쾌한","[앵글로프랑스어] bon(good/좋은) → 중세 영어 bon → 유쾌한"]],"bore":[["구멍을 뚫다","[게르만어] *bur-ō- → 고대 영어 borian(구멍 뚫다) → 중세 영어 boren → 구멍을 뚫다"],["지루하게 하다 / 지루하게 하는 사람 / 따분한 것","[어원 미상] 명사 bore(싫증 나게 하는 사람·것) → 동사는 이 명사에서 나온 듯 → 지루하게 하는 사람, 따분한 것, 지루하게 하다"]],"breeze":[["산들바람 / 풍파 / 풍문 / 수월한 일 / 수월하게 진행하다","[스페인어] brisa(northeast wind/북동풍)에서 온 듯 → 부드럽게 부는 바람 → 산들바람, 수월한 일"],["타다 남은 재","[프랑스어] braise(cinders/타다 남은 재)의 변형인 듯 → 타다 남은 재"]],"buffet":[["때리다 / 싸우다 / 뒤흔들다 / 타격","[앵글로프랑스어] buffe(blow/타격)의 지소형 buffet → 중세 영어 → 후려침 → 타격, 때리다, 뒤흔들다"],["뷔페 요리 / 간이 식당 / 찬장","[프랑스어] buffet ← 고대 프랑스어(stool, table, counter/걸상, 탁자, 판매대; 그 앞은 미상) → 음식을 차린 곁상 → 찬장, 뷔페 요리, 간이 식당"]],"compound":[["혼합하다 / 악화시키다 / 혼합의 / 합성의 / 혼합물","com(together/함께) + pound(put/놓다) → 함께 놓다 → 혼합하다, 악화시키다, 혼합물"],["복합 단지","[말레이어] kampung(group of buildings, village/건물 무리, 마을) → 민간 어원으로 compound 꼴이 됨 → 복합 단지"]],"con":[["속이다 / 사기 치다 / 속임수 / 사기","[영어] confidence(신뢰)의 축약 → 신뢰를 이용하다 → 속임수, 사기, 속이다, 사기 치다"],["반대론","[라틴어] contrā(opposite, against/맞은편, 반대)의 축약(pro and contra에서) → 반대편에 → 반대론"]],"console":[["위로하다","[라틴어] con(together/함께) + solari(to console/위로하다) → consolari → 프랑스어 consoler → 함께 위로하다 → 위로하다"],["제어 장치","[프랑스어] console(벽에서 내민 받침·버팀대) → 제어 장치"]],"defile":[["더럽히다 / 모독하다","[중세 영어] defoilen(to trample, defile/짓밟다, 더럽히다) → filen(to defile)의 영향으로 변형 → 짓밟아 더럽히다 → 더럽히다, 모독하다"],["좁은 길","[프랑스어] dé- + filer(to move in a column/줄지어 가다) → défiler(줄지어 행진하다) → 과거분사 défilé → 좁은 길"]],"fair":[["공정한 / 상당한 / 살결이 흰","[고대 영어] fæger(beautiful/아름다운) → 아름답고 흠 없는 → 공정한, 상당한, 살결이 흰"],["시장 / 박람회","[후기 라틴어] feria(festal day/축제일) → 중세 라틴어 feria(weekday, fair/평일, 장) → 중세 영어 feire → 시장, 박람회"]],"fell":[["잘라 쓰러뜨리다(나무를) / 때려 눕히다(사람을)","[고대 영어] fellan(넘어뜨리다) → 쳐서 쓰러뜨리다 → 잘라 쓰러뜨리다, 때려눕히다"],["잔인한","[앵글로프랑스어] → 중세 영어 fel(fierce, cruel/사나운, 잔혹한; felon과 같은 계통) → 잔인한"],["짐승 가죽","[고대 영어] fell(skin, hide/가죽; 라틴어 pellis와 동족) → 중세 영어 → 짐승 가죽"]],"fit":[["건강한 / 적절한 / 알맞은 / 맞다 / 적합하다 / 준비시키다","[중세 영어] fitten(to marshal troops/군대를 정렬하다; 중세 네덜란드어 vitten 계통) → 맞추다 → 맞다, 알맞은, 건강한"],["발작 / 경련 / 격발(감정의)","[고대 영어] fitt(strife/다툼) → 중세 영어 → 격발(감정의), 발작, 경련"]],"flounder":[["버둥거리며 나아가다 / 허둥대다 / 침체 상태를 벗어나지 못하다","[영어] founder의 변형인 듯 → 발버둥치다 → 버둥거리며 나아가다, 허둥대다, 침체 상태를 벗어나지 못하다"],["도다리 / 가자미","[스칸디나비아어 기원] 중세 영어 flounder; 노르웨이어 flundra(flounder/가자미)와 동족 → 도다리, 가자미"]],"foil":[["저지하다","[중세 영어] fullen(to trample down/짓밟다) → 변형 foilen(to trample, oppress/짓밟다, 억누르다) → 밟아 좌절시키다 → 저지하다"],["박을 입히다 / 박(箔) / 대조되어 돋보이게 하는 것","[라틴어] folium(잎) → 앵글로프랑스어 fuille, foille → 중세 영어 foil(leaf/잎) → 얇은 금속판 → 박(箔), 박을 입히다, 돋보이게 하는 것"],["플뢰레(펜싱 칼)","[어원 미상] foil(a light fencing sword/가벼운 펜싱 칼) → 플뢰레(펜싱 칼)"]],"graft":[["접붙이기 / 접목하다","[그리스어] graphein(to write/쓰다) → 라틴어 graphium(stylus/첨필) → 앵글로프랑스어 greffe → 중세 영어 grafte → 접붙이기, 접목하다"],["독직 / 부정 이득 / 독직하다","[어원 미상] graft(부정한 방법으로 이득을 얻음) → 독직, 부정 이득, 독직하다"]],"halt":[["멈추다 / 정지시키다","[독일어] Halt(stop, pause/멈춤) → Halt machen(쉬려고 멈추다) → 멈추다, 정지시키다"],["망설이다","[고대 영어] healt(lame/다리를 저는) → healtian(절뚝이다) → 중세 영어 halten → 망설이다"]],"hatch":[["까다(알을) / 부화하다 / 꾸미다(음모를)","[중세 영어] hacchen(부화하다); 중세 고지 독일어 hecken(to mate/짝짓다)과 동족 → 알을 까다 → 부화하다, (음모를) 꾸미다"],["승강구","[고대 영어] hæc(쪽문) → 중세 영어 hache → 승강구"]],"hind":[["뒤쪽의 / 후방의","[고대 영어] hinder(behind/뒤에)에서 역형성된 듯 → 중세 영어 hind → 뒤쪽의, 후방의"],["암사슴","[고대 영어] hind(암사슴; 그리스어 kemas young deer/어린 사슴과 동족) → 중세 영어 → 암사슴"]],"hip":[["최신 유행에 밝은 / 세련된","[영어] hep의 변형 hip(잘 아는) → 최신 유행에 밝은, 세련된"],["엉덩이","[고대 영어] hype(엉덩이; 고대 고지 독일어 huf hip과 동족) → 중세 영어 → 엉덩이"]],"jar":[["병 / 단지","[아랍어] jarra(earthen water vessel/흙으로 빚은 물동이) → 고대 오크어 jarra → 중세 프랑스어 jarre → 병, 단지"],["삐걱거리다 / 거슬리다 / 깜짝 놀라게 하다","[의성어 추정] 소리를 흉내 낸 말인 듯 → 삐걱거리다, 거슬리다, 깜짝 놀라게 하다"]],"list":[["목록 / 명단 / 목록에 올리다 / 상장하다","[이탈리아어] lista(게르만어 기원; 고대 고지 독일어 līsta edge/가장자리와 동족) → 프랑스어 liste → 죽 늘어놓은 것 → 목록, 명단"],["기울다","[어원 불명] list(to tilt to one side/한쪽으로 기울다) → 기울다"]],"loaf":[["빵 한 덩어리","[고대 영어] hlāf(bread/빵) → 중세 영어 lof → 빵 덩어리 → 빵 한 덩어리"],["빈둥거리다 / 놀면서 지내다","[영어] loafer에서 역형성된 듯 → 빈둥거리다, 놀면서 지내다"]],"loom":[["불안하게 다가오다 / 곧 닥칠 듯하다 / 나타나다","[어원 불명] loom(to come into sight/모습을 드러내다) → 어렴풋이 커 보이며 다가오다 → 나타나다, 불안하게 다가오다"],["직조기","[고대 영어] gelōma(tool/도구) → 중세 영어 lome(tool, loom/도구, 베틀) → 직조기"]],"muse":[["숙고하다","[고대 프랑스어] mus(mouth of an animal/짐승 주둥이) → 앵글로프랑스어 muser(to gape, idle, muse/멍하니 있다) → 숙고하다"],["뮤즈(시인에게 영감을 주는)","[그리스어] Mousa → 라틴어 Musa → 중세 프랑스어 → 중세 영어 → 뮤즈"]],"net":[["그물 / 올가미 / 통신망 / 그물로 잡다","[고대 영어] net(그물) → 중세 영어 nett → 얽어 만든 것 → 그물, 올가미, 통신망"],["순(純) / 최종적인","[앵글로프랑스어] net(clean, pure/깨끗한, 순수한) → 중세 영어 → 비용을 뺀 → 순(純), 최종적인"]],"peer":[["또래 / 동료 / 동등한 사람","[라틴어] par(equal/같은) → 앵글로프랑스어 per(equal/같은) → 같은 지위의 사람 → 또래, 동료, 동등한 사람"],["자세히 들여다보다","[영어] appear를 줄이고 바꾼 말인 듯 → 자세히 들여다보다"]],"pitch":[["선전하다 / 던지다 / 조절하다 / 곤두박질치다 / 천막을 치다 / 선전 / 경기장 / 정점","[고대 영어] piccan(추정) → 중세 영어 pichen(to thrust, fix firmly/찌르다, 박다) → 찌르듯 던지다 → 던지다, 천막을 치다, 선전하다"],["피치(검은 찌꺼기)","[라틴어] pix(역청) → 고대 영어 pic → 중세 영어 pich → 피치(검은 찌꺼기)"]],"plump":[["포동포동한 / 뚱뚱한 / 두둑한","[중세 네덜란드어] plomp → 중세 영어 plump(dull, blunt/둔한, 뭉툭한) → 뭉툭하게 살찐 → 포동포동한, 뚱뚱한, 두둑한"],["털썩 떨어지다","[중세 영어] 털썩 소리를 흉내 낸 동사 → 털썩 떨어지다"]],"prune":[["가지를 치다 / 잘라내다","[고대 프랑스어] porrooignier(뿌리: 라틴어 rotundus round/둥근) → prooignier → 중세 영어 prouynen(추정) → 가지를 치다, 잘라내다"],["말린 자두","[라틴어] prunum → 앵글로프랑스어(plum/자두) → 중세 영어 prune → 말린 자두"]],"punch":[["세게 치다 / 구멍을 뚫다 / 주먹질 / 박력 / 구멍 뚫는 도구","[중세 영어] punche(뚫는 도구) → 동사 punchen(to emboss, pierce/돋을새김하다, 뚫다) → 세게 찌르다 → 세게 치다, 구멍을 뚫다"],["펀치(음료)","[산스크리트어] pañca → 힌디어·우르두어 pā̃c(five/다섯)에서 온 듯 → 펀치(음료)"]],"rally":[["집결하다 / 지원하러 모이다 / 회복되다 / 집회 / 집결 / 회복 / 공을 서로 받아치기","[고대 프랑스어] re(back/다시) + alier(to unite/합치다) → ralier → 프랑스어 rallier → 다시 함께 묶다 → 집결하다, 회복되다, 집회"],["조롱하다","[프랑스어] railler(to mock/놀리다) → 조롱하다"]],"rank":[["계급 / 등급 / 지위 / 대열 / 줄 / 등급을 매기다 / 정렬시키다","[앵글로프랑스어] renc, ranc(줄) → 중세 영어 rank(row, high social position/줄, 높은 지위) → 줄 세운 자리 → 계급, 등급, 대열"],["악취가 나는","[고대 영어] ranc(overbearing, strong/거만한, 센) → 중세 영어 → 악취가 나는"]],"rear":[["기르다 / 부양하다 / 들어 올리다","[고대 영어] rǣran(일으키다) → 중세 영어 reren → 일으켜 키우다 → 들어 올리다, 기르다, 부양하다"],["뒤쪽의","[라틴어] retro(backward/뒤로) → 앵글로프랑스어 rere(backward, behind/뒤로, 뒤에) → 중세 영어 rere- → 뒤쪽의"]],"riddle":[["수수께끼","[고대 영어] rǣdelse(opinion, conjecture, riddle/의견, 짐작, 수수께끼) → 중세 영어 redels, ridel → 풀어야 할 문제 → 수수께끼"],["체질하다 / 구멍투성이로 만들다","[고대 영어] hriddel(체) → 중세 영어 ridel → 체질하다, 구멍투성이로 만들다"]],"row":[["열 / 줄","[중세 영어] rawe; 고대 영어 rǣw(row/줄)와 동족 → 죽 늘어선 것 → 줄, 열"],["배를 젓다","[고대 영어] rōwan(노를 젓다; 라틴어 remus oar/노와 동족) → 중세 영어 → 배를 젓다"],["말다툼 / 소동 / 말다툼하다","[어원 불명] row(a noisy disturbance or quarrel/시끄러운 소란·다툼) → 말다툼, 소동, 말다툼하다"]],"scale":[["규모 / 비율 / 척도 / 음계 / 크기를 조정하다 / 오르다(높은 곳을)","[라틴어] scalae(ladder/사다리) → 후기 라틴어 scala(ladder, staircase/사다리) → 눈금을 매긴 것 → 음계, 척도, 규모 / 사다리로 오르다 → 오르다"],["저울","[고대 노르드어] skāl → 중세 영어 scole, scale(bowl, scale of a balance/그릇, 저울 접시) → 저울"],["비늘 / 비늘을 벗기다","[게르만어 기원] 앵글로프랑스어 escale, eschale → 중세 영어 scale → 껍질 → 비늘, 비늘을 벗기다"]],"scoff":[["조롱하다 / 비웃다 / 비웃음 / 웃음거리","[중세 영어] scof(스칸디나비아어 기원인 듯; 고대 프리지아어 skof mockery/조롱과 동족) → 비웃음, 웃음거리, 조롱하다, 비웃다"],["게걸스럽게 먹다","[영어 방언] scaff(to eat greedily/게걸스럽게 먹다)의 변형 → 게걸스럽게 먹다"]],"scour":[["문질러 닦다","[후기 라틴어] excurare(to clean off/닦아 내다) → 고대 프랑스어 escurer → 중세 네덜란드어 schuren(추정) → 세게 문질러 닦다 → 문질러 닦다"],["샅샅이 뒤지다 [for] / 철저히 조사하다 [after]","[고대 노르드어] skūr(shower/소나기)에서 온 듯 → 중세 영어 scour(재빨리) → scuren, skouren → 샅샅이 뒤지다, 철저히 조사하다"]],"strain":[["긴장시키다 / 잡아당기다 / 상하게 하다(신체 부위를) / 긴장 / 큰 부담","[라틴어] stringere(to bind or draw tight/팽팽히 죄다) → 앵글로프랑스어 estreindre → 팽팽하게 당기다 → 잡아당기다, 긴장시키다, 큰 부담"],["변종 / 균주 / 계통","[고대 영어] strēon(gain, acquisition/얻은 것) → 중세 영어 streen(progeny, lineage/자손, 혈통) → 계통, 변종, 균주"]],"strip":[["빼앗다 / 제거하다 / 벗기다","[고대 영어] -strīepan(벗기다) → 중세 영어 strepen, strippen → 벗기다, 빼앗다, 제거하다"],["길쭉한 조각 / 좁고 긴 땅 / 연재 만화","[영어] stripe(줄무늬)의 변형인 듯 → 길쭉한 조각, 좁고 긴 땅, 연재 만화"]],"swallow":[["삼키다 / 감내하다 / 곧이듣다 / 삼킴 / 한 모금","[고대 영어] swelgan(swallow/삼키다) → 중세 영어 swalowen → 목구멍으로 넘기다 → 삼키다, 삼킴, 한 모금"],["제비","[고대 영어] swealwe(제비) → 중세 영어 swalowe → 제비"]],"tap":[["개발하다 / 이용하다 / 도청하다 / 수도꼭지 / 도청","[고대 영어] tæppa(마개) → 중세 영어 tappe → 통 마개를 따 뽑아 쓰다 → 수도꼭지, 개발하다, 이용하다, 도청하다"],["가볍게 두드리다 / 임명하다 / 똑똑 치기","[고대 프랑스어] taper(to strike with the flat of the hand/손바닥으로 치다) → 중세 영어 tappen → 가볍게 두드리다, 똑똑 치기"]],"tender":[["제출하다 / 제공하다 / 입찰","[라틴어] tendere(to stretch/뻗다) → 앵글로프랑스어 tendre(to hold out, offer/내밀다) → 내밀다 → 제출하다, 제공하다, 입찰"],["부드러운 / 약한","[라틴어] tener(soft, delicate/부드러운, 여린) → 앵글로프랑스어 tendre → 중세 영어 tendre, tender → 부드러운, 약한"]],"toil":[["수고 / 고생 / 애써 일하다","[라틴어] tudiculare(to crush/으깨다) → 앵글로프랑스어 toiller(to fight, wrangle/싸우다) → 힘겹게 애쓰다 → 수고, 고생, 애써 일하다"],["그물 / 올가미","[라틴어] tela(cloth on a loom/베틀의 천) → 고대 프랑스어 teile → 중세 프랑스어 toile(cloth, net/천, 그물) → 그물, 올가미"]],"waffle":[["애매한 태도를 취하다 / 시시한 소리를 하다 / 쓸데없는 말","[영어] 폐어 woff(to yelp/깽깽 짖다; 의성어)의 반복형 → 시시한 소리를 하다, 쓸데없는 말, 애매한 태도를 취하다"],["와플","[중세 네덜란드어] wafele → 네덜란드어 wafel → 와플"]],"wax":[["커지다 / 증대하다 / 차다(달이) / 증대","[고대 영어] weaxan(grow/자라다) → 중세 영어 waxen(to grow, increase/자라다, 늘다) → 커지다, 증대하다, 차다(달이)"],["밀랍","[고대 영어] weax(밀랍) → 중세 영어 wax → 밀랍"]],"alley":[["골목 / 좁은 길","[앵글로프랑스어] alee(통로) ← aler(to go/가다) → 좁은 통로 → 골목, 좁은 길"],["공깃돌","[영어] alabaster(설화 석고)를 줄이고 바꾼 말 → 공깃돌"]],"brook":[["참다 / 허용하다","[고대 영어] brucan(use/쓰다, 누리다) → 중세 영어 brouken(to enjoy, use, tolerate/누리다, 참다) → 견뎌 받아들이다 → 참다, 허용하다"],["개울","[고대 영어] brōc(개울) → 중세 영어 → 개울"]],"chap":[["튼 자리(살갗의) / 균열","[중세 영어] chappen(갈라지다; 중세 네덜란드어 cappen to cut down/베어 넘기다와 동족) → 복수 chappes → 살갗이 트다 → 튼 자리, 균열"],["녀석","[영어] chapman(행상인)의 축약 → 녀석"]],"clip":[["자르다 / 오려내다 / 속도","[고대 노르드어] klippa(cut/자르다) → 중세 영어 clippen → 잘라내다 → 자르다, 오려내다"],["꽉 쥐다","[고대 영어] clyppan(껴안다) → 중세 영어 clippen → 꽉 쥐다"]],"cricket":[["귀뚜라미","[의성어] 앵글로프랑스어 → 중세 영어 criket(귀뚤귀뚤) → 우는 벌레 → 귀뚜라미"],["크리켓","[중세 프랑스어] criquet(goal stake in a bowling game/공놀이의 목표 말뚝) → 크리켓"]],"down":[["단숨에 들이마시다","[고대 영어] of dūne(off the hill/언덕에서 아래로) → dūne → 중세 영어 doun → 아래로 → 단숨에 들이마시다"],["관모(식물의) / 솜털","[고대 노르드어] dūnn → 중세 영어 doun → 솜털, 관모(식물의)"]],"excise":[["잘라내다 / 삭제하다","[라틴어] ex-(out/밖으로) + caedere(to cut/자르다) → excidere → 잘라서 없애다 → 잘라내다, 삭제하다"],["소비세","[옛 네덜란드어] excijs(지금은 accijns) ← 고대 프랑스어 assise의 변형(아마) → 나라 안에서 매기는 세금 → 소비세"]],"fan":[["부채질하다 / 부추기다 / 삼진시키다 / 선풍기 / 부채","[라틴어] vannus → 고대 영어 fann(키질하는 부채) → 바람을 일으키다 → 부채, 선풍기, 부채질하다, 부추기다"],["팬","[영어] fanatic의 줄임말(아마) → 열성적인 애호가 → 팬"]],"fray":[["닳게 하다 / 신경을 날카롭게 하다","[라틴어] fricare → 앵글로프랑스어 freier, froier(to rub/문지르다) → 문질러 닳아 해지다 → 닳게 하다, 신경을 날카롭게 하다"],["난투","[중세 영어] affraien(to affray/소동을 일으키다)의 줄임꼴 fraien → 싸움 → 난투"]],"gum":[["잇몸","[고대 영어] gōma(palate/입천장) → 이가 박힌 살 → 잇몸"],["고무질 / 껌","[이집트어] qmyt → 그리스어 kommi → 라틴어 cummi, gummi → 중세 영어 gomme → 식물에서 나온 물질 → 고무질, 껌"]],"jibe":[["일치하다 / 조화되다","[어원 미상] jibe → 서로 들어맞다 → 일치하다, 조화되다"],["조롱하다","[영어] gibe(조롱하다)의 다른 철자 → 조롱하다"]],"lumber":[["벌채하다 / 재목 / 관재 / 잡동사니","[영어] Lombard(pawnshop/전당포)에서 온 듯 → 전당포 창고에 쌓인 안 쓰는 물건 → 잡동사니 → 재목, 관재, 벌채하다"],["육중하게 움직이다","[중세 영어] lomeren → 무겁고 둔하게 움직이다 → 육중하게 움직이다"]],"lurch":[["갑자기 기울어지다 / 비틀거리다 / 갑작스런 비틀거림","[어원 미상] lurch → 휘청 기울다 → 갑자기 기울어지다, 비틀거리다, 갑작스런 비틀거림"],["곤경","[중세 프랑스어] lourche(defeated, deceived/크게 진, 속은) → 크게 진 판 → 곤경"]],"nave":[["본당 회중석","[라틴어] navis(ship/배) → 중세 라틴어 navis → 배를 엎어놓은 듯한 회중석 → 본당 회중석"],["바퀴통","[고대 영어] nafu, nafa → 중세 영어 nave, naff → 바퀴의 중심 → 바퀴통"]],"pall":[["물리게 하다 / 싫증이 나다","[중세 영어] appallen(to become pale/창백해지다)의 줄임꼴 → 힘이 빠지다 → 물리게 하다, 싫증이 나다"],["관 덮는 보","[라틴어] pallium → 고대 영어 pæll → 중세 영어 pall(cloak, mantle/외투, 망토) → 관 덮는 보"]],"saw":[["톱질하다 / 톱","[고대 영어] sagu(톱) → 켜는 연장 → 톱, 톱질하다"],["격언","[고대 영어] sagu(discourse/말, 이야기) → 중세 영어 sawe → 격언"]],"scrub":[["문지르다 / 제거하다(불순물을) / 취소하다","[저지 독일어·스칸디나비아어 계열] (동족어 중세 저지 독일어 schrubben to scrub/문지르다) → 세게 문지르다 → 문지르다, 제거하다(불순물을)"],["관목 숲","[중세 영어] schrobbe, schrubbe(shrub/관목)의 변형 → 키 작은 나무 → 관목 숲"]],"slate":[["예정하다 / 후보자 명부 / 석판","[앵글로프랑스어] esclater(to splinter/쪼개지다) → esclat → 중세 영어 sclate → 석판 → 석판에 적어 계획하다 → 예정하다"],["혹평하다","[영어] slat(세게 치다)의 변형(아마) → 세게 두들겨 패다 → 혹평하다"]],"slough":[["진창 / 수렁 / 수렁에 빠뜨리다","[고대 영어] slōh → 중세 영어 sloughe, slo → 깊은 진흙탕 → 진창, 수렁, 수렁에 빠뜨리다"],["허물 / 버린 습관 / 벗다(허물을)","[중세 영어] slughe(동족어 중세 고지 독일어 slūch snakeskin/뱀 허물) → 뱀이 벗은 껍질 → 허물, 버린 습관, 벗다(허물을)"]],"slug":[["민달팽이 / 게으름뱅이","[중세 영어] slugge(sluggard/느림보; 스칸디나비아어 계열) → 느릿한 것 → 게으름뱅이, 민달팽이"],["강타하다","[영어] slug(to load with slugs/총알을 재다)에서 온 듯 → 주먹으로 세게 침 → 강타하다"]],"snarl":[["으르렁거리다 / 고함치다 / 으르렁거림","[영어(폐어)] snar(to growl/으르렁대다)의 반복형 → 이를 드러내며 으르렁대다 → 으르렁거리다, 고함치다, 으르렁거림"],["정체시키다 / 혼잡","[중세 영어] snaren(to snare/덫으로 잡다)의 반복형(아마) → snarlen(to entangle/옭아매다) → 엉키게 하다 → 정체시키다, 혼잡"]],"snuff":[["코로 들이쉬다","[동족어] 네덜란드어 snuffen(to sniff, snuff/킁킁 냄새 맡다) → 코로 세게 들이마시다 → 코로 들이쉬다"],["~의 심지를 잘라내다","[중세 영어] snoffe(타 버린 심지) → 초의 탄 심지를 잘라 내다 → ~의 심지를 잘라내다"]],"stud":[["장식 못 / 장식 단추 / ~에 산재해 있다","[고대 영어] studu(동족어 고대 노르드어 stoth post/기둥) → 벽틀에 박아 세운 작은 기둥 → 장식 못, 장식 단추, ~에 산재해 있다"],["번식용 수컷 / 종마(種馬)","[고대 영어] stōd → 중세 영어 stod → 번식용으로 기르는 말 무리 → 번식용 수컷, 종마(種馬)"]],"livery":[["(하인·조합원 등에게 입히는) 제복 / (특수한) 복장 / 옷차림","[라틴어] līberāre(set free/풀어 주다) → 앵글로프랑스어 livrer(to deliver/내주다) → liveree → 하인에게 내준 옷 → 제복, 복장"],["간장병(肝臟病)의 / 간장색의 / 화를 잘 내는, 까다로운","[영어] liver(간) + -y → 간 같은 → 간장병의, 간장색의, 화를 잘 내는, 까다로운"]],"angle":[["각도 / 관점 / 양상 / 이기적 동기","[라틴어] angulus(corner/모서리) → 두 선이 만나 이루는 모서리 → 각도, 관점"],["낚시질하다","[고대 영어] angel, ongel → 중세 영어 angel(fishhook/낚싯바늘) → anglen → 낚싯바늘로 낚다 → 낚시질하다"]],"bluff":[["절벽 / 무뚝뚝한","[네덜란드어(폐어)] blaf(flat/평평한) → 앞면이 넓고 가파르게 선 → 절벽, 무뚝뚝한"],["엄포 / 허세 부리다 / 엄포를 놓다","[네덜란드어] bluffen(to boast/허풍 떨다; 아마) → 꾸며서 겁주다 → 엄포, 허세 부리다, 엄포를 놓다"]],"burden":[["부담 / 짐 / 부담을 주다","[고대 영어] byrthen(load/짐) → 지고 가야 할 짐 → 부담, 짐"],["요지 / 요점","[앵글로프랑스어] burdun(a drone bass/낮게 이어지는 저음) → 중세 영어 burdoun → 노래의 후렴 → 요지, 요점"]],"bust":[["상반신","[라틴어] bustum(무덤/화장 터) → 이탈리아어 busto(상반신 조각상) → 상반신, 흉상"],["파산한 / 파열하다 / 파산하다 / 급습하다(현장을) / 불황 / 실패 / 파산 / 파열 / 강타 / 술 마시며 떠들기","[영어] burst(터지다)의 변이형(s 앞 r 탈락) → 세게 부수다 → 파열하다, 강타, 급습하다 → 파산하다, 실패, 불황"]],"compact":[["분첩 / 소형의 / 빽빽이 찬 / 압축하다 / 꽉 채워 넣다","com(together/함께) + pact(fasten/고정하다) → 함께 고정해 빽빽한 → 꽉 찬, 소형인"],["계약","[라틴어] com- + pacisci → compacisci(to make an agreement/약정하다) → compactum → 맺은 약정 → 계약"]],"counter":[["반대하다 / 받아치다 / 저지하다 / 거꾸로 / 반대되는 것","contra(against/반대) → 반대로 맞서다 → 반대하다, 받아치다, 반대되는 것"],["계산대","[중세 영어] countour, countere(table used for counting money/돈을 세는 탁자) → 계산대"]],"cue":[["변발 / 줄","[라틴어] cauda(tail/꼬리) → 뒤에 달린 것 → 변발, 줄"],["신호 / 단서","[라틴어] quando(when/언제) → 약자 qu(배우 대본에 적던 지시; 아마) → 신호, 단서"]],"desert":[["버리다 / 사막 / 불모의","de(away/떨어져) + serere(join/잇다) → 이어진 것을 끊고 떠나다 → 버리다, 탈영하다; 버려진 땅 → 사막"],["응분(응분의 몫)","[중세 영어] desert(fact of deserving reward or punishment/상벌을 받을 만함) → 받아 마땅한 상벌 → 응분(응분의 몫)"]],"diet":[["음식물 / 식이 요법 / 규칙적으로 제공되는 것","[그리스어] diaita(way of life/생활 방식) → 정해진 생활·먹는 방식 → 음식물, 식이 요법"],["공식 회합","[중세 라틴어] dieta(daily regimen/하루 일과) → 중세 영어 diete(day set for a meeting/모이기로 정한 날) → 공식 회합"]],"game":[["경기 / 놀이 / 사냥감 / 조작하다 / 내기하다 / 도박하다","[고대 영어] gamen(놀이) → 놀이 → 경기 / 쫓는 대상 → 사냥감 / 규칙을 악용하다 → 조작하다"],["불구의","[어원 불분명] game(주로 팔다리를 두고 쓰는 말) → 불구의"]],"grave":[["중대한 / 엄숙한","[라틴어] gravis(heavy/무거운) → 무게가 실린 → 중대한, 엄숙한"],["무덤 / 죽음","[고대 영어] græf(동족어 grafan to dig/파다) → 시신을 묻으려 판 구덩이 → 무덤, 죽음"]],"hail":[["환호하다 / 맞이하다 / 묘사하다 / 만세","[고대 노르드어] heill(healthy/건강한) → 건강하라고 외치며 맞이하다 → 환호하다, 맞이하다, 만세"],["싸락눈 / 우박","[고대 영어] hægl(우박) → 작은 알갱이로 내리는 것 → 싸락눈, 우박"]],"hide":[["짐승 가죽 / 피부","[고대 영어] hyd(skin/가죽) → 짐승 가죽 → 가죽, 피부"],["숨기다","[고대 영어] hȳdan(숨기다) → 중세 영어 hiden → 눈에 안 띄게 두다 → 숨기다"]],"lap":[["무릎(앉은 상태에서의 양 허벅지 부분) / 한 바퀴(경주 트랙의) / 겹쳐 얹다","[고대 영어] læppa(옷자락) → 앉으면 생기는 무릎 위 자락 → 무릎 / 한 바퀴 도는 구간 → 한 바퀴"],["핥다 / 밀려오다","[고대 영어] lapian(동족어 고대 고지 독일어 laffan to lick/핥다) → 혀로 떠 마시다 → 핥다, 밀려오다"]],"last":[["지속하다 / 오래 가다","[고대 영어] læstan(지속하다) → 계속되다 → 지속하다, 오래 가다"],["가장 ~할 것 같지 않은","[고대 영어] latost(læt late/늦은의 최상급) → 맨 뒤의 → 가장 ~할 것 같지 않은"]],"lead":[["단서 / 선두 / 주연 배우","[고대 영어] lædan(이끌다) → 앞장서 이끌다 → 이끌다, 선두, 단서"],["납","[고대 영어] lēad → 중세 영어 leed → 무르고 무거운 금속 → 납"]],"lean":[["경사 / 기울이다 / 기대다","[고대 영어] hleonian(기울다) → 한쪽으로 기울다 → 기대다, 기울이다"],["여윈 / 기름기 없는 / 흉작의","[고대 영어] hlǣne → 중세 영어 lene → 살이 모자란 → 여윈, 기름기 없는, 흉작의"]],"match":[["필적하다 / 어울리다 / 일치하다 / 호적수 / 짝이 되는 것 / 결혼 상대 / 시합","[고대 영어] gemæcca(짝) → 짝이 맞다 → 어울리다, 필적하다 / 호적수"],["성냥","[앵글로프랑스어] meche → 중세 영어 macche, mecche(candlewick/초 심지) → 불붙이는 심지 → 성냥"]],"mint":[["주조하다(화폐를) / 만들어내다(새로운 말을) / 거액 [of]","[라틴어] moneta(화폐 주조) → 화폐를 만드는 곳 → 주조소, 주조하다, 거액"],["박하","[라틴어] mentha, menta → 고대 영어 → 중세 영어 minte → 향이 나는 풀 → 박하"]],"mold":[["주조하다 / 형성하다 / 주형 / 거푸집","[고대 프랑스어] modle(형틀) ← 라틴어 modulus(measure/치수) → 치수대로 본뜨는 틀 → 주형, 거푸집, 주조하다"],["곰팡이","[중세 영어] moulen(to grow moldy/곰팡이 슬다; 스칸디나비아어 계열) → mowle → mowlde → 곰팡이"],["부식토","[고대 영어] molde → 부슬부슬한 흙 → 부식토"]],"school":[["학교 / 학파 / 방식","[그리스어] schole(여가, 배움) → 배우는 곳 → 학교, 학파"],["떼","[중세 네덜란드어] schole(동족어 고대 영어 scolu multitude/무리) → 함께 헤엄치는 물고기 무리 → 떼"]],"seal":[["봉인하다 / 날인하다 / 보증하다 / 확정짓다 / 증표","[라틴어] sigillum(small image/작은 표식) → 작은 표식으로 확인하다 → 날인하다, 봉인하다"],["바다표범","[고대 영어] seolh → 중세 영어 sele → 바다에 사는 육식 포유류 → 바다표범"]],"sole":[["유일한 / 단독의","[라틴어] solus(alone/홀로) → 홀로인 → 유일한, 단독의"],["발바닥 / 구두 밑창","[라틴어] solea(sandal/샌들) → 앵글로프랑스어 sole, soele → 발의 밑바닥 → 발바닥, 구두 밑창"]],"sound":[["법적으로 유효한 / 건전한 / 온전한 / 견실한 / 충분한","[고대 영어] gesund(건강한) → 탈이 없는 → 건전한, 온전한, 법적으로 유효한"],["해협","[고대 영어] sund(swimming, sea/헤엄, 바다)·고대 노르드어 sund(swimming, strait/헤엄, 해협) → 해협"]],"sow":[["씨를 뿌리다 / 유포하다","[고대 영어] sawan(sow/씨 뿌리다) → 씨를 뿌리다 → 씨를 뿌리다"],["암퇘지","[고대 영어] sugu(동족어 라틴어 sus pig/돼지) → 중세 영어 sowe → 다 자란 암컷 돼지 → 암퇘지"]],"stem":[["줄기 / 선수(船首)","[고대 영어] stefn, stemn(stem of a plant or ship/식물·배의 줄기) → 줄기, 선수(船首)"],["막다 / 저지하다 / 멈추게 하다","[고대 노르드어] stemma → 중세 영어 stemmen(to dam up/둑으로 막다) → 흐름을 막다 → 막다, 저지하다, 멈추게 하다"]],"strand":[["오도 가도 못하게 하다 / 좌초시키다","[고대 영어] strand(shore/해안) → 해안에 얹혀 움직이지 못하다 → 오도 가도 못하게 하다, 좌초시키다"],["가닥 / 끈","[중세 영어] strond → 꼬거나 나란히 놓은 섬유 → 가닥, 끈"]],"tense":[["긴장한 / 팽팽한","[라틴어] tendere(stretch/뻗다) → 팽팽히 당겨진 → 긴장한, 팽팽한"],["시제(동사의)","[라틴어] tempus(시간) → 앵글로프랑스어 tens, temps(time, tense/때, 시제) → 중세 영어 tens → 시제(동사의)"]],"till":[["갈다 / 경작하다","[고대 영어] tilian(가꾸다) → 땅을 가꾸다 → 갈다, 경작하다"],["돈 서랍","[중세 영어] tille(locker, chest/사물함, 궤) → 돈을 넣어 두는 서랍 → 돈 서랍"]],"top":[["능가하다 / 뛰어넘다 / ~의 정상에 있다 / 최고의 / 수석의","[고대 영어] top(꼭대기) → 맨 위에 서다 → 정상에 있다, 능가하다"],["팽이","[고대 영어] top(팽이) → 중세 영어 top → 팽이"]],"yak":[["야크(들소)","[티베트어] gyag(야크) → 야크"],["재잘거리다 / 잡담하다 / 긴 수다","[의성어(아마)] yak → 쉴 새 없이 지껄이다 → 재잘거리다, 잡담하다, 긴 수다"]],"barrow":[["손수레","[고대 영어] bearwe(짐 나르는 것) → 손수레"],["분묘","[고대 영어] beorg(동족어 고대 고지 독일어 berg mountain/산) → 중세 영어 bergh → 산, 둔덕 → 분묘"]],"bowler":[["볼링 선수 / 크리켓 투수","bowl(볼링, 공) + -er(~하는 사람) → 공을 굴리는 사람 → 볼링 선수, 크리켓 투수"],["중산 모자","[인명] Bowler(19th century family of English hatters/19세기 영국 모자 제조 집안) → 중산 모자"]],"calf":[["송아지","[고대 영어] cealf(송아지) → 어린 소 → 송아지"],["종아리","[고대 노르드어] kalfi(calf of the leg/종아리) → 무릎 아래 다리 뒤쪽 살 → 종아리"]],"don":[["입다 / 착용하다","[do on의 축약] don → 몸에 걸치다 → 입다, 착용하다"],["두목","[라틴어] dominus(master/주인) → 스페인어 don → 우두머리 → 두목"]],"gloss":[["주석을 달다 / 주해 [over]","[그리스어] glossa(tongue/혀, 말) → 어려운 낱말에 붙인 풀이 → 주석을 달다, 주해"],["광택을 내다 / 광택","[동족어] 중세 고지 독일어 glosen(to glow, shine/빛나다) → 겉면의 윤 → 광택, 광택을 내다"]],"go":[["가다 / 되다 / 팔리다 / 씌어있다 / 죽다 / 사라지다 / 시도 / 차례 / 활력","[고대 영어] gan(가다) → 나아가다 → 가다, 되다, 팔리다"],["바둑","[일본어] go(碁) → 흑백 돌을 번갈아 놓는 놀이 → 바둑"]],"gore":[["뿔로 들이받다","[고대 영어] gar(spear/창) → 창처럼 찌르다 → 뿔로 들이받다"],["살인 / 살육","[고대 영어] gor → 중세 영어 gore(filth/오물) → 피, 엉긴 피 → 살인, 살육"]],"heel":[["비열한 인간 / 뒤꿈치","[고대 영어] hela(뒤꿈치) → 발뒤꿈치 → 뒤꿈치 / 뒤꿈치처럼 낮은 자 → 비열한 인간"],["한쪽으로 기울다(배가)","[고대 영어] hieldan(기울다) → 중세 영어 heelden의 변형 → 한쪽으로 기울다(배가)"]],"patter":[["타닥타닥 소리를 내다","pat(tap/톡 치다) + -er(반복 동사형) → 타닥타닥 계속 두드리다 → 타닥타닥 소리를 내다"],["재잘거림 / 은어(隱語)","[중세 영어] patren ← paternoster(주기도문) → 빠르게 기계적으로 중얼거리다 → 재잘거림, 은어(隱語)"]],"pool":[["웅덩이 / 수영장","[고대 영어] pol(웅덩이) → 물이 고인 곳 → 웅덩이, 수영장"],["포켓볼 / 공동 출자 / 공동 이용 시설 / 이용 가능 인력 / 모으다 / 공동 출자하다","[프랑스어] poule(literally hen/본뜻 암탉) → 저마다 낸 돈을 모은 판돈 → 공동 출자, 모으다, 포켓볼"]],"rash":[["성급한 / 경솔한 / 무분별한","[중세 영어] rasch(quick/빠른) → 급하게 서두르는 → 성급한, 경솔한, 무분별한"],["빈발 [of] / 속발 [of] / 뾰루지","[라틴어] rādere(to scrape, scratch/긁다) → 중세 프랑스어 raiche(tinea/버짐) → 프랑스어 rache(아마) → 발진 → 뾰루지, 빈발"]],"skate":[["스케이트를 타다 / 대충 다루다","[네덜란드어] schaats(스케이트) → 얼음 위를 지치다 → 스케이트를 타다"],["홍어","[고대 노르드어] skata → 중세 영어 scate → 가오리 무리의 물고기 → 홍어"]],"tear":[["찢다, 째다 / 찢어지다 / 억지로 떼어놓다","[고대 영어] teran(tear/찢다) → 찢어 떼어내다 → 찢다, 째다"],["눈물 / 비애, 비탄","[고대 영어] tæhher, tēar → 맑고 짠 물방울 → 눈물, 비애, 비탄"]],"sage":[["현인 / 현명한","[라틴어] sapere(be wise/현명하다) → 현명한 사람 → 현인, 현명한"],["세이지","[라틴어] salvus(healthy/건강한) → salvia(약초로 쓰여 붙은 이름) → 앵글로프랑스어 sage, salge → 세이지"]]};
 function rootLinkHTML(rr, me){
+  var L=rr && Object.prototype.hasOwnProperty.call(ETY2D, String(me||'').toLowerCase().trim()) ? ETY2D[String(me).toLowerCase().trim()] : null;
+  if(!L) return rootLinkHTML1(rr, me);
+  return '<span class="ety2">'+L.map(function(x,i){ return '<span class="ety2l"><span class="ety2n">'+(i+1)+'</span><span class="ety2m">'+esc(x[0])+'</span>'+rootLinkHTML1(x[1], me)+'</span>'; }).join('')+'</span>';
+}
+function rootLinkHTML1(rr, me){
   rr=String(rr||'');
   if(!rr) return '';
   // [라틴어] 같은 출처 표시는 그대로 두고, 뒤의 조각만 누를 수 있게 한다
@@ -8384,7 +8554,7 @@ function relMean(name, fallback){
 function relateHTML(w){
   var R=relateOf(w && w.w);
   if(!R) return '';
-  var here=(w.vol===1||w.vol===2) ? (w.vol+'권 '+w.day+'강') : 'MVP';
+  var here=(w.vol===1||w.vol===2) ? (w.vol+'권 '+w.day+'강') : (w.src==='MA' ? 'MVP1 Appendix' : 'MVP');
   var parts='';
   parts += sameSenseHTML(w);
   // 같은 철자가 다른 강에도 실려 있으면 그것부터 알린다 (파생 단어가 아니라 같은 단어다)
@@ -9831,7 +10001,7 @@ function koWhereHTML(item){
   for(var j=0;j<item.at.length;j++){
     var a=item.at[j];
     if(a.head) continue;                       // 표제어 자리는 위에서 이미 적었다
-    var tag=(a.src==='Y') ? (a.vol+'권 '+a.day+'강') : ('MVP'+String(a.src).slice(-1));
+    var tag=(a.src==='Y') ? (a.vol+'권 '+a.day+'강') : mvpNm(a.src);
     var k2='S'+tag+a.owner; if(seen[k2]) continue; seen[k2]=1;
     out.push('<span class="hwat kosyn">'+esc(tag)+' '+esc(a.owner)+' 아래</span>');
   }
@@ -9920,7 +10090,25 @@ function pickSwap(w, noHead, half){
   if(!pool.length) return null;
   return pool[Math.floor(Math.random()*pool.length)];
 }
-function buildSyn(w, opt){
+// 2027.02.79: 예전 자료에 동의어로 있던 짝 가운데 아직 사전에서 확인하지 못한 것(FRDATA.x)은 틀린 보기로 내지 않는다 (재현님 12/24 「어 그렇게 해」)
+function nwHas(a, b){ var X=(FRDATA && FRDATA.x)||null; if(!X) return false; return !!((X[a] && X[a].indexOf(b)>=0) || (X[b] && X[b].indexOf(a)>=0)); }
+function nwFix(q, w){
+  if(!q || !q.opts || !FRDATA || !FRDATA.x) return 0;
+  var key=frKey(q.prompt || w.w), n=0, syn=(q.kind==='syn');
+  if(q.swap && q.swap.t) key=String(q.swap.t).toLowerCase().trim();
+  var bad=q.opts.filter(function(o){ return !o.ok && !o.fin && (syn || o.sec==='s') && nwHas(key, String(o.t).toLowerCase().trim()); });
+  if(!bad.length) return 0;
+  var near={}; near[key]=1; q.opts.forEach(function(o){ near[String(o.t).toLowerCase().trim()]=1; });
+  ((FRDATA.s||{})[key]||[]).forEach(function(x){ near[x[0]]=1; }); ((FRDATA.a||{})[key]||[]).forEach(function(x){ near[x]=1; });
+  try{ frTbSyns(w).forEach(function(x){ near[x]=1; }); frTbRev(key).forEach(function(x){ near[String(x[0]).toLowerCase().trim()]=1; }); }catch(e){}
+  (FRDATA.x[key]||[]).forEach(function(x){ near[x]=1; });
+  bad.forEach(function(o){ var r=null, t=0; while(t++<8){ r=frRandWords(1, near)[0]; if(!r || !nwHas(key, String(r.t).toLowerCase().trim())) break; r=null; }
+    if(r){ o.t=r.t; o.def=r.def; delete o.mis; delete o.lx; delete o.wb; delete o.srcw; delete o.sense; delete o.box; delete o.fn; delete o.fr; delete o.lec; n++; }
+    else { q.opts.splice(q.opts.indexOf(o),1); } });
+  return n;
+}
+function buildSyn(w, opt){ var q=buildSyn0(w, opt); try{ nwFix(q, w); }catch(e){} return q; }
+function buildSyn0(w, opt){
   opt=opt||{};
   var _swo={swap:!!opt.swap, noHead:!!opt.noHead, half:!!opt.half};
   var pairs = ownPairs(w) || [{d:w.m, s:ownSyns(w)}];
@@ -10521,7 +10709,7 @@ function buildQuiz(w){
 
 function tagOf(w){
   if(!w || !w.src) return (w && w._mis) ? '잘못 고른 단어' : '';   // 잘못 고른 단어 · 뜻 고르기 문제는 교재 자리가 없다 (2027.01.13 고침)
-  return w.src==='Y' ? (w.vol+'권 '+w.day+'강') : ('MVP'+w.src.slice(-1));
+  return w.src==='Y' ? (w.vol+'권 '+w.day+'강') : (w.src==='MA' ? 'MVP1 Appendix · '+w.pg+'쪽' : mvpNm(w.src));
 }
 
 function againBadgeUI(q, revealed){
@@ -10566,7 +10754,7 @@ function ohideApply(){
   b.classList.toggle('ohide', hide); h.classList.toggle('on', hide);
 }
 (function(){ var _d0=draw; draw=function(){ document.body.classList.remove('exst0'); var r=_d0.apply(this,arguments); try{ ohideApply(); }catch(e){} try{ exqShow(Q[qi]); }catch(e){} return r; }; })();
-document.addEventListener('click', function(e){ if(exStage0()){ var _t=e.target.closest && (e.target.closest('#exqtog') || e.target.closest('#ohtog')); if(_t) return; exStageNext(); if(e.target.closest && (e.target.closest('#ch') || e.target.closest('#exq'))){ e.stopPropagation(); e.preventDefault(); } return; } var _fb=e.target.closest && e.target.closest('#exq .exfoldb, #exq.fold'); if(_fb){ var _x=document.getElementById('exq'); if(_x){ var _o=_x.classList.toggle('fold'); try{ Q[qi]._exOpen=_o?0:1; }catch(x){} exOpenSet(!_o); var _b=_x.querySelector('.exfoldb'); if(_b) _b.textContent=_o?'펼치기 ▾':'접기 ▴'; } e.stopPropagation(); e.preventDefault(); return; } if(e.target.closest && e.target.closest('#exq')){ exStageBack(); e.stopPropagation(); e.preventDefault(); return; } if(!ohideOn()) return; var inq=e.target.closest && (e.target.closest('#ch') || e.target.closest('#ohint')); ohideReveal(); if(inq){ e.stopPropagation(); e.preventDefault(); } }, true);
+document.addEventListener('click', function(e){ if(exStage0()){ var _t=e.target.closest && (e.target.closest('#exqtog') || e.target.closest('#ohtog')); if(_t) return; exStageNext(); if(e.target.closest && (e.target.closest('#ch') || e.target.closest('#exq'))){ e.stopPropagation(); e.preventDefault(); } return; } var _gb=e.target.closest && e.target.closest('#exq .exgrpb'); if(_gb){ try{ LS.setItem('voca_exgrp', _gb.getAttribute('data-g')==='0'?'0':'1'); }catch(x){} try{ var _xo=document.getElementById('exq'); if(_xo) _xo.remove(); exqShow(Q[qi]); }catch(x){} e.stopPropagation(); e.preventDefault(); return; } var _fb=e.target.closest && e.target.closest('#exq .exfoldb, #exq.fold'); if(_fb){ var _x=document.getElementById('exq'); if(_x){ var _o=_x.classList.toggle('fold'); try{ Q[qi]._exOpen=_o?0:1; }catch(x){} exOpenSet(!_o); var _b=_x.querySelector('.exfoldb'); if(_b) _b.textContent=_o?'펼치기 ▾':'접기 ▴'; } e.stopPropagation(); e.preventDefault(); return; } if(e.target.closest && e.target.closest('#exq')){ exStageBack(); e.stopPropagation(); e.preventDefault(); return; } if(!ohideOn()) return; var inq=e.target.closest && (e.target.closest('#ch') || e.target.closest('#ohint')); ohideReveal(); if(inq){ e.stopPropagation(); e.preventDefault(); } }, true);
 document.addEventListener('keydown', function(e){ if(pinAskIsOpen()) return; var _s0=exStage0(); if(!_s0 && !ohideOn()) return; if(e.key==='Shift'||e.key==='Control'||e.key==='Alt'||e.key==='Meta'||e.key==='Tab'||e.key==='Escape') return; var t=e.target; if(t && (t.tagName==='INPUT'||t.tagName==='TEXTAREA')) return; if(_s0) exStageNext(); else ohideReveal(); e.stopPropagation(); e.preventDefault(); }, true);
 
 function ohTogUI(){ var t=document.getElementById('ohtog'); if(!t) return; t.textContent=OHIDE ? '보기 가리기 켬' : '보기 가리기 끔'; t.classList.toggle('on', !!OHIDE); }
@@ -11227,6 +11415,7 @@ function againUser(){
     if(_n>=3){ autoPinBoth(q.w); q._ap=true; }
   }catch(e){}
   try{ $('cnt').textContent=(qi+1)+' / '+Q.length; }catch(e){}
+  try{ var _nx=$('next'); if(_nx && ans.indexOf(null)>=0){ _nx.textContent='다음'; _nx.classList.remove('fbtn'); } }catch(e){}   // 2027.02.60: 마지막 문제에서 누르면 「결과 보기」가 그대로 남아 끝난 것처럼 보였다 → 「다음」으로
   againBtnUI(q, true);
   try{ sessionSave(); }catch(e){}
 }
@@ -11353,7 +11542,7 @@ function _replay0(){
     if(q0 && q0.kind==='ko'){ var ak0=$('ask'); if(ak0) ak0.textContent=''; if(el) el.textContent=''; }
     else if(el && q0 && q0.w){
       if(q0.swap) el.innerHTML=' · '+esc(q0.swap.d)+'<span class="swapof">('+esc(q0.w.w)+'의 동의어)</span>';   // 자리 바꾼 문제: 그 줄 뜻 + 누구 동의어인지
-      else el.innerHTML=((q0.kind==='syn'||q0.kind==='quiz'||q0.kind==='en') ? wposHTML(q0.w) : '')+' · '+esc(q0.w.m)+lkHTML(q0.w.w);   // 단어 옆에 품사 · 뜻 (+ 초안: 다른 표제어에서 온 뜻)
+      else el.innerHTML=((q0.kind==='syn'||q0.kind==='quiz'||q0.kind==='en') ? (posSplitHTML(q0.w) || (wposHTML(q0.w)+' · '+mLineHTML(q0.w))) : ' · '+mLineHTML(q0.w))+lkHTML(q0.w.w);   // 단어 옆에 품사 · 뜻 (+ 초안: 다른 표제어에서 온 뜻)
       try{ var _bn=BOOKONLY[String(q0.w.id)]; if(_bn && !q0.swap) el.innerHTML+='<span class="bkonly" title="'+esc(_bn)+'">교재 뜻 · 사전엔 없음</span>'; }catch(e){}
       var ak=$('ask'); if(ak) ak.textContent='';  // 안내 문구는 비움
       // 동의어 매칭: 정답 공개 후 표제어 바로 밑에 어원 한 줄(→ 앞부분만, 조각은 누를 수 있음)
@@ -11624,13 +11813,13 @@ function setKeep(w, on){
 // 버튼 모양 갱신 (id를 넘겨받아 해당 화면 버튼만 건드림)
 function pinBtnUI(id, w){
   var b=$(id); if(!b||!w) return;
-  var keep=isPinned(w), now=nowOn(w), on=keep||now;
-  var parts=[]; if(now) parts.push('지금 복습'); if(keep) parts.push('계속 볼 목록');
+  var keep=isPinned(w), now=nowOn(w), xm=xmHas(w.w), on=keep||now||xm;
+  var parts=[]; if(now) parts.push('지금 복습'); if(keep) parts.push('계속 볼 목록'); if(xm) parts.push('시험 직전');
   b.className='pinbtn'+(on?' pinned':'');
   b.textContent = on ? ('담김 · '+parts.join(' · ')+' (누르면 고치기)') : '복습에 담기';
   var other=(id==='pinBtn')?$('dockPin'):(id==='dockPin'?$('pinBtn'):null);
   if(other){ other.className='pinbtn'+(on?' pinned':''); other.textContent=b.textContent; }
-  var dp=$('dockPin'); if(dp && w) dp.innerHTML = (on ? ('담김·'+(now&&keep?'둘 다':(now?'지금':'계속'))+'<span class="dkx"> (고치기)</span>') : '복습에 담기')+' <kbd class="kk">₩</kbd>';
+  var dp=$('dockPin'); if(dp && w) dp.innerHTML = (on ? ('담김·'+[now?'지금':'', keep?'계속':'', xm?'시험':''].filter(Boolean).join('·')+'<span class="dkx"> (고치기)</span>') : '복습에 담기')+' <kbd class="kk">₩</kbd>';
 }
 // 담기 창: 1 = 지금 복습 켜기/끄기 · 2 = 계속 볼 목록 켜기/끄기 · Esc = 닫기 (두 곳에 동시에 담을 수 있음)
 function pinAsk(w, btnId){
@@ -11645,9 +11834,10 @@ function pinAsk(w, btnId){
     var now=nowOn(w), keep=isPinned(w), _rd=pinRound(), _inB=inNow(w);
     var _nd=_rd ? ('다음 「다시」 회차에 또 나와요 · 맞혀도 오답 목록에 남아요'+((!now && _inB)?'<span class="pkin">지금은 틀려서 오답 목록에만 있어요 — 안 담으면 맞힐 때 빠져요</span>':'')) : '「이 강 오답」·「전체 오답」에 들어가요 · 맞히면 빠져요';
     host.innerHTML='<div class="pkwrap"><div class="pkbox">'
-      +'<div class="pkt">'+esc(w.w)+' 담기 <span class="pksub">두 곳에 같이 담을 수 있어요</span></div>'
+      +'<div class="pkt">'+esc(w.w)+' 담기 <span class="pksub">여러 곳에 같이 담을 수 있어요</span></div>'
       +'<button class="pkbtn now'+(now?' pkon':'')+'" data-pk="now"><span class="pkk">1</span>지금 복습<span class="pkst">'+(now?'담김 ✓':'안 담김')+'</span><span class="pkd">'+_nd+'</span></button>'
       +'<button class="pkbtn later'+(keep?' pkon':'')+'" data-pk="later"><span class="pkk">2</span>계속 볼 목록<span class="pkst">'+(keep?'담김 ✓':'안 담김')+'</span><span class="pkd">맞혀도 안 빠지고, 직접 뺄 때까지 남아요</span></button>'
+      +'<button class="pkbtn xm'+(xmHas(w.w)?' pkon':'')+'" data-pk="xm"><span class="pkk">3</span>시험 직전에 볼 단어<span class="pkst">'+(xmHas(w.w)?'담김 ✓':'안 담김')+'</span><span class="pkd">시험 직전에 카드로 훑어봐요 · 직접 뺄 때까지 남아요</span></button>'
       +'<button class="pkbtn cancel" data-pk="cancel"><span class="pkk">Esc</span>닫기</button>'
       +'</div></div>';
   };
@@ -11656,6 +11846,7 @@ function pinAsk(w, btnId){
   _pinAskPick=function(v){
     if(v==='now'){ nowSet(w, !nowOn(w)); draw(); pinBtnUI(btnId, w); return; }
     if(v==='later'){ setKeep(w, !isPinned(w)); draw(); pinBtnUI(btnId, w); return; }
+    if(v==='xm'){ xmToggle(w.w); draw(); pinBtnUI(btnId, w); return; }
     _pinAskPick=null;
     host.style.display='none';
     pinBtnUI(btnId, w);
@@ -11725,6 +11916,7 @@ function cmpUnitOf(w){
   var sc=String(w.src||'');
   if(sc==='M1') return 'mvp1';
   if(sc==='M2') return 'mvp2';
+  if(sc==='MA') return 'mvpap';
   return '';
 }
 function cmpUnitLabel(k){
@@ -11821,6 +12013,20 @@ function vtviHTML(w){
   return '<span class="wvt" title="'+esc(tip)+'">'+out.slice(0,3).map(esc).join(' · ')+(out.length>3?' …':'')+'</span>';
 }
 var WPOSCLS={'명':'n','동':'v','형':'a','부':'d'};
+// 2027.02.68 (품사별 뜻): 품사가 둘 이상인 표제어는 뜻 줄을 품사마다 나눠 적는다. 어느 품사인지 확실하지 않은 뜻은 표시 없이 맨 뒤에
+function posSplitHTML(w){ try{
+  if(!w || w.dv || !WPOS) return '';
+  var p=String(WPOS[String(w.id)]||''), ps=[]; for(var i=0;i<p.length;i++){ if(MPOS_NM[p[i]] && ps.indexOf(p[i])<0) ps.push(p[i]); }
+  if(ps.length<2) return '';
+  var vmap={}; ((VTVI && VTVI[String(w.id)])||[]).forEach(function(x){ vmap[mposClean(x[0])]=x[1]; });
+  var G={}, order=[];
+  String(w.m||'').split(' / ').forEach(function(f){ f=f.trim(); if(!f) return; var k=laPosOf(w, mposClean(f), ps, vmap)||'?'; if(!G[k]){ G[k]=[]; order.push(k); } G[k].push(laMark(w, f)); });
+  order.sort(function(a,b){ return (a==='?')-(b==='?') || ps.indexOf(a)-ps.indexOf(b); });
+  return order.map(function(k){ return '<span class="psg">'+(k==='?'?'':'<span class="wpos"><i class="'+(WPOSCLS[k]||'e')+'">'+esc(MPOS_NM[k]||k)+'</i></span>')+G[k].join(' / ')+'</span>'; }).join('');
+}catch(e){ return ''; } }
+// 2027.02.68 (채점 칸 뜻): 칩의 단어가 교재 표제어면 그 표제어 뜻, 아니면 교재에 실린 뜻 줄 · 사전 한 줄
+function chipMean(t){ try{ var d=frDef(t); if(!d && LEX) d=LEX[String(t).toLowerCase().trim()]||''; d=String(d||'').trim(); if(d.length>34) d=d.slice(0,33)+'…'; return d ? '<em class="chm">'+esc(d)+'</em>' : ''; }catch(e){ return ''; } }
+
 function wposHTML(w){
   if(!WPOS || !w || w.id===undefined) return '';
   var t=WPOS[String(w.id)]||''; if(!t) return '';
@@ -11918,7 +12124,37 @@ function wbBtnSync(){
 }
 var _wbCtx=null, _wbDrawN=0;
 function wbIsOpen(){ var b=$('wbBox'); return !!(b && b.classList.contains('on')); }
+// 2027.02.59 (내 단어장 묶어 보기, 재현님 12/18 「단어가 너무 많아 구별이 안 된다」 → 「바꿔」): 채점 뒤 문제의 단어를 칸별로 나눠서 — 표제어 / 같은 뜻(교재 · 사전) / 비슷하지만 다름 / 오답 보기. 표제어 자기 뜻(한글 보기)은 단어가 아니라 뺀다
+var _wbCtxWhich='';
+// 교재 동의어가 이 표제어와 이어진 뜻 줄: 표제어 자기 뜻 줄에 실렸으면 그 줄, 다른 표제어 쪽에 실렸으면 이어진 뜻(lksense)의 그 줄
+function wbLineOf(w, t){
+  var k=String(t||'').toLowerCase().trim(); if(!k) return '';
+  try{ var ps=w.p||[]; for(var i=0;i<ps.length;i++){ var p=ps[i]; if(!p || p.nq || p.dw) continue; if((p.s||[]).some(function(x){ return String(x).toLowerCase().trim()===k; })) return String(p.d||''); } }catch(e){}
+  try{ var L=LKS[String(w.w||'').toLowerCase().trim()]||[]; for(var j=0;j<L.length;j++){ if(String(L[j][1]).toLowerCase().split(' · ').indexOf(k)>=0) return String(L[j][0]); } }catch(e){}
+  return '';
+}
+function wbGroups(q){
+  if(!q || !q.w || !(q.kind==='en' && q.fr)) return null;   // 최종 복습 문제만
+  try{ if(ans[qi]===null || ans[qi]===undefined) return null; }catch(e){ return null; }   // 채점 전에는 나누지 않는다(정답이 드러나므로)
+  var seen={}, G={h:[],tb:[],d:[],n:[],a:[],xk:[],xs:[]};
+  var short=function(m){ m=String(m||'').split(/ \/ |; /)[0]; return m.length>16 ? m.slice(0,15)+'…' : m; };
+  var add=function(g, w, m, src){ w=String(w||'').trim(); var k=w.toLowerCase(); if(!w || seen[k]) return; seen[k]=1; G[g].push({w:w, m:short(m), src:src||''}); };
+  add('h', q.w.w, q.w.m);
+  var tbs={}; try{ _cmpOwnSyn(q.w).forEach(function(t){ tbs[String(t).toLowerCase().trim()]=1; }); }catch(e){}
+  (q.opts||[]).forEach(function(o){ if(!o) return; var sec=o.sec||'s';
+    if(sec==='k'){ if(!o.ok && o.srcw) add('xk', o.srcw, o.t); return; }
+    if(sec!=='s') return;
+    if(o.ok){ var tb=(!o.fr && !o.fin) || o.fr==='R' || tbs[String(o.t).toLowerCase().trim()]; add(tb?'tb':'d', o.t, tb ? (wbLineOf(q.w, o.t)||o.sense||o.def) : (o.box||o.sense||o.def), o.lec||''); }
+    else if(o.fin==='N') add('n', o.t, o.def);
+    else add('xs', o.t, o.def);
+  });
+  try{ _cmpOwnSyn(q.w).forEach(function(t){ add('tb', t, wbLineOf(q.w, t)); }); }catch(e){}
+  (q.opts||[]).forEach(function(o){ if(o && o.sec==='a') add(o.ok?'a':'xs', o.t, o.def); });
+  var L=[['h','표제어'],['tb','같은 뜻 · 교재'],['d','같은 뜻 · 사전'],['n','비슷하지만 다름'],['a','반대말'],['xk','뜻 칸 오답 보기의 단어'],['xs','같은 뜻 칸 · 반대말 칸 오답 보기']];
+  return L.filter(function(x){ return G[x[0]].length; }).map(function(x){ return {k:(x[0]==='xk'||x[0]==='xs')?'x':x[0], lab:x[1], items:G[x[0]]}; });
+}
 function wbOpen(which){
+  _wbCtxWhich=(which && which!=='home') ? which : '';
   var c=null;
   if(which && which!=='home'){ try{ c=cmpCtx(which); }catch(e){} }
   _wbCtx=c;
@@ -11995,7 +12231,13 @@ function wbDraw(){
   var c=_wbCtx, list=wbList();
   var scrollY=0; try{ scrollY=box.querySelector('.cmpbody').scrollTop; }catch(e){}
   var chips='';
-  if(c){
+  var _gr=null; try{ if(c && _wbCtxWhich==='quiz') _gr=wbGroups(Q[qi]); }catch(e){ _gr=null; }
+  if(c && _gr){
+    var _n=0;
+    chips='<div class="cmplab">이 문제 단어 — 누르면 담기, 담긴 걸 다시 누르면 뺄지 물어봐요 · 키보드 숫자로도 돼요</div>'
+      + _gr.map(function(g){ return '<div class="wbgrp wbg-'+g.k+'"><div class="wbgl">'+esc(g.lab)+'<span class="wbgn">'+g.items.length+'</span></div><div class="cmpchips">'
+        + g.items.map(function(x){ _n++; return '<button class="cmpchip'+(wbHas(x.w)?' on':'')+'" data-wbw="'+esc(x.w)+'"><span class="cnum">'+_n+'</span>'+esc(x.w)+(x.src?'<span class="wbcs">'+esc(x.src)+'</span>':'')+(x.m?'<span class="wbcm">'+esc(x.m)+'</span>':'')+'</button>'; }).join('')+'</div></div>'; }).join('');
+  } else if(c){
     var words=_cmpUniq(c.words);
     chips='<div class="cmplab">이 문제 단어 — 누르면 담기, 담긴 걸 다시 누르면 뺄지 물어봐요 · 키보드 숫자로도 돼요</div><div class="cmpchips">'
       + words.map(function(w, i){
@@ -12499,6 +12741,7 @@ function _cmpKeyOfLoc(a){
   if(a.src==='Y') return 'v'+a.vol+'d'+_pad2(a.day);
   if(a.src==='M1') return 'mvp1';
   if(a.src==='M2') return 'mvp2';
+  if(a.src==='MA') return 'mvpap';
   return '';
 }
 function _cmpEntry(name, unit){
@@ -13140,6 +13383,179 @@ $('qhome').addEventListener('click',function(){ bankUI(); statsUI(); resumeUI();
 
 // 훑어보기
 $('brhome').addEventListener('click',function(){ show('setup'); });
+// ========== MVP2 Appendix (2026-12-24 재현님) — 진도 범위에는 없고, 시험 직전 목록과 동의어 뜻에만 나온다 ==========
+//   data/ap2.json : [단어, 책 뜻, 쪽, 묶음, 책 동의어, 책 반대말]   ·   XA = { 단어: {w, k(1 아는 단어), n(틀린 횟수), t} }
+var AP2=null, _ap2P=null, XAKEY='voca_xa_v1', XA={}, XAV={t:1, out:false}, XAT=[[1,'먼저'],[2,'다음'],[3,'나중'],[4,'쉬운 단어'],[5,'전문 용어']];
+function ap2Load(){ if(_ap2P) return _ap2P; _ap2P=loadJ('data/ap2.json').then(function(d){ var L=(d||[]).map(function(r){ return {w:r[0], m:r[1], pg:r[2], t:r[3], s:r[4]||[], a:r[5]||[]}; }), m={}; L.forEach(function(x){ m[wbKey(x.w)]=x; }); AP2={L:L, m:m}; return AP2; }).catch(function(){ _ap2P=null; return null; }); return _ap2P; }
+function ap2Of(w){ return (AP2 && AP2.m[wbKey(w)]) || null; }
+var _APRX=/(?:^|;\s*|\s)((?:(?:n|vt|vi|v|ad|a|prep|pl)\.\s*)+)/g, _APNM={n:['명사','n'], v:['동사','v'], vt:['타동사','v'], vi:['자동사','v'], a:['형용사','a'], ad:['부사','d'], prep:['전치사','e'], pl:['복수','e']};
+function ap2Parts(m){ var o=[], last=null, r; _APRX.lastIndex=0; while((r=_APRX.exec(m))){ if(last) last.d=m.slice(last.i, r.index); last={p:r[1].trim().split(/\s+/).map(function(x){ return x.replace('.',''); }), i:_APRX.lastIndex}; o.push(last); } if(last) last.d=m.slice(last.i); return o.length ? o.map(function(x){ return {p:x.p, d:x.d.replace(/^[;\s]+|[;\s]+$/g,'')}; }) : [{p:[], d:m}]; }
+function ap2Mean(w){ var a=ap2Of(w); return a ? ap2Parts(a.m).map(function(x){ return x.d.replace(/;\s*/g,' / '); }).join(' / ') : ''; }
+function ap2MeanHTML(a){ return ap2Parts(a.m).map(function(x){ return '<span class="xapos">'+x.p.map(function(p){ var n=_APNM[p]; return n ? '<span class="wpos"><i class="'+n[1]+'">'+n[0]+'</i></span>' : ''; }).join('')+esc(x.d.replace(/;\s*/g,' / '))+'</span>'; }).join(''); }
+function xaLoad(){ try{ var r=LS.getItem(XAKEY); if(r) XA=JSON.parse(r)||{}; }catch(e){ XA={}; } }
+function xaSet(a, f){ var k=wbKey(a.w), r=XA[k]||(XA[k]={w:a.w}); f(r); r.t=Date.now(); lsSet(XAKEY, JSON.stringify(XA)); if(typeof syncSoon==='function') syncSoon(); }
+function xaKnown(a){ var r=XA[wbKey(a.w)]; return !!(r && r.k); }
+function xaWrong(a){ var r=XA[wbKey(a.w)]; return (r && r.n)||0; }
+function xaBuild(keep){
+  var L=((AP2||{}).L||[]), nOut=0, cnt={}; L.forEach(function(x){ if(xaKnown(x)) nOut++; else cnt[x.t]=(cnt[x.t]||0)+1; });
+  if(!nOut) XAV.out=false;
+  $('xatier').innerHTML=XAT.map(function(t){ return '<button data-t="'+t[0]+'"'+(!XAV.out && XAV.t===t[0]?' class="on"':'')+'>'+t[1]+'<small>'+(cnt[t[0]]||0)+'</small></button>'; }).join('');
+  var b=$('xaout'); b.style.display=nOut?'':'none'; b.textContent='아는 단어 '+nOut; b.classList.toggle('on', XAV.out);
+  L=L.filter(function(x){ return XAV.out ? xaKnown(x) : (x.t===XAV.t && !xaKnown(x)); });
+  if(XMV.seed){ L=L.slice(); var z=XMV.seed; for(var i=L.length-1;i>0;i--){ z=(z*1103515245+12345)&0x7fffffff; var j=z%(i+1), q=L[i]; L[i]=L[j]; L[j]=q; } }
+  XMV.list=L; if(!keep) XMV.i=0; if(XMV.i>=L.length) XMV.i=Math.max(0, L.length-1); XMV.flip=false; xmDraw(); }
+function xaDrop(a){ if(!a) return; xaSet(a, function(r){ r.k=r.k?0:1; }); xaBuild(true); }
+// 이 단어가 동의어로 나오는 표제어 — 교재 · 사전
+var _xaRev=null, _xaRevSrc=null;
+function xaHeads(w){ var k=wbKey(w), T=[], D=[], seen={}; seen[k]=1;
+  (frTbRev(k)||[]).forEach(function(x){ var y=wbKey(x[0]); if(!seen[y]){ seen[y]=1; T.push(x[0]); } });
+  ((synAtIndex()||{})[k]||[]).forEach(function(x){ var n=x.dw||x.owner, y=wbKey(n); if(!seen[y]){ seen[y]=1; T.push(n); } });
+  var S=(FRDATA||{}).s||{}; if(_xaRevSrc!==S){ _xaRevSrc=S; _xaRev={}; for(var h in S) S[h].forEach(function(e){ var q=wbKey(e[0]); (_xaRev[q]||(_xaRev[q]=[])).push(h); }); }
+  (_xaRev[k]||[]).forEach(function(h){ if(!seen[h]){ seen[h]=1; D.push(h); } });
+  return {t:T, d:D}; }
+function xaBackHTML(a){ var H=xaHeads(a.w), line=function(nm, b){ return b ? '<div class="xml"><b>'+nm+'</b><div>'+b+'</div></div>' : ''; };
+  var hs=function(L, c){ return L.map(function(h){ var m=relMean(h,''); return '<span class="g"><span class="'+c+'">'+esc(h)+'</span> <i>'+esc(m.length>40 ? m.slice(0,39)+'…' : m)+'</i></span>'; }).join(''); };
+  return '<div class="xmm">'+ap2MeanHTML(a)+'</div>'+line('책 동의어', a.s.length?'<span class="xmtb">'+a.s.map(esc).join(' · ')+'</span>':'')+line('교재 동의어', hs(H.t,'xmtb'))+line('사전 동의어', hs(H.d,'xmdc'))+line('반대말', a.a.length?'<span class="xmop">'+a.a.map(esc).join(' · ')+'</span>':''); }
+function xaDraw(){ var L=XMV.list, n=L.length, card=XMV.v==='c'; if(_xaQ) return;
+  $('xmcnt').textContent=n ? (card ? (XMV.i+1)+' / '+n : n+'개') : ''; $('xmcardw').style.display=(card && n)?'':'none'; $('xmlist').style.display=(!card || !n)?'block':'none';
+  $('xmquiz').disabled=!n; $('xmquiz').textContent='뜻 고르기'; $('xmshuf').disabled=n<2;
+  if(!n){ $('xmlist').innerHTML='<div class="xmno">남은 단어가 없어요</div>'; return; }
+  if(card){ var a=L[XMV.i], wn=xaWrong(a); $('xmw').textContent=a.w; $('xmlec').textContent='MVP2 Appendix · '+a.pg+'쪽'; $('xmwr').textContent=wn ? '틀린 횟수 '+wn : '';
+    $('xmback').innerHTML=xaBackHTML(a); $('xmcard').className=XMV.flip?'back':''; $('xmprog').firstElementChild.style.width=((XMV.i+1)/n*100)+'%'; $('xmflip').textContent=XMV.flip?'단어만 보기':'뒤집기';
+    $('xmdrop').style.display=''; $('xmdrop').textContent=xaKnown(a)?'다시 넣기':'아는 단어 — 빼기'; return; }
+  $('xmlist').innerHTML=L.map(function(a){ var H=xaHeads(a.w), sy=a.s.concat(H.t, H.d).slice(0,8).join(' · ');
+    return '<div class="xmli"><span class="w">'+esc(a.w)+'</span><span class="m">'+ap2MeanHTML(a)+(sy?'<small>'+esc(sy)+'</small>':'')+'</span><button type="button" data-xadrop="'+esc(a.w)+'">'+(XAV.out?'다시 넣기':'알아요')+'</button></div>'; }).join(''); }
+// 뜻 고르기 — 이 화면 안에서만. 틀리면 끝에 한 번 더 나온다
+var _xaQ=null;
+function xaOneMean(a){ return ap2Mean(a.w); }
+function xaQuizStart(){ if(!XMV.list.length) return; _xaQ={L:XMV.list.slice(), i:0, ok:0, no:0, again:{}, n:XMV.list.length}; xaQuizDraw(); }
+function xaQuizEnd(quiet){ _xaQ=null; $('xaq').style.display='none'; if(!quiet) xaBuild(true); }
+function xaQuizOpts(a){ var p=ap2Parts(a.m)[0].p.join(), bad={}, o=[]; var H=xaHeads(a.w); a.s.concat(H.t,H.d).forEach(function(x){ bad[wbKey(x)]=1; });
+  var mine=mposPiecesA(xaOneMean(a)), P=AP2.L.filter(function(x){ return x!==a && !bad[wbKey(x.w)] && ap2Parts(x.m)[0].p.join()===p && !mposPiecesA(xaOneMean(x)).some(function(y){ return mine.indexOf(y)>=0; }); });
+  if(P.length<3) P=AP2.L.filter(function(x){ return x!==a; }); while(o.length<3){ var x=P[Math.floor(Math.random()*P.length)]; if(o.indexOf(x)<0) o.push(x); } o.push(a); return shuf(o); }
+function mposPiecesA(m){ return String(m).replace(/\([^)]*\)|\[[^\]]*\]/g,'').split(/\s*[,\/]\s*/).map(function(x){ return x.replace(/\s+/g,''); }).filter(Boolean); }
+function xaQuizDraw(){ var q=_xaQ; $('xmcardw').style.display='none'; $('xmlist').style.display='none'; $('xaq').style.display='block';
+  if(q.i>=q.L.length){ $('xmcnt').textContent=''; $('xaq').innerHTML='<div class="xaqw"><h3>'+q.n+'개 중 '+q.ok+'개를 한 번에 맞혔어요</h3><div>틀린 단어 '+(q.n-q.ok)+'개는 카드에 틀린 횟수가 남아요.</div></div><div class="xmnav"><button class="b2" data-xq="end">카드로</button><button class="b2" data-xq="re">다시 풀기</button></div>'; return; }
+  var a=q.L[q.i]; q.o=xaQuizOpts(a); q.sel=-1; $('xmcnt').textContent=(q.i+1)+' / '+q.L.length;
+  $('xaq').innerHTML='<div class="xaqw"><div class="xmc1"><span>MVP2 Appendix · '+a.pg+'쪽</span><span>'+(q.again[wbKey(a.w)]?'다시 나온 단어':'')+'</span></div><h3>'+esc(a.w)+'</h3><div class="xaqo">'+q.o.map(function(x, i){ return '<button data-xo="'+i+'"><b>'+(i+1)+'</b>'+esc(xaOneMean(x))+'</button>'; }).join('')+'</div><div id="xaqb"></div></div><div class="xmnav"><button class="b2" data-xq="end">그만 풀기</button><button class="b2" data-xq="next" disabled>다음</button></div>'; }
+function xaQuizPick(i){ var q=_xaQ; if(!q || q.sel>=0 || q.i>=q.L.length || !q.o[i]) return; q.sel=i; var a=q.L[q.i], k=wbKey(a.w), good=q.o[i]===a;
+  if(good){ if(!q.again[k]) q.ok++; } else { xaSet(a, function(r){ r.n=(r.n||0)+1; }); if(!q.again[k]){ q.again[k]=1; q.L.push(a); } }
+  [].forEach.call($('xaq').querySelectorAll('[data-xo]'), function(b, j){ b.classList.add(q.o[j]===a?'ok':j===i?'no':'dim'); if(q.o[j]!==a) b.insertAdjacentHTML('beforeend',' <small>— '+esc(q.o[j].w)+'</small>'); });
+  $('xaqb').innerHTML=xaBackHTML(a).replace(/^<div class="xmm">[\s\S]*?<\/div>/,''); $('xaq').querySelector('[data-xq=next]').disabled=false; }
+function xaQuizNext(){ if(!_xaQ || _xaQ.sel<0) return; _xaQ.i++; xaQuizDraw(); }
+(function(){
+  $('xatier').addEventListener('click', function(e){ var b=e.target.closest('button'); if(!b) return; if(XMV.s!=='a'){ XBV[XMV.s]=b.getAttribute('data-t'); XBV.out=false; XMV.seed=0; xbBuild(); return; } XAV.t=+b.getAttribute('data-t'); XAV.out=false; XMV.seed=0; xaQuizEnd(true); xaBuild(); });
+  $('xmscr').addEventListener('click', function(e){ var b=e.target.closest('.wlseg button, .xmsm, .xmnav button'); if(b) b.blur(); });   // 누른 단추에 초점이 남아 스페이스바가 다시 누르는 것 막기
+  $('xaout').addEventListener('click', function(){ if(XMV.s!=='a'){ XBV.out=!XBV.out; xbBuild(); return; } XAV.out=!XAV.out; xaQuizEnd(true); xaBuild(); });
+  $('xafind').addEventListener('input', function(){ XBV.q=this.value; xbBuild(); });
+  $('xaq').addEventListener('click', function(e){ var o=e.target.closest('[data-xo]'), b=e.target.closest('[data-xq]'); if(o){ xaQuizPick(+o.getAttribute('data-xo')); return; } if(!b) return; var v=b.getAttribute('data-xq'); if(v==='end') xaQuizEnd(); else if(v==='re') xaQuizStart(); else xaQuizNext(); });
+  document.addEventListener('keydown', function(e){ if(!_xaQ || !$('xmscr').classList.contains('on') || e.altKey || e.metaKey || e.ctrlKey) return;
+    if(/^[1-4]$/.test(e.key)){ e.preventDefault(); e.stopImmediatePropagation(); xaQuizPick(+e.key-1); } else if(e.key==='Enter' || e.key==='ArrowRight' || e.key===' '){ e.preventDefault(); e.stopImmediatePropagation(); xaQuizNext(); } else if(e.key==='ArrowLeft' || e.key==='Escape'){ e.preventDefault(); e.stopImmediatePropagation(); if(e.key==='Escape') xaQuizEnd(); } }, true);
+})();
+// ========== 자주 나온 단어 · 표현 (2026-12-25 재현님) ==========
+//   자주 나온 단어 = 표제어 가운데 다른 표제어의 교재 동의어로 여러 번 실린 것(기출 횟수 자료가 아님)   ·   표현 = 두 낱말 이상인 표제어
+var EXS=null; function exsLoad(){ return EXS ? Promise.resolve(EXS) : loadJ('data/exs.json').then(function(d){ EXS=d||{}; return EXS; }).catch(function(){ EXS={}; return EXS; }); }   // 쉬운 단어인데 교재가 덜 쉬운 뜻을 앞에 둔 것 {단어: [그 뜻]}
+var XBV={f:'8', e:'1', out:false, q:''}, _xb=null, XBT={f:[['8','8번 이상'],['5','5~7번'],['3','3~4번'],['x','시험용 뜻']], e:[['1','1권'],['2','2권'],['A','MVP1 Appendix']]};
+function xbData(){ if(_xb && _xb.src===_allPool) return _xb; var ix=synAtIndex()||{}, seen={}, F=[], E=[], n={};
+  (_allPool||[]).forEach(function(it){ if(!it || !it.w || it.dv) return; var k=wbKey(it.w); if(seen[k]) return; seen[k]=1;
+    if(/\s/.test(k)){ E.push({w:it.w, m:it.m||'', t:it.vol===1?'1':it.vol===2?'2':'A'}); }
+    else { var o={}, c=0; (ix[k]||[]).forEach(function(a){ var h=wbKey(a.dw||a.owner); if(h!==k && !o[h]){ o[h]=1; c++; } }); if(c>=3){ n[k]=c; F.push({w:it.w, m:it.m||'', c:c, t:c>=8?'8':c>=5?'5':'3'}); } } });
+  var X=[]; for(var xw in (EXS||{})){ var xi=ghPoolFind(xw); if(xi) X.push({w:xi.w, m:xi.m||'', c:n[wbKey(xw)]||0, t:'x'}); } X.sort(function(a,b){ return b.c-a.c || (a.w<b.w?-1:1); }); F=F.concat(X);
+  F.sort(function(a,b){ return b.c-a.c || (a.w<b.w?-1:1); }); E.sort(function(a,b){ return wbKey(a.w)<wbKey(b.w)?-1:1; });
+  return _xb={src:_allPool, f:F, e:E, n:n}; }
+function xbBuild(keep){ var s=XMV.s, L=xbData()[s], cnt={}, nOut=0, q=s==='e' ? XBV.q.trim().toLowerCase() : ''; L.forEach(function(x){ if(xaKnown(x)) nOut++; else cnt[x.t]=(cnt[x.t]||0)+1; }); if(!nOut) XBV.out=false;
+  $('xatier').innerHTML=XBT[s].map(function(t){ return '<button data-t="'+t[0]+'"'+(!XBV.out && !q && XBV[s]===t[0]?' class="on"':'')+'>'+t[1]+'<small>'+(cnt[t[0]]||0)+'</small></button>'; }).join('');
+  var b=$('xaout'); b.style.display=nOut?'':'none'; b.textContent='아는 '+(s==='e'?'표현 ':'단어 ')+nOut; b.classList.toggle('on', XBV.out);
+  L=L.filter(function(x){ if(q) return x.w.toLowerCase().indexOf(q)>=0 || x.m.indexOf(q)>=0; return XBV.out ? xaKnown(x) : (x.t===XBV[s] && !xaKnown(x)); }).map(function(x){ return x.w; });
+  if(XMV.seed){ var z=XMV.seed; for(var i=L.length-1;i>0;i--){ z=(z*1103515245+12345)&0x7fffffff; var j=z%(i+1), y=L[i]; L[i]=L[j]; L[j]=y; } }
+  XMV.list=L; if(!keep) XMV.i=0; if(XMV.i>=L.length) XMV.i=Math.max(0, L.length-1); XMV.flip=false; xmDraw(); }
+function xbDrop(w){ if(!w) return; xaSet({w:w}, function(r){ r.k=r.k?0:1; }); xbBuild(true); }
+function xbQuizCut(list){ return list.slice(XMV.v==='c'?XMV.i:0).slice(0, 50); }
+function xbDraw(){ var L=XMV.list, n=L.length, card=XMV.v==='c', e=XMV.s==='e', no=xbData().n;
+  $('xmcnt').textContent=n ? (card ? (XMV.i+1)+' / '+n : n+'개') : ''; $('xmcardw').style.display=(card && n)?'':'none'; $('xmlist').style.display=(!card || !n)?'block':'none';
+  $('xmquiz').disabled=!n; $('xmquiz').textContent='문제 풀기 '+Math.min(50, card ? n-XMV.i : n); $('xmshuf').disabled=n<2;
+  if(!n){ $('xmlist').innerHTML='<div class="xmno">'+(XBV.q && e ? '찾는 표현이 없어요' : '남은 '+(e?'표현이':'단어가')+' 없어요')+'</div>'; return; }
+  if(card){ var w=L[XMV.i], it=xmItem(w), c=no[wbKey(w)], kn=xaKnown({w:w});
+    $('xmw').textContent=w; $('xmlec').textContent=it ? tagOf(it) : ''; $('xmwr').textContent=c ? '교재 동의어로 '+c+'번' : ''; var xs=(EXS||{})[w]; $('xmback').innerHTML=it ? (xs && XBV.f==='x' && !e ? '<div class="xbs"><b>시험용 뜻</b> '+xs.map(esc).join(' / ')+'</div>' : '')+xmBackHTML(it) : '';
+    $('xmcard').className=XMV.flip?'back':''; $('xmprog').firstElementChild.style.width=((XMV.i+1)/n*100)+'%'; $('xmflip').textContent=XMV.flip?(e?'표현만 보기':'단어만 보기'):'뒤집기';
+    $('xmdrop').style.display=''; $('xmdrop').textContent=kn?'다시 넣기':(e?'아는 표현 — 빼기':'아는 단어 — 빼기'); return; }
+  $('xmlist').innerHTML=L.map(function(w){ var it=xmItem(w), c=no[wbKey(w)], syn=it ? (it.s||[]).slice(0,8).join(' · ') : '';
+    return '<div class="xmli"><span class="w">'+esc(w)+(c?' <small class="xbn">'+c+'번</small>':'')+'</span><span class="m">'+((XBV.f==='x' && !e && (EXS||{})[w]) ? '<b class="xbx">'+(EXS[w]).map(esc).join(' / ')+'</b> <span class="xbo">'+esc(String(it?it.m:'').split(' / ').filter(function(q){ return EXS[w].indexOf(q.trim())<0; }).join(' / '))+'</span>' : esc(it?it.m:''))+(syn?'<small>'+esc(syn)+'</small>':'')+'</span><button type="button" data-xbdrop="'+esc(w)+'">'+(xaKnown({w:w})?'다시 넣기':'알아요')+'</button></div>'; }).join(''); }
+// ========== 시험 직전에 볼 단어 (2026-12-24 재현님) ==========
+//   XM = { 소문자 단어: {w, on(1 담김/0 뺌), t(마지막으로 바꾼 시각), a(담은 시각)} } — 내 단어장과 같은 꼴이라 합치기도 같은 방식
+var XMKEY='voca_xm_v1', XM={}, XMV={s:'p', v:'c', i:0, flip:false, list:[], seed:0};
+function xmLoad(){ try{ var r=LS.getItem(XMKEY); if(r) XM=JSON.parse(r)||{}; }catch(e){ XM={}; } var lim=Date.now()-60*86400000; for(var k in XM){ var x=XM[k]; if(x && !x.on && (x.t||0)<lim) delete XM[k]; } }
+function xmSave(){ lsSet(XMKEY, JSON.stringify(XM)); if(typeof syncSoon==='function') syncSoon(); xmBtnSync(); }
+function xmHas(w){ var r=XM[wbKey(w)]; return !!(r && r.on); }
+function xmToggle(w){ var k=wbKey(w); if(!k) return; var now=Date.now(), r=XM[k]; if(r && r.on){ r.on=0; r.t=now; } else XM[k]={w:String(w).trim(), on:1, t:now, a:now}; xmSave(); }
+function xmPicked(){ var o=[]; for(var k in XM) if(XM[k] && XM[k].on) o.push(XM[k]); o.sort(function(a,b){ return (a.a||a.t||0)-(b.a||b.t||0); }); return o.map(function(x){ return x.w; }); }
+// 틀린 횟수는 동의어 매칭 · 영어 → 뜻 · 최종 복습 기록을 합쳐서 센다
+function xmWrongMap(){ var m={}; ['main','en','fr'].forEach(function(n){ var S=null; try{ S=(n===REC) ? STATS : (RS[n] && RS[n].STATS); }catch(e){} if(!S) return; for(var k in S){ var r=S[k]; if(r && r.w && (r.wrong||0)>0) m[r.w]=(m[r.w]||0)+r.wrong; } }); return m; }
+var _xmWM=null;
+function xmWrong(){ var m=_xmWM=xmWrongMap(), o=[]; for(var w in m) if(m[w]>=3) o.push(w); o.sort(function(a,b){ return m[b]-m[a]; }); return o; }
+function xmBtnSync(){ var b=$('xmHomeGo'); if(!b) return; var n=xmPicked().length; b.textContent='시험 직전'+(n?' '+n:''); b.classList.toggle('has', n>0); }
+function xmBuild(keep){
+  $('xatop').style.display=/[aef]/.test(XMV.s)?'flex':'none'; $('xafind').style.display=XMV.s==='e'?'':'none'; xaQuizEnd(true);
+  if(XMV.s==='f' || XMV.s==='e'){ xbBuild(keep); return; }
+  if(XMV.s==='a'){ xaBuild(keep); return; }
+  var a=XMV.s==='w' ? [] : xmPicked(), b=XMV.s==='p' ? [] : xmWrong(), seen={}, L=[];
+  if(XMV.s==='p') _xmWM=xmWrongMap();
+  a.concat(b).forEach(function(w){ var k=wbKey(w); if(!k || seen[k]) return; seen[k]=1; L.push(w); });
+  if(XMV.seed){ var x=XMV.seed; for(var i=L.length-1;i>0;i--){ x=(x*1103515245+12345)&0x7fffffff; var j=x%(i+1), t=L[i]; L[i]=L[j]; L[j]=t; } }
+  XMV.list=L; if(!keep) XMV.i=0; if(XMV.i>=L.length) XMV.i=Math.max(0, L.length-1); XMV.flip=false; xmDraw(); }
+function xmItem(w){ return ghPoolFind(w); }
+function xmWrongN(w){ if(!_xmWM) _xmWM=xmWrongMap(); return _xmWM[w]||0; }
+function xmBackHTML(it){
+  var key=frKey(it), used={}; used[key]=1; var ps=''; try{ ps=posSplitHTML(it); }catch(e){}
+  var h='<div class="xmm">'+(ps||esc(it.m))+'</div>', line=function(nm, body){ return body ? '<div class="xml"><b>'+nm+'</b><div>'+body+'</div></div>' : ''; }, tb='';
+  (it.p||[]).forEach(function(p){ if(!p.s || !p.s.length) return; p.s.forEach(function(x){ used[String(x).toLowerCase().trim()]=1; });
+    tb+='<span class="g"><i>'+(p.dw ? '<b>'+esc(p.dw)+'</b> '+esc(p.dm||'') : '「'+esc(p.d)+'」')+'</i><span class="xmtb">'+p.s.map(esc).join(' · ')+'</span></span>'; });
+  var rv=frTbRev(key).filter(function(x){ return !used[String(x[0]).toLowerCase().trim()]; });
+  if(rv.length){ rv.forEach(function(x){ used[String(x[0]).toLowerCase().trim()]=1; }); tb+='<span class="g"><i>다른 강에서</i><span class="xmtb">'+rv.map(function(x){ return esc(x[0]); }).join(' · ')+'</span></span>'; }
+  h+=line('교재 동의어', tb);
+  var D=[], put=function(t){ var k=String(t).toLowerCase().trim(); if(used[k]) return; used[k]=1; D.push(t); };
+  (((FRDATA||{}).s||{})[key]||[]).forEach(function(x){ put(x[0]); }); var F=(FINDATA||{})[key]||{}; for(var d in F) (F[d].s||[]).forEach(function(x){ put(x[0]); });
+  h+=line('사전 동의어', D.length ? '<span class="xmdc">'+D.map(esc).join(' · ')+'</span>' : '');
+  var A=(((FRDATA||{}).a||{})[key]||[]); h+=line('반대말', A.length ? '<span class="xmop">'+A.map(esc).join(' · ')+'</span>' : '');
+  return h; }
+function xmDraw(){
+  if(XMV.s==='a'){ xaDraw(); return; }
+  if(XMV.s==='f' || XMV.s==='e'){ xbDraw(); return; }
+  $('xmdrop').textContent='목록에서 빼기'; $('xmquiz').textContent='문제로 풀기';
+  var L=XMV.list, n=L.length, card=XMV.v==='c';
+  $('xmcnt').textContent=n ? (card ? (XMV.i+1)+' / '+n : n+'개') : '';
+  $('xmcardw').style.display=(card && n)?'':'none'; $('xmlist').style.display=(!card || !n)?'block':'none';
+  $('xmquiz').disabled=!n; $('xmshuf').disabled=n<2;
+  if(!n){ $('xmlist').innerHTML='<div class="xmno">'+(XMV.s==='w' ? '3번 이상 틀린 단어가 아직 없어요' : '아직 담은 단어가 없어요<br>문제를 풀다가 「복습에 담기」(₩) → 「3 시험 직전에 볼 단어」를 누르면 여기에 모여요')+'</div>'; return; }
+  if(card){ var w=L[XMV.i], it=xmItem(w), wn=xmWrongN(w);
+    $('xmw').textContent=w; $('xmlec').textContent=it ? tagOf(it) : ''; $('xmwr').textContent=wn ? '틀린 횟수 '+wn : '';
+    $('xmback').innerHTML=it ? xmBackHTML(it) : '<div class="xmm">교재에서 이 단어를 찾지 못했어요</div>';
+    $('xmcard').className=XMV.flip?'back':''; $('xmprog').firstElementChild.style.width=((XMV.i+1)/n*100)+'%'; $('xmflip').textContent=XMV.flip?'단어만 보기':'뒤집기';
+    $('xmdrop').style.display=xmHas(w)?'':'none'; return; }
+  $('xmlist').innerHTML=L.map(function(w){ var it=xmItem(w), syn=it ? (it.s||[]).slice(0,8).join(' · ') : '';
+    return '<div class="xmli"><span class="w">'+esc(w)+'</span><span class="m">'+esc(it?it.m:'')+(syn?'<small>'+esc(syn)+'</small>':'')+'</span>'+(xmHas(w)?'<button type="button" data-xmdrop="'+esc(w)+'">빼기</button>':'<span></span>')+'</div>'; }).join(''); }
+function xmGo(d){ var n=XMV.list.length; if(!n) return; XMV.i=Math.max(0, Math.min(n-1, XMV.i+d)); XMV.flip=false; xmDraw(); }
+function xmFlip(){ if(XMV.list.length && XMV.v==='c'){ XMV.flip=!XMV.flip; xmDraw(); } }
+function xmOpen(){ show('xmscr'); $('xmcardw').style.display='none'; $('xmlist').style.display='block'; $('xmlist').innerHTML='<div class="xmno">불러오는 중…</div>';
+  Promise.all([fetchAllItems(true), frLoad(), finLoad(), ap2Load(), exsLoad()]).then(function(){ xmBuild(); }).catch(function(){ $('xmlist').innerHTML='<div class="xmno">단어를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.</div>'; }); }
+function xmQuiz(){ if(XMV.s==='a'){ xaQuizStart(); return; } var list=XMV.list.map(xmItem).filter(Boolean); if(/[ef]/.test(XMV.s)) list=xbQuizCut(list); if(!list.length){ msg('문제로 낼 단어가 없어요','err'); return; }
+  if(st.mode!=='syn' && st.mode!=='en' && st.mode!=='fr'){ var mb=document.querySelector('#mseg button[data-m="syn"]'); if(mb) mb.click(); }
+  recUse(recOfMode(st.mode)); FINRUN=false; msg('불러오는 중…','load');
+  Promise.all([buildFullPool(), finLoad(), frLoad()]).then(function(){ if(POOL.all.length<4) throw new Error('선지를 만들 단어가 부족합니다'); SRC='bank'; hide(); launch(shuf(list)); }).catch(function(e){ msg('❌ '+e.message,'err'); }); }
+(function(){
+  $('xmHomeGo').addEventListener('click', xmOpen); $('xmhome').addEventListener('click', function(){ show('setup'); });
+  $('xmcard').addEventListener('click', function(e){ if(e.target.closest('.rtap')) return; xmFlip(); });
+  $('xmflip').addEventListener('click', xmFlip); $('xmprev').addEventListener('click', function(){ xmGo(-1); }); $('xmnext').addEventListener('click', function(){ xmGo(1); });
+  $('xmshuf').addEventListener('click', function(){ XMV.seed=(Date.now()%100000)+1; xmBuild(); });
+  $('xmquiz').addEventListener('click', xmQuiz);
+  $('xmdrop').addEventListener('click', function(){ if(XMV.s==='a'){ xaDrop(XMV.list[XMV.i]); return; } if(XMV.s==='f' || XMV.s==='e'){ xbDrop(XMV.list[XMV.i]); return; } var w=XMV.list[XMV.i]; if(w && xmHas(w)){ xmToggle(w); xmBuild(true); } });
+  $('xmlist').addEventListener('click', function(e){ var c=e.target.closest('[data-xbdrop]'); if(c){ xbDrop(c.getAttribute('data-xbdrop')); return; } var a=e.target.closest('[data-xadrop]'); if(a){ xaDrop(AP2.m[wbKey(a.getAttribute('data-xadrop'))]); return; } var b=e.target.closest('[data-xmdrop]'); if(!b) return; xmToggle(b.getAttribute('data-xmdrop')); xmBuild(true); });
+  [['xmsrc','data-s','s'],['xmview','data-v','v']].forEach(function(z){ $(z[0]).addEventListener('click', function(e){ var b=e.target.closest('button'); if(!b) return; XMV[z[2]]=b.getAttribute(z[1]); this.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x===b); }); if(z[2]==='s') xmBuild(); else xmDraw(); }); });
+  document.addEventListener('keydown', function(e){ if(!$('xmscr').classList.contains('on') || e.altKey || e.metaKey || e.ctrlKey) return;
+    if(e.key==='ArrowRight'){ e.preventDefault(); e.stopImmediatePropagation(); xmGo(1); } else if(e.key==='ArrowLeft'){ e.preventDefault(); e.stopImmediatePropagation(); xmGo(-1); }
+    else if(e.key===' ' || e.key==='Enter'){ if(e.target.tagName==='BUTTON') return; e.preventDefault(); e.stopImmediatePropagation(); xmFlip(); } }, true);
+})();
+
 $('rthome').addEventListener('click',function(){ show('setup'); });
 $('sthome').addEventListener('click',function(){ show('setup'); });
 $('resumeList').addEventListener('click',function(e){
@@ -13526,6 +13942,7 @@ var DAY_KEY=null;
 function unitLabelOf(key){
   var m=String(key).match(/^v(\d)d(\d+)$/);
   if(m) return m[1]+'권 '+parseInt(m[2])+'강';
+  if(key==='mvpap') return 'MVP1 Appendix';
   if(String(key).indexOf('mvp')===0) return 'MVP '+String(key).replace('mvp','')+'권';
   return key;
 }
@@ -13547,7 +13964,7 @@ function calUnitsHTML(list, pre){
   for(var uu=0; uu<list.length; uu++){
     var mm=String(list[uu]).match(/^v(\d)d(\d+)$/);
     if(mm) (byv[mm[1]]=byv[mm[1]]||[]).push(parseInt(mm[2]));
-    else (byv.M=byv.M||[]).push(String(list[uu]).replace('mvp','MVP'));
+    else (byv.M=byv.M||[]).push(list[uu]==='mvpap' ? 'MVP1 Appendix' : String(list[uu]).replace('mvp','MVP'));
   }
   var parts=[];
   ['1','2','M'].forEach(function(v){
@@ -14008,6 +14425,7 @@ document.addEventListener('keydown',function(e){
   if(pinAskIsOpen()){
     if(e.key==='1'){ e.preventDefault(); _pinAskPick('now'); }
     else if(e.key==='2'){ e.preventDefault(); _pinAskPick('later'); }
+    else if(e.key==='3'){ e.preventDefault(); _pinAskPick('xm'); }
     else if(e.key==='Escape'){ e.preventDefault(); _pinAskPick('cancel'); }
     else if(e.key!=='Tab') e.preventDefault();
     return;
@@ -14081,7 +14499,9 @@ document.addEventListener('keydown',function(e){
   if(!e.altKey && !e.metaKey && !e.ctrlKey && (e.key==='=' || (e.code==='Equal' && !e.shiftKey))){ e.preventDefault(); try{ wbOpen('quiz'); }catch(x){} return; }
   // 2027.01.23: ↓ = 다음 칸을 화면 맨 위로 · ↑ = 이전 칸 (최종 복습 · 영어 → 뜻 — 스크롤 안 해도 되게)
   if((e.key==='ArrowDown' || e.key==='ArrowUp') && q && q.kind==='en' && !e.altKey && !e.metaKey && !e.ctrlKey && !e.shiftKey){
-    var _secs=[].slice.call(document.querySelectorAll('#ch .ensec')).filter(function(x){ return x.offsetParent!==null; });
+    // (화살표 자리 더함, 재현님 12/22) 예문 상자 · 표제어 줄도 멈추는 자리로 — 예문 → 표제어 → 뜻 칸 → 같은 뜻 칸 → 반대말 칸
+    var _secs=[].slice.call(document.querySelectorAll('#exq, #qw, #ch .ensec')).filter(function(x){ return x.offsetParent!==null; });
+    _secs.sort(function(a,b){ return a.getBoundingClientRect().top-b.getBoundingClientRect().top; });
     if(_secs.length>1){ e.preventDefault(); secJump(_secs, e.key==='ArrowDown'?1:-1); return; }
   }
   // 2027.01.55: ↓ · ↑ = 화면을 크게 내리고 올린다 (한 칸씩 · 동의어 매칭 등 보기가 길어 아래가 잘릴 때 — 예전엔 조금씩만 움직이거나 안 움직였다)
